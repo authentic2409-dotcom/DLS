@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "普通免許 一発試験 学科マスター",
+  "short_name": "免許学科",
+  "description": "普通免許ATの仮免・本免学科を学ぶ独学教材。図解問題、模試、途中再開、学習記録に対応。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
+  "background_color": "#eef2f6",
+  "theme_color": "#051742",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
