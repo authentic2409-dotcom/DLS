@@ -1,65 +1,7 @@
-DLS v5.1.1 iPad + GameSir X5 Lite 操作改善版
+DLS v5.1.2 iPad / GameSir X5 Lite stability update
 
-普通免許 AT一発試験マスター v5.1.0
-埼玉県・鴻巣専用 / RMS教材連携版
+Upload the contents of this folder to GitHub main / root and replace existing files. Keep existing Supabase URL, anon key, table, and localStorage key unchanged. No SQL migration.
 
-■ v5.1.0で追加したもの
-- RMS仮免学科PDF 12セットをアプリ内で直接解ける形式に再構築
-- RMS本免学科PDF 8セットをアプリ内で直接解ける形式に再構築
-- RMS標識・標示対策 52問を図版付きで再構築
-- ○×問題の即時採点、正答・訂正説明・教習項目番号の表示
-- 本免危険予測40場面を各3判断で回答・採点
-- 誤答、迷った問題、復習期限、連続正解数を記録
-- 今日の10問、セット別演習、弱点復習、学習履歴を追加
-- 途中セッションを保存して再開
-- 既存のSupabase同期へRMS学習記録を統合
+Changes: section-scoped directional focus; reduced accidental focus jumps; explicit LB/RB and LT/RT navigation; keyboard focus is never stolen by gamepad polling; removed forced scrollIntoView when opening cloud login; normal-flow auth panel with 16px+ inputs.
 
-■ 抽出監査の結果
-- 仮免：通常問題600問（12セット×50問）＋環状交差点追加10問
-- 本免：文章正誤問題720問（8セット×90問）＋危険予測40場面（各3判断）
-- 本免：環状交差点の追加10問はPDF内に採点用解答キーがないため、参考閲覧のみ
-- 標識・標示：52問。図版50点（問題への図版参照51件）
-- 全レコード：1,432件、固有IDの重複なし
-- 画像参照：454件。参照先欠落なし
-- 元PDFに記載のない訂正文・解説は生成していません
-- 原文の誤記・表記は、出典忠実性を優先して保持しています
-
-■ 更新ファイル
-- index.html：既存アプリ＋RMS学習センター
-- rms-app.js：RMS教材の出題・採点・進捗管理
-- rms-data.js：RMS教材データ（ブラウザ実行用）
-- rms-data.json：抽出データのJSON版
-- rms-data.pretty.json：人間による確認用JSON
-- rms-ui.css：RMS学習センターのUI
-- assets/rms/：問題に付属する図版・標識画像
-- sw.js：v5.1.0用Service Worker
-- manifest.webmanifest、PNGアイコン一式
-
-■ 既存学習データの互換性
-- localStorageキー license_at_study_v3 は変更していません。
-- 既存の問題ID、模試履歴、誤答ノート、途中セッション、鴻巣ロードマップの保存領域は初期化しません。
-- Supabase URL / Publishable key / license_device_progress テーブル名は変更していません。
-- RMSの学習記録は同じstoreに rmsProgress / rmsSession / rmsHistory として追加します。
-- SQL再実行やSupabaseテーブル変更は想定していません。
-
-■ 公開・著作権上の重要な注意
-本パッケージには、RMS（レインボーモータースクール）提供PDFから抽出した問題文、解答、訂正内容、図版が含まれます。
-家庭学習用のダウンロード提供は確認できますが、問題文・解答・図版を第三者が閲覧できる公開GitHubリポジトリやGitHub Pagesへ転載・再配布する許諾は確認できていません。
-したがって、この完全版は個人学習用・ローカル利用、または権利者の明示的許諾を得た環境に限定してください。
-公開リポジトリへそのままpushしないでください。公開する場合はRMSから書面で許諾を取得するか、抽出した問題・解答・画像を除去した公開版を別途用意してください。
-
-■ 公開時の手順（権利許諾を得た場合のみ）
-1. ZIPを展開します。
-2. 全ファイルと assets/rms/ フォルダを、リポジトリ直下へ配置します。
-3. index.html、sw.js、rms-app.js、rms-data.js、rms-ui.css、manifest.webmanifest、各アイコン、assets/rms/ を同じ相対階層に保ちます。
-4. GitHub Pagesは main / (root) のままにします。
-5. 公開後に再読み込みし、旧版が残る場合はブラウザのタブを閉じて開き直します。
-
-■ 未実地検証事項
-- この環境ではブラウザ自動操作が管理ポリシーによりブロックされたため、実ブラウザでのクリック・ゲームパッド・iPad表示・Supabase双方向通信は未実地検証です。
-- JavaScript構文、JSON、HTML ID重複、ローカルファイル参照、Service Workerプリキャッシュ対象、設問ID、設問数、図版参照はローカル検査済みです。
-- RMS本免の文章問題には、PDFの解答表に正誤と履修番号はありますが、各問題の詳しい訂正文はありません。アプリは未提供の解説を創作せず、教本で確認するよう表示します。
-
-
-
-今回のv5.1.1変更：iPad Safariでの認証入力を通常フロー内に移動し、固定オーバーレイ内の入力による画面ジャンプを回避。GameSir X5 Lite向けにLB/RBのタブ切替、LT/RTのセクション移動、左右スティック・十字キーの空間フォーカス、右スティックのスクロール、全ボタン入力を追加。
+Actual iPad Safari + GameSir X5 Lite verification remains required. Button/axis indices can vary by controller mode/browser. If login still returns to the header, capture Safari Web Inspector console and device/browser details; this patch removes forced scrolling and fixed-overlay behavior but cannot prove an OS-level crash without device logs.
