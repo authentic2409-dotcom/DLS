@@ -1,44 +1,58 @@
-普通免許 AT一発試験マスター v5.0.1 / 埼玉・鴻巣専用
-GitHub Pages 更新パッケージ
+普通免許 AT一発試験マスター v5.1.0
+埼玉県・鴻巣専用 / RMS教材連携版
 
-■ GitHubへの反映
-1. このZIPを展開します。
-2. GitHubの authentic2409-dotcom/DLS リポジトリを開きます。
-3. 展開したフォルダの中身を、リポジトリ直下（main / root）へアップロードします。
-4. 次の9ファイルをすべて追加・置換して Commit changes します。
-   - index.html
-   - sw.js
-   - manifest.webmanifest
-   - favicon.ico
-   - favicon-16.png
-   - favicon-32.png
-   - apple-touch-icon.png
-   - icon-192.png
-   - icon-512.png
-5. GitHub Pagesの公開先は main / (root) のままにします。
-6. https://authentic2409-dotcom.github.io/DLS/ を開き、再読み込みします。
-   古い表示が残る場合は、タブを閉じて再度開いてください。
+■ v5.1.0で追加したもの
+- RMS仮免学科PDF 12セットをアプリ内で直接解ける形式に再構築
+- RMS本免学科PDF 8セットをアプリ内で直接解ける形式に再構築
+- RMS標識・標示対策 52問を図版付きで再構築
+- ○×問題の即時採点、正答・訂正説明・教習項目番号の表示
+- 本免危険予測40場面を各3判断で回答・採点
+- 誤答、迷った問題、復習期限、連続正解数を記録
+- 今日の10問、セット別演習、弱点復習、学習履歴を追加
+- 途中セッションを保存して再開
+- 既存のSupabase同期へRMS学習記録を統合
 
-重要：ZIPファイル自体をGitHubへアップロードするのではなく、展開した9ファイルをリポジトリ直下へアップロードしてください。
+■ 抽出監査の結果
+- 仮免：通常問題600問（12セット×50問）＋環状交差点追加10問
+- 本免：文章正誤問題720問（8セット×90問）＋危険予測40場面（各3判断）
+- 本免：環状交差点の追加10問はPDF内に採点用解答キーがないため、参考閲覧のみ
+- 標識・標示：52問。図版50点（問題への図版参照51件）
+- 全レコード：1,432件、固有IDの重複なし
+- 画像参照：454件。参照先欠落なし
+- 元PDFに記載のない訂正文・解説は生成していません
+- 原文の誤記・表記は、出典忠実性を優先して保持しています
 
-■ v5.0.1で行った修正
-- HTMLが参照するfavicon-32.png、apple-touch-icon.png、icon-192.png、icon-512.pngを同梱。
-- 元画像のWebPを、HTML・manifest・Service Workerの参照と一致するPNGに変換。
-- manifest.webmanifestのアイコン形式をPNGに統一。
-- Service Workerのキャッシュ名をv5.0.1に更新し、旧v5.0.0キャッシュを切り替え。
-- 画面上のアプリバージョン表記をv5.0.1に統一。
-- アプリの学習機能、問題データ、保存形式、Supabase接続設定は変更していません。
+■ 更新ファイル
+- index.html：既存アプリ＋RMS学習センター
+- rms-app.js：RMS教材の出題・採点・進捗管理
+- rms-data.js：RMS教材データ（ブラウザ実行用）
+- rms-data.json：抽出データのJSON版
+- rms-data.pretty.json：人間による確認用JSON
+- rms-ui.css：RMS学習センターのUI
+- assets/rms/：問題に付属する図版・標識画像
+- sw.js：v5.1.0用Service Worker
+- manifest.webmanifest、PNGアイコン一式
 
-■ 既存データ・同期設定
-- localStorageキー license_at_study_v3 は維持。
-- Supabase URL、Publishable key、license_device_progressテーブル設定は維持。
-- SQL再実行は不要です。
-- CBA MasterGuide側のデータには触れません。
+■ 既存学習データの互換性
+- localStorageキー license_at_study_v3 は変更していません。
+- 既存の問題ID、模試履歴、誤答ノート、途中セッション、鴻巣ロードマップの保存領域は初期化しません。
+- Supabase URL / Publishable key / license_device_progress テーブル名は変更していません。
+- RMSの学習記録は同じstoreに rmsProgress / rmsSession / rmsHistory として追加します。
+- SQL再実行やSupabaseテーブル変更は想定していません。
 
-■ 公開後の確認
-- トップ画面のアプリアイコンが表示されること。
-- ブラウザのService Worker登録エラーが出ないこと。
-- 既存アカウントでログインでき、学習履歴が表示されること。
-- 別端末でも同じアカウントで同期できること。
+■ 公開・著作権上の重要な注意
+本パッケージには、RMS（レインボーモータースクール）提供PDFから抽出した問題文、解答、訂正内容、図版が含まれます。
+ユーザーより、RMS教材の問題文・解答・図版を公開GitHubリポジトリおよびGitHub Pagesで利用する許諾を取得済みとの確認を受けています。許諾された利用範囲・期間・表示条件・改変条件に従って公開してください。
 
-※ローカルでファイル参照、manifest JSON、JavaScript構文、ZIP整合性を検査しています。GitHub Pages実環境、Supabaseの実ログイン・双方向同期、iOSホーム画面への実機インストールはこのパッケージ作成時点では実地検証していません。
+■ GitHub Pagesへの反映手順
+1. ZIPを展開します。
+2. 全ファイルと assets/rms/ フォルダを、リポジトリ直下へ配置します。
+3. index.html、sw.js、rms-app.js、rms-data.js、rms-ui.css、manifest.webmanifest、各アイコン、assets/rms/ を同じ相対階層に保ちます。
+4. GitHub Pagesは main / (root) のままにします。
+5. 公開後に再読み込みし、旧版が残る場合はブラウザのタブを閉じて開き直します。
+
+■ 未実地検証事項
+- この環境ではブラウザ自動操作が管理ポリシーによりブロックされたため、実ブラウザでのクリック・ゲームパッド・iPad表示・Supabase双方向通信は未実地検証です。
+- JavaScript構文、JSON、HTML ID重複、ローカルファイル参照、Service Workerプリキャッシュ対象、設問ID、設問数、図版参照はローカル検査済みです。
+- RMS本免の文章問題には、PDFの解答表に正誤と履修番号はありますが、各問題の詳しい訂正文はありません。アプリは未提供の解説を創作せず、教本で確認するよう表示します。
+

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "普通免許AT・鴻巣一発試験マスター",
-  "short_name": "鴻巣免許学科",
-  "description": "埼玉県警・鴻巣の普通AT一発試験対策、学科ドリル、技能準備、取得ロードマップ",
+  "name": "普通免許AT・鴻巣一発試験マスター v5.1.0",
+  "short_name": "鴻巣免許 v5.1",
+  "description": "埼玉県警・鴻巣の普通AT一発試験対策。既存学科ドリルにRMS教材のアプリ内演習を追加。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

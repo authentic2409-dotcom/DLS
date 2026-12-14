@@ -1,0 +1,45 @@
+RMS PDF EXTRACTION / DATA AUDIT
+Build: DLS v5.1.0
+
+SOURCE FILES
+1. 仮免学科対策.pdf: 48 pages
+2. 本免学科対策.pdf: 40 pages
+3. 標識対策.pdf: 4 pages
+
+EXTRACTED DATA
+- Provisional regular T/F: 600 (12 x 50)
+- Provisional roundabout extras: 10, all with answer keys
+- Full regular T/F: 720 (8 x 90)
+- Full hazard prediction: 40 scenes, 3 true/false decisions each (120 scored decisions)
+- Full roundabout extra reference records: 10, no answer key in supplied PDF, not automatically scored
+- Signs / road markings: 52 T/F questions, 50 unique figure crops
+- Total records: 1,432
+- Total scored units: 600 + 10 + 720 + 120 + 52 = 1,502
+- Image / figure references: 454
+- Missing image files: 0
+- Duplicate question IDs: 0
+- Blank question text: 0
+
+CONTENT CAVEATS
+- Provisional answer sheet includes answer marks and, where provided, correction text / lesson-item references.
+- Full answer sheet contains answer marks and course-item references; it does not provide detailed correction text for every item.
+- All 40 full-license hazard scenes have three keyed decisions. Explanatory prose was not supplied for these decisions.
+- Ten full-license roundabout extras have no keyed answer in the supplied PDF; they are reference-only.
+- No new explanation was invented where the source was silent.
+- Source wording and apparent typographical oddities were retained rather than silently edited.
+
+VALIDATION
+- Unique IDs verified.
+- All source question records have nonblank text.
+- Each provisional set has 50 regular questions.
+- Each full set has 90 text questions + 5 hazard scenes.
+- Every hazard scene has exactly three answerable decisions.
+- All scoreable questions have boolean answer keys.
+- Ten full-license roundabout records are explicitly marked referenceOnly.
+- All image / figure asset references resolve to local files.
+- HTML IDs are unique.
+- Local HTML assets and Service Worker precache files exist.
+- JavaScript syntax checks: rms-app.js, rms-data.js, sw.js passed.
+
+NOT VERIFIED
+- Live browser interaction, real gamepad operation, iPad/Safari presentation, deployed GitHub Pages behavior, and Supabase real-time bidirectional synchronization were not tested in a real browser in this environment.
