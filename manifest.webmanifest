@@ -1,19 +1,13 @@
 {
   "id": "./",
-  "name": "普通免許 一発試験 学科マスター",
-  "short_name": "免許学科",
-  "description": "普通免許ATの仮免・本免学科を学ぶ独学教材。図解問題、模試、途中再開、学習記録に対応。",
-  "lang": "ja",
+  "name": "普通免許AT・鴻巣一発試験マスター",
+  "short_name": "鴻巣免許学科",
+  "description": "埼玉県警・鴻巣の普通AT一発試験対策、学科ドリル、技能準備、取得ロードマップ",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
-  "orientation": "portrait-primary",
-  "background_color": "#eef2f6",
-  "theme_color": "#051742",
+  "background_color": "#f4f7f9",
+  "theme_color": "#0b2237",
   "icons": [
     {
       "src": "./icon-192.png",

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v4.2.1';
+const CACHE_NAME = 'license-study-shell-v5.0.1';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './favicon.ico', './favicon-16.png', './favicon-32.png',
