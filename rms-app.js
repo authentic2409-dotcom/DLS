@@ -54,6 +54,11 @@ function startSet(setOverride){
  startSession(qs,{title,mode:'set',group,set:setNo});
 }
 function startSign(){startSession(shuffle(getQuestionsFor('s')),{title:'標識・標示 52問',mode:'sign',group:'s'});}
+function startHazardAll(){
+ const qs=all.filter(q=>q.group==='本免'&&q.type==='hazard').sort((a,b)=>(Number(a.set)-Number(b.set))||(Number(a.no)-Number(b.no)));
+ if(qs.length!==40){alert('本免危険予測の収録数が想定と異なります：'+qs.length+'場面');return;}
+ startSession(qs,{title:'本免・危険予測40場面（RMS教材）',mode:'hazard-all',group:'m'});
+}
 function startRoundabout(){const qs=all.filter(q=>q.group==='環状交差点'&&q.source==='RMS 仮免学科'&&isQuestionScorable(q));startSession(shuffle(qs),{title:'仮免・環状交差点 追加10問',mode:'roundabout',group:'p'});}
 function startFullReference(){const qs=all.filter(q=>q.referenceOnly&&q.source==='RMS 本免学科').sort((a,b)=>String(a.no).localeCompare(String(b.no),'ja'));startSession(qs,{title:'本免・環状交差点 参考問題',mode:'reference',group:'m',reference:true});}
 function getCurrent(){const id=state.session?.queue?.[state.session.index];return id?qById.get(id):null;}
@@ -201,6 +206,7 @@ window.rmsStartWeak=startWeak;
 window.rmsStartSet=startSet;
 window.rmsStartSetNo=startSet;
 window.rmsStartSign=startSign;
+window.rmsStartHazardAll=startHazardAll;
 window.rmsStartRoundabout=startRoundabout;
 window.rmsStartReference=referenceScreen;
 window.rmsReferenceNext=()=>{if(!state.session?.reference)return;state.session.index++;if(state.session.index>=state.session.queue.length){state.screen='home';state.session=null;store.rmsSession=null;saveStore();render();return;}sessionSave();renderActive();};
