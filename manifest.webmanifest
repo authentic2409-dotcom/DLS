@@ -1,12 +1,12 @@
 {
   "id": "./",
-  "name": "普通免許AT・鴻巣一発試験マスター v6.4.7",
-  "short_name": "鴻巣免許 v6.4.7",
+  "name": "普通免許AT・鴻巣一発試験マスター v6.4.8",
+  "short_name": "鴻巣免許 v6.4.8",
   "description": "埼玉県・鴻巣の普通AT一発試験対策。35細目対応の学科教材、模試、危険予測、技能準備を統合した学習アプリ。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f1e8",
+  "background_color": "#e5e2d9",
   "theme_color": "#244b3c",
   "icons": [
     {
