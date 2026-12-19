@@ -5,6 +5,8 @@ const data=window.RMS_DATA;
 if(!data||!Array.isArray(data.questions)){console.error('[RMS] question data not loaded');return;}
 const all=data.questions;
 const qById=new Map(all.map(q=>[q.id,q]));
+// Do not score legacy RMS statements whose blanket speed-limit wording no longer maps cleanly to the 2026-09-01 road-category rules. The original records and answer keys remain untouched.
+const CURRENT_LAW_REVIEW_IDS=new Set(['rms-m02-72','rms-m06-39']);
 const el=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeAsset=p=>typeof p==='string'&&/^assets\/rms\/[A-Za-z0-9_.-]+$/.test(p)?'./'+p:null;
@@ -13,9 +15,19 @@ const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(
 const today=()=>dateKey(new Date());
 const addDays=(n)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return dateKey(d)};
 function progress(){store.rmsProgress=store.rmsProgress&&typeof store.rmsProgress==='object'?store.rmsProgress:{};return store.rmsProgress;}
-function sessionSave(){if(state.session){state.session.updatedAt=new Date().toISOString();store.rmsSession=state.session;}saveStore();}
+function updateMainResume(){if(typeof window.renderStudyDashboard==='function')window.renderStudyDashboard();}
+function sessionSave(){if(state.session){state.session.updatedAt=new Date().toISOString();store.rmsSession=state.session;}saveStore();updateMainResume();}
 function countProgress(){const p=progress(),vals=Object.values(p);return {attempted:vals.filter(x=>(x.attempts||0)>0).length,wrong:vals.filter(x=>(x.wrong||0)>0).length,due:vals.filter(x=>x.nextAt&&x.nextAt<=today()&&x.status!=='mastered').length,mastered:vals.filter(x=>x.status==='mastered').length};}
-function isQuestionScorable(q){return q&&'correct'in q&&!q.referenceOnly;}
+function isQuestionScorable(q){return q&&'correct'in q&&!q.referenceOnly&&!CURRENT_LAW_REVIEW_IDS.has(q.id);}
+function hasUsefulSourceExplanation(q){const x=String(q?.explanation||'').trim();return !!x&&!['項目','配布','解説','説明','答え'].includes(x);}
+function currentSpeedNote(q){
+ if(!q)return '';
+ if(['rms-p08-10','rms-p10-47'].includes(q.id))return 'この設問の「60km/hを超えてはならない」は上限についての表現です。一般道路の法定最高速度が全て60km/hという意味ではありません。2026年9月1日以降、中央線・車両通行帯がなく、構造や柵等による往復方向の分離もない一般道路は原則30km/hです。例外道路は原則60km/hで、標識・標示による指定があれば指定速度に従います。';
+ if(CURRENT_LAW_REVIEW_IDS.has(q.id))return 'この設問は2026年9月1日の法定速度改正後の道路区分との関係で、元の一般化された正答を現行法の学習にそのまま使えません。問題文・元の解答キーは保存していますが、現在の採点演習からは除外しています。現行法では自動車専用道路は原則60km/h、一般道路は中央線・車両通行帯または往復方向の物理的分離の有無により原則30km/hまたは60km/hです。';
+ if(q.id==='rms-p01-35')return '元解説の「大型貨物の場合も60km/h」は現在の道路条件を省略しています。2026年9月1日以降、一般道路の法定最高速度は、中央線・車両通行帯または構造・柵等による往復方向の分離の有無で原則30km/hと60km/hに分かれます。車種だけで一律に決まるものではなく、標識・標示による指定があれば指定速度に従います。';
+ if(['rms-p05-11','rms-p11-36'].includes(q.id))return '元解説の「貨物自動車も60km/h」は道路条件を省略しています。2026年9月1日以降、一般道路の法定最高速度は車種だけで一律に分けず、中央線・車両通行帯または構造・柵等による往復方向の分離がある道路は原則60km/h、いずれもない道路は原則30km/hです。標識・標示による指定があれば指定速度に従います。';
+ return '';
+}
 function sourceGroup(group){return group==='p'?'仮免':group==='m'?'本免':'標識・標示';}
 function getQuestionsFor(group,setNo){
  let qs=all.filter(q=>group==='p'?q.group==='仮免':group==='m'?q.group==='本免':q.group==='標識・標示');
@@ -32,8 +44,8 @@ function sortByPriority(qs){const p=progress();return qs.map(q=>{let score=0;for
 function startSession(qs,meta){
  if(!qs.length){alert('この条件に該当する問題がありません。');return;}
  if(store.rmsSession&&Array.isArray(store.rmsSession.queue)&&store.rmsSession.queue.length&&!confirm('前の演習は中断保存されています。新しい演習を始めると、保存した途中位置は置き換わります。続けますか？'))return;
- const sess={id:'rms-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),title:meta.title,mode:meta.mode,group:meta.group||'',set:meta.set||0,reference:!!meta.reference,queue:qs.map(q=>q.id),index:0,pending:null,answers:{},startedAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
- state.session=sess;state.screen='active';state.feedback=null;store.rmsSession=sess;saveStore();render();document.getElementById('rms-player').scrollIntoView({behavior:'smooth',block:'start'});
+ const sess={id:'rms-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),title:meta.title,mode:meta.mode,group:meta.group||'',set:meta.set||0,roundNo:meta.roundNo||0,reference:!!meta.reference,queue:qs.map(q=>q.id),index:0,pending:null,answers:{},startedAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+ state.session=sess;state.screen='active';state.feedback=null;store.rmsSession=sess;saveStore();updateMainResume();render();document.getElementById('rms-player').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function startDaily(){
  const p=sortByPriority(getQuestionsFor('p').filter(q=>!q.referenceOnly)).slice(0,7);
@@ -54,6 +66,13 @@ function startSet(setOverride){
  startSession(qs,{title,mode:'set',group,set:setNo});
 }
 function startSign(){startSession(shuffle(getQuestionsFor('s')),{title:'標識・標示 52問',mode:'sign',group:'s'});}
+function startFiveRound(){
+ const group=state.tab;const qs=group==='p'?getQuestionsFor('p'):group==='m'?getQuestionsFor('m'):getQuestionsFor('s');
+ const key=group==='p'?'p':group==='m'?'m':'s';store.rmsRounds=store.rmsRounds||{};const roundNo=Number(store.rmsRounds[key]||0)+1;
+ if(!qs.length){alert('このカテゴリに周回対象の問題がありません。');return;}
+ startSession(shuffle(qs),{title:(group==='p'?'仮免':group==='m'?'本免':'標識・標示')+' 5周回マスター・第'+roundNo+'周',mode:'round',group:key,roundNo});
+}
+function roundStatus(){store.rmsRounds=store.rmsRounds||{};const key=state.tab;const n=Number(store.rmsRounds[key]||0);const label=key==='p'?'仮免':key==='m'?'本免':'標識・標示';const s=el('rms-round-status'),b=el('rms-round-btn');if(s)s.textContent=label+'：'+n+' / 5 周回完了'+(n>=5?'・最低周回達成':'');if(b)b.textContent='第'+(n+1)+'周を開始';}
 function startHazardAll(){
  const qs=all.filter(q=>q.group==='本免'&&q.type==='hazard').sort((a,b)=>(Number(a.set)-Number(b.set))||(Number(a.no)-Number(b.no)));
  if(qs.length!==40){alert('本免危険予測の収録数が想定と異なります：'+qs.length+'場面');return;}
@@ -64,11 +83,12 @@ function startFullReference(){const qs=all.filter(q=>q.referenceOnly&&q.source==
 function getCurrent(){const id=state.session?.queue?.[state.session.index];return id?qById.get(id):null;}
 function activeImages(q){const paths=q.group==='標識・標示'?(q.figureAssets||[]):(q.imageAssets||[]);return paths.map(safeAsset).filter(Boolean);}
 function renderHome(){
+ roundStatus();
  const p=countProgress();
  const cat=state.tab;
- const total=cat==='p'?600:cat==='m'?840:52;
+ const total=cat==='p'?600:cat==='m'?838:52;
  const scorable=cat==='p'?getQuestionsFor('p').length:cat==='m'?getQuestionsFor('m').length:getQuestionsFor('s').length;
- const learned=all.filter(q=>cat==='p'?(q.group==='仮免'&&q.type!=='roundabout-extra'&&/^([1-9]|[1-4][0-9]|50)$/.test(q.no)):cat==='m'?q.group==='本免':q.group==='標識・標示').reduce((sum,q)=>sum+itemProgressIds(q).filter(id=>(progress()[id]?.attempts||0)>0).length,0);
+ const learned=all.filter(q=>cat==='p'?(q.group==='仮免'&&q.type!=='roundabout-extra'&&/^([1-9]|[1-4][0-9]|50)$/.test(q.no)):cat==='m'?(q.group==='本免'&&(isQuestionScorable(q)||q.type==='hazard')):q.group==='標識・標示').reduce((sum,q)=>sum+itemProgressIds(q).filter(id=>(progress()[id]?.attempts||0)>0).length,0);
  const setCount=cat==='p'?12:cat==='m'?8:1;
  const countSelect=el('rms-count-select');if(countSelect){countSelect.innerHTML='<option value="10">10問・短時間</option><option value="20" selected>20問・標準</option><option value="all">セット全問</option>';}
  const setList=el('rms-set-list');
@@ -89,13 +109,14 @@ function renderHome(){
  if(el('rms-metric-due'))el('rms-metric-due').textContent=p.due;
  if(el('rms-metric-mastered'))el('rms-metric-mastered').textContent=p.mastered;
  if(el('rms-category-title'))el('rms-category-title').textContent=cat==='p'?'仮免学科':cat==='m'?'本免学科':'標識・標示';
- if(el('rms-category-note'))el('rms-category-note').textContent=cat==='p'?'仮免：全12セット。各50問の正誤問題に加え、環状交差点の追加10問を別メニューで練習できます。':cat==='m'?'本免：全8セット。文章90問と危険予測5場面を収録。危険予測は3判断をまとめて解きます。':'標識・標示：52問。原本の図版を設問に合わせて表示します。';
- if(el('rms-category-count'))el('rms-category-count').textContent=cat==='m'?'720文章問題＋40場面／120判断':`${scorable.toLocaleString('ja-JP')}問`;
+ if(el('rms-category-note'))el('rms-category-note').textContent=cat==='p'?'仮免：全12セット。各50問の正誤問題に加え、環状交差点の追加10問を別メニューで練習できます。':cat==='m'?'本免：全8セット。文章720問と危険予測40場面を収録。うち法改正後の条件に当てはめにくい旧教材2問は採点演習から一時除外しています。危険予測は3判断をまとめて解きます。':'標識・標示：52問。原本の図版を設問に合わせて表示します。';
+ if(el('rms-category-count'))el('rms-category-count').textContent=cat==='m'?'718採点文章問題＋40場面／120判断':cat==='p'?'600採点問題':`${scorable.toLocaleString('ja-JP')}問`;
  const resume=store.rmsSession;
  const resumeBox=el('rms-resume');
  if(resumeBox){if(resume&&Array.isArray(resume.queue)&&resume.queue.length){resumeBox.hidden=false;const idx=Math.min(resume.index||0,resume.queue.length-1);el('rms-resume-title').textContent=resume.title||'保存した演習';el('rms-resume-sub').textContent=`${idx+1} / ${resume.queue.length} 問目から再開`; }else resumeBox.hidden=true;}
- if(el('rms-weak-btn'))el('rms-weak-btn').disabled=!all.some(q=>needsReview(q));
- if(el('rms-weak-sub'))el('rms-weak-sub').textContent=all.some(q=>needsReview(q))?'間違い・迷った・復習期限の問題を優先':'まだ復習対象はありません';
+ const hasEligibleReview=all.some(q=>(isQuestionScorable(q)||q.type==='hazard')&&needsReview(q));
+ if(el('rms-weak-btn'))el('rms-weak-btn').disabled=!hasEligibleReview;
+ if(el('rms-weak-sub'))el('rms-weak-sub').textContent=hasEligibleReview?'間違い・迷った・復習期限の問題を優先':'まだ復習対象はありません';
  if(el('rms-learning-state'))el('rms-learning-state').textContent=`${learned} / ${total} 単位に学習記録あり`;
 }
 function setTab(tab){state.tab=tab;renderHome();}
@@ -105,22 +126,47 @@ function renderQuestionBody(q){
  const hazard=q.type==='hazard';
  const head=`<div class="rms-qmeta"><span class="rms-chip">${esc(q.displaySet||q.group)}</span><span class="rms-subtle">${hazard?'危険予測・3つの判断':q.group==='標識・標示'?'標識・標示':'正誤問題'}　／　問題 ${esc(q.no)}</span></div>`;
  if(state.session.reference){return `${head}<h3 class="rms-qtitle">${esc(q.text)}</h3>${images}<div class="rms-inline-note">この10問は本免PDFに掲載されていますが、対応する解答キーを確認できないため採点対象にしていません。参考資料として本文と図版を閲覧できます。</div><div class="rms-next-actions"><button class="btn secondary" onclick="rmsReturnHome()">一覧に戻る</button><button class="btn" onclick="rmsReferenceNext()">次の参考問題</button></div>`;}
+ if(CURRENT_LAW_REVIEW_IDS.has(q.id)){return `${head}<h3 class="rms-qtitle">${esc(q.text)}</h3>${images}<div class="rms-inline-note"><strong>現行法の再照合中のため採点対象外</strong><br>${esc(currentSpeedNote(q))}<p class="rms-subtle">原本の問題文と正答キーを残したまま、この設問では回答・採点・学習進捗の記録を行いません。</p></div><div class="rms-next-actions"><button class="btn" onclick="rmsSkipLegacyLaw()">この設問を飛ばして次へ</button><button class="btn secondary" onclick="rmsReturnHome()">一覧に戻る</button></div>`;}
  if(!hazard){const answered=!!state.session.pending?.submitted;return `${head}${images}<h3 class="rms-qtitle">${esc(q.text)}</h3>${answered?'':`<div class="rms-answer-row"><button class="rms-answer-btn true" onclick="rmsAnswer(true)"><span class="symbol">○</span> 正しい</button><button class="rms-answer-btn false" onclick="rmsAnswer(false)"><span class="symbol">×</span> 誤り</button></div>`}<div id="rms-feedback-slot"></div>`;}
  const pending=state.session.pending?.answers||{};
  const opts=q.options||[];
  const rows=opts.map(o=>{const chosen=Object.prototype.hasOwnProperty.call(pending,o.no);return `<div class="rms-hazard-row"><p><strong>判断 ${esc(o.no)}</strong>　${esc(o.text)}</p><div class="rms-hazard-choices"><button class="${pending[o.no]===true?'selected true':''}" onclick="rmsHazardChoice('${o.no}',true)">○ 正しい</button><button class="${pending[o.no]===false?'selected false':''}" onclick="rmsHazardChoice('${o.no}',false)">× 誤り</button></div></div>`;}).join('');
  return `${head}${images}<h3 class="rms-qtitle">${esc(q.prompt||q.text)}</h3><div class="rms-hazard-list">${rows}</div><div id="rms-feedback-slot"></div>${state.session.pending?.submitted?'':`<div class="rms-next-actions"><button class="btn" onclick="rmsSubmitHazard()" ${Object.keys(pending).length!==3?'disabled':''}>3つの判断を採点する</button></div>`}`;
 }
+
+function rmsReasoningGuide(text){
+ const t=String(text||'');
+ const rules=[
+  [/信号|灯火|点滅|青色|黄色|赤色|矢印/, '信号の種類ごとに「進行できるか」「一時停止が必要か」「安全確認が必要か」を分けて確認する。警察官等の交通整理がある場合は、その指示も優先関係に含める。','第1章第2・3節'],
+  [/標識|標示|中央線|車両通行帯|通行区分/, '標識・標示の意味、規制区間、対象車両、例外条件を確認する。線の色だけでなく、何を禁止・指定しているかを正確に読む。','第1章第2節・第5章'],
+  [/歩行者|横断歩道|自転車横断帯|子供|高齢者/, '歩行者等の有無が明らかでないときは停止できる速度で接近する。横断中または横断しようとする歩行者がいるときは、横断を妨げない。死角や停止車両の陰も予測する。','第5章第3節'],
+  [/自転車等|追抜|側方通過|自転車.*右側/, '自転車・特定小型原動機付自転車の側方を通るときは、「追越し」と「追抜きのための右側通過」を区別する。追越しでは安全な間隔を空けるか徐行する。追抜きのため右側を通過するときに十分な間隔がない場合は、間隔に応じた安全な速度で進行する。','第5章第3節7'],
+  [/交差点|右折|左折|環状交差点|優先/, '進行方向、優先関係、徐行・一時停止義務、横断歩行者、自転車の巻き込みを別々に確認する。合図や先に進入したことだけで優先権は生じない。','第5章第4節'],
+  [/追越|追い越|進路変更|合図|車線|車両通行帯/, '追越し・進路変更の可否は、禁止場所、道路標示、前方・対向・後続車、側方間隔をセットで確認する。合図を出しても安全確認は省略できない。','第5章第5・6節'],
+  [/速度|最高速度|時速|km\/h|制動距離|停止距離|車間距離/, '法定速度・標識等による指定速度・道路状況に応じた安全速度を区別する。最高速度以下でも、天候・視界・路面に応じて減速し、停止距離を見込む。','第5章第7節'],
+  [/踏切|鉄道|遮断機|警報機/, '踏切直前での一時停止と安全確認、警報機作動中の進入禁止、出口側の混雑による踏切内停止の回避を確認する。','第5章・第6章'],
+  [/雨|雪|霧|凍結|悪天候|夜間|灯火|視界/, '視界と路面状態の悪化を想定し、速度を落とし、車間距離を長めに確保する。灯火は自車の視認性と他者への眩惑の両方を考える。','第6章'],
+  [/飲酒|酒気|酒類|アルコール|疲労|睡眠|眠気|病気|薬/, '運転者本人の状態だけでなく、車両提供・酒類提供など周囲の関与も確認する。安全運転に支障がある状態では運転を開始・継続しない。','第4章第1節'],
+  [/高速|本線車道|加速車線|減速車線|停止表示器材|後退/, '高速道路では進入・退出、車間距離、故障時の停止位置、後続車への警告、退避を整理する。本線上での後退・転回はしない。','第7章'],
+  [/二輪|バイク|ヘルメット|オートバイ/, '二輪車の被視認性、車体の不安定さ、ヘルメットの着用、カーブ前の減速と急操作回避を確認する。','第8章'],
+  [/事故|負傷|救護|故障|災害|地震|火災/, '事故時は停止、負傷者救護、道路上の危険防止、警察への報告を順に確認する。二次事故を防ぐ行動も重要。','第10章'],
+  [/点検|整備|タイヤ|ブレーキ|積載|荷物|定員|車両の使用者|所有者/, '日常点検と定期検査は別の役割を持つ。車両状態、積載・乗車定員、使用者等の管理責任を区別して確認する。','第4章・第11章']
+ ];
+ for(const [re,guide,chapter] of rules){if(re.test(t))return {guide,chapter};}
+ return {guide:'文の中の条件語（必ず・いつでも・だけ・場合を除き等）を拾い、原則と例外、対象となる道路・車両・人、必要な行動を教則の該当項目で照合する。原本に訂正文がない場合は、断定的な理由を補わず、該当条項を確認する。',chapter:'教則の該当項目を確認'};
+}
+function rmsExplainHtml(text){const x=rmsReasoningGuide(text);return `<div class="rms-inline-note"><strong>理解補助 / ${esc(x.chapter)}</strong><br>${esc(x.guide)}<p class="rms-subtle">これはRMS原本に記載された訂正文ではなく、設問テーマに沿った確認ガイドです。正答キーは提供された原本の解答表に基づきます。</p></div>`;}
+
 function renderFeedback(q){
  const pending=state.session.pending;if(!pending||!pending.submitted)return '';
  const hazard=q.type==='hazard';
  let html='';
  if(hazard){
   const correctCount=(q.options||[]).filter(o=>pending.answers?.[o.no]===o.correct).length;
-  html+=`<div class="rms-feedback ${correctCount===3?'good':'bad'}"><h4>${correctCount===3?'3つとも正解':'正解 '+correctCount+' / 3'}</h4><p>正答と照合しました。各判断の正誤を確認し、理由が説明できるかチェックしてください。</p><div class="rms-answer-explain">${(q.options||[]).map(o=>`<p><strong>判断${o.no}：${o.correct?'○ 正しい':'× 誤り'}</strong><br>${esc(o.text)}</p>`).join('')}<p>このPDFの解答表には正誤キーが掲載されていますが、詳しい訂正文はありません。状況判断の理由は教本で確認してください。</p></div></div>`;
+  html+=`<div class="rms-feedback ${correctCount===3?'good':'bad'}"><h4>${correctCount===3?'3つとも正解':'正解 '+correctCount+' / 3'}</h4><p>正答と照合しました。各判断の正誤を確認し、理由が説明できるかチェックしてください。</p><div class="rms-answer-explain">${(q.options||[]).map(o=>`<p><strong>判断${o.no}：${o.correct?'○ 正しい':'× 誤り'}</strong><br>${esc(o.text)}</p>${rmsExplainHtml(o.text)}`).join('')}</div></div>`;
  }else{
   const ok=!!pending.correct;
-  html+=`<div class="rms-feedback ${ok?'good':'bad'}"><h4>${ok?'正解です':'不正解です'}</h4><p>正答：<strong>${q.correct?'○ 正しい':'× 誤り'}</strong></p><div class="rms-answer-explain">${q.explanation?`<p>${esc(q.explanation)}</p>`:`<p>この解答欄には追加の訂正文がありません。正誤の理由を教本で確認してください。</p>`}${q.lesson?`<p><strong>${q.source==='RMS 本免学科'?'履修番号':'教習項目'}：${esc(q.lesson)}</strong></p>`:''}</div></div>`;
+  html+=`<div class="rms-feedback ${ok?'good':'bad'}"><h4>${ok?'正解です':'不正解です'}</h4><p>正答：<strong>${q.correct?'○ 正しい':'× 誤り'}</strong></p><div class="rms-answer-explain">${currentSpeedNote(q)?`<div class="rms-inline-note"><strong>2026年法改正に関する補足</strong><br>${esc(currentSpeedNote(q))}</div>`:hasUsefulSourceExplanation(q)?`<p>${esc(q.explanation)}</p>`:rmsExplainHtml(q.text)}${q.lesson?`<p><strong>${q.source==='RMS 本免学科'?'履修番号':'教習項目'}：${esc(q.lesson)}</strong></p>`:''}</div></div>`;
  }
  html+=`<div class="rms-next-actions"><button class="btn secondary" onclick="rmsAdvance(false)">まだ不安・復習に回す</button><button class="btn" onclick="rmsAdvance(true)">理解した・次へ</button></div>`;
  return html;
@@ -133,6 +179,7 @@ function renderActive(){
  el('rms-player-count').textContent=`${idx+1} / ${total}`;
  el('rms-player-bar').style.width=((idx+1)/total*100)+'%';
  el('rms-player-body').innerHTML=renderQuestionBody(q);
+ el('rms-player-body').querySelectorAll('.rms-visuals img').forEach(img=>{img.addEventListener('error',()=>{if(!img.dataset.retry){img.dataset.retry='1';const u=new URL(img.getAttribute('src'),document.baseURI);u.searchParams.set('dlsRetry',String(Date.now()));img.src=u.href;return;}const fallback=document.createElement('div');fallback.className='rms-image-fallback';fallback.setAttribute('role','img');fallback.setAttribute('aria-label',img.alt+'を読み込めません');fallback.textContent=(img.alt||'標識図版')+'：画像を読み込めません。教材一覧に戻り、再度開いてください。';img.replaceWith(fallback);},{once:false});});
  const feedback=renderFeedback(q);
  if(feedback){const slot=el('rms-feedback-slot');if(slot)slot.innerHTML=feedback;}
  el('rms-home').hidden=true;
@@ -145,7 +192,7 @@ function renderResults(){
  for(const [,v] of entries){total+=v.total||1;correct+=v.correct||0;}
  const pct=total?Math.round(correct/total*100):0;
  el('rms-player-title').textContent='演習結果';el('rms-player-count').textContent=`${entries.length} 問`;el('rms-player-bar').style.width='100%';
- el('rms-player-body').innerHTML=`<div class="rms-qmeta"><span class="rms-chip">${esc(session.title)}</span><span class="rms-subtle">今回の結果</span></div><div class="rms-summary"><div class="rms-summary-score">${correct} / ${total}</div><h3>${pct}% 正答率</h3><p class="rms-subtle">危険予測は3つの判断をそれぞれ1判断として集計しています。国家試験の配点とは異なる練習記録です。</p></div><div class="rms-actions"><button class="btn" onclick="rmsReviewWrongFromLast()">今回の間違いを復習</button><button class="btn secondary" onclick="rmsReturnHome()">教材一覧へ戻る</button></div>`;
+ el('rms-player-body').innerHTML=`<div class="rms-qmeta"><span class="rms-chip">${esc(session.title)}</span><span class="rms-subtle">今回の結果</span></div><div class="rms-summary"><div class="rms-summary-score">${correct} / ${total}</div><h3>${pct}% 正答率</h3><p class="rms-subtle">危険予測は3つの判断をそれぞれ1判断として集計しています。国家試験の配点とは異なる練習記録です。</p></div><div class="rms-actions">${session.mode==='round'?`<div class="rms-inline-note">${Number(store.rmsRounds?.[session.group]||0)} / 5 周回完了。5周を最低ラインとして、必要なら6周目以降も続けられます。</div><button class="btn" onclick="rmsStartFiveRound()">次の周回へ</button>`:''}<button class="btn secondary" onclick="rmsReviewWrongFromLast()">今回の間違いを復習</button><button class="btn secondary" onclick="rmsReturnHome()">教材一覧へ戻る</button></div>`;
 }
 function render(){
  const home=el('rms-home'),player=el('rms-player');if(!home||!player)return;
@@ -184,20 +231,21 @@ function advance(confident){
  sessionSave();renderActive();
 }
 function finishSession(){
- const sess=state.session;if(sess){const entries=Object.entries(sess.answers||{});let total=0,correct=0;for(const [,v] of entries){total+=v.total||1;correct+=v.correct||0;}store.rmsHistory=Array.isArray(store.rmsHistory)?store.rmsHistory:[];store.rmsHistory.push({id:sess.id,title:sess.title,mode:sess.mode,startedAt:sess.startedAt,endedAt:new Date().toISOString(),questions:entries.length,correct,total,percent:total?Math.round(correct/total*100):0});store.rmsHistory=store.rmsHistory.slice(-60);}
- state.screen='results';state.session=state.session||sess;store.rmsSession=null;saveStore();render();
+ const sess=state.session;if(sess){if(sess.mode==='round'){store.rmsRounds=store.rmsRounds||{};const key=sess.group||'p';store.rmsRounds[key]=Number(store.rmsRounds[key]||0)+1;}const entries=Object.entries(sess.answers||{});let total=0,correct=0;for(const [,v] of entries){total+=v.total||1;correct+=v.correct||0;}store.rmsHistory=Array.isArray(store.rmsHistory)?store.rmsHistory:[];store.rmsHistory.push({id:sess.id,title:sess.title,mode:sess.mode,startedAt:sess.startedAt,endedAt:new Date().toISOString(),questions:entries.length,correct,total,percent:total?Math.round(correct/total*100):0});store.rmsHistory=store.rmsHistory.slice(-60);}
+ state.screen='results';state.session=state.session||sess;store.rmsSession=null;saveStore();updateMainResume();render();
 }
+function skipLegacyLaw(){if(!state.session)return;state.session.pending=null;state.session.index++;if(state.session.index>=state.session.queue.length){finishSession();return;}sessionSave();renderActive();}
 function reviewWrongFromLast(){
  const sess=state.session;if(!sess)return;
  const ids=Object.keys(sess.answers||{}).filter(id=>{if(id.includes('#'))return false;const q=qById.get(id);if(!q)return false;if(q.type==='hazard')return (q.options||[]).some(o=>sess.answers[id]?.correct<3);return sess.answers[id]?.correct===0;});
- let qs=ids.map(id=>qById.get(id)).filter(Boolean);
+ let qs=ids.map(id=>qById.get(id)).filter(q=>q&&isQuestionScorable(q)||q&&q.type==='hazard');
  // For hazard scenes keep all three judgements together for a coherent second attempt.
  if(!qs.length){alert('今回の演習に間違いはありません。');return;}
  startSession(qs,{title:'今回の間違いを復習',mode:'review-last',group:'mix'});
 }
-function returnHome(){state.screen='home';state.session=null;store.rmsSession=null;saveStore();render();el('rms-study').scrollIntoView({behavior:'smooth',block:'start'});}
-function resumeSession(){const s=store.rmsSession;if(!s||!Array.isArray(s.queue)||!s.queue.length)return;state.session=s;state.screen=s.reference?'active':'active';render();el('rms-player').scrollIntoView({behavior:'smooth',block:'start'});}
-function exitSession(){if(!confirm('演習を中断して保存します。あとで続きから再開できます。'))return;store.rmsSession=state.session;saveStore();state.screen='home';state.session=null;render();el('rms-study').scrollIntoView({behavior:'smooth',block:'start'});}
+function returnHome(){state.screen='home';state.session=null;store.rmsSession=null;saveStore();updateMainResume();render();el('rms-study').scrollIntoView({behavior:'smooth',block:'start'});}
+function resumeSession(){const s=store.rmsSession;if(!s||!Array.isArray(s.queue)||!s.queue.length)return;const section=el('rms-study');if(section?._dlsFold)section._dlsFold.set(true,true);state.session=s;state.screen='active';updateMainResume();render();el('rms-player').scrollIntoView({behavior:'smooth',block:'start'});}
+function exitSession(){if(!confirm('演習を中断して保存します。あとで続きから再開できます。'))return;store.rmsSession=state.session;saveStore();state.screen='home';state.session=null;updateMainResume();render();el('rms-study').scrollIntoView({behavior:'smooth',block:'start'});}
 function referenceScreen(){const qs=all.filter(q=>q.referenceOnly&&q.source==='RMS 本免学科');startSession(qs.sort((a,b)=>Number(a.no.replace(/[^0-9]/g,''))-Number(b.no.replace(/[^0-9]/g,''))),{title:'本免・環状交差点 参考問題（採点対象外）',mode:'reference',group:'m',reference:true});}
 function refresh(){if(el('rms-study'))render();}
 window.rmsSetTab=setTab;
@@ -206,11 +254,14 @@ window.rmsStartWeak=startWeak;
 window.rmsStartSet=startSet;
 window.rmsStartSetNo=startSet;
 window.rmsStartSign=startSign;
+window.rmsStartFiveRound=startFiveRound;
 window.rmsStartHazardAll=startHazardAll;
 window.rmsStartRoundabout=startRoundabout;
 window.rmsStartReference=referenceScreen;
 window.rmsReferenceNext=()=>{if(!state.session?.reference)return;state.session.index++;if(state.session.index>=state.session.queue.length){state.screen='home';state.session=null;store.rmsSession=null;saveStore();render();return;}sessionSave();renderActive();};
 window.rmsResume=resumeSession;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&state.session)sessionSave();});
+window.addEventListener('pagehide',()=>{if(state.session)sessionSave();});
 window.rmsAnswer=answer;
 window.rmsHazardChoice=hazardChoice;
 window.rmsSubmitHazard=submitHazard;
@@ -218,6 +269,7 @@ window.rmsAdvance=advance;
 window.rmsReturnHome=returnHome;
 window.rmsExit=exitSession;
 window.rmsReviewWrongFromLast=reviewWrongFromLast;
+window.rmsSkipLegacyLaw=skipLegacyLaw;
 window.rmsRefresh=refresh;
 window.rmsRender=render;
 // Restore no active question view automatically. The learner can explicitly resume.
