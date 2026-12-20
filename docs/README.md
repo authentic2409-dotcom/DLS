@@ -1,9 +1,6 @@
 # DLS ドキュメント
 
-- [リポジトリ整理計画・調査結果](REPOSITORY_CLEANUP_PLAN.md)
 - [変更履歴](changelog/)
 - [監査・QA・カバレッジ資料](audits/)
-- [旧版README](archive/readmes/)
-- [旧版リリース更新ガイド](archive/release-guides/)
 
-旧版資料は履歴として保存しています。現在のアプリの使い方や公開手順の基準は、リポジトリ直下の [README.md](../README.md) を参照してください。
+ルート直下の [README.md](../README.md) を現行版の入口・運用説明として使用してください。旧版のREADMEと更新ガイドは現行の公開運用に不要なため、Git履歴を残したまま公開ツリーから除外しています。
