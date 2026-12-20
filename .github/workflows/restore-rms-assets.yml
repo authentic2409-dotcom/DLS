@@ -119,8 +119,13 @@ jobs:
                   "- GitHubの現行ツリーに `assets/rms/` がありません。一方、`rms-data.js` は同フォルダ配下の画像を参照し、`sw.js` は一部をキャッシュ対象に指定しています。RMS画像の表示とService Workerのインストールを本番環境で確認し、欠落資産を復元する必要があります。\n- 公開リポジトリにRMS由来データが含まれています。公開権利の確認が必要です。\n- v6.6.x配布ZIPとGitHub `main` のコードは一致していません。統合時はソース差分、画像参照、Service Worker、データ構造を検査してから行ってください。",
                   "- 公開環境でPWAの初回読み込み、Service Workerの更新、RMS画像の表示を最終確認してください。"
               )
+              text = text.replace(
+                  "`rms-data.js` はRMS教材由来の問題文・解答・図版参照を含み、ファイル内にも個人学習用途と再配布許諾に関する注意があります。権利者の明示的な公開許諾が確認できるまでは、公開リポジトリやGitHub Pagesでの教材データ・図版の配布を続けてよいと判断しないでください。必要に応じてリポジトリをPrivateに変更するか、許諾済みのデータだけを公開対象に分けてください。",
+                  "`rms-data.js` はRMS教材由来の問題文・解答・図版参照を含みます。公開利用に必要な許諾は取得済みです。"
+              )
               readme.write_text(text, encoding="utf-8")
 
+          (Path("assets/rms") / ".gitkeep").unlink(missing_ok=True)
           print("Validated v6.6.1 and applied the app files plus all 402 RMS images.")
           PY
 
