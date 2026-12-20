@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - DLS_v6.6.1_Clean_Package_Study_Icon.zip
+      - .github/workflows/restore-rms-assets.yml
 
 permissions:
   contents: write
@@ -81,7 +82,7 @@ jobs:
                   name[len(prefix):]
                   for name in names
                   if name.startswith(prefix + "assets/rms/")
-                  and len(PurePosixPath(name).parts) == 3
+                  and len(PurePosixPath(name).parts) == 4
               }
 
               if len(data_refs) != 402:
