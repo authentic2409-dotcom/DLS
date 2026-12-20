@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="普通車AT限定の運転免許試験、一発試験の独学用教材。仮免・本免学科と技能の模試・練習・進捗管理を一つのHTMLに収録。"><meta name="theme-color" content="#244b3c">
-<meta name="application-name" content="普通免許 学科マスター">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="普通車AT限定の運転免許試験、一発試験の独学用教材。仮免・本免学科と技能の模試・練習・進捗管理を一つのHTMLに収録。"><meta name="theme-color" content="#142b43">
+<meta name="application-name" content="DLS鴻巣">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="免許学科">
+<meta name="apple-mobile-web-app-title" content="DLS鴻巣">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="shortcut icon" href="./favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>普通免許AT 学科・技能マスター v6.4.9</title><style>
+<title>普通免許AT 学科・技能マスター v6.6.1</title><style>
 :root{--bg:#eef2f6;--paper:#fff;--ink:#172532;--muted:#617181;--line:#d7e0e8;--blue:#155b91;--bluebg:#eaf3fa;--green:#176a4a;--greenbg:#eaf6ef;--red:#9b342e;--redbg:#fff0ee;--amber:#8b6100;--amberbg:#fff7df;--shadow:0 5px 18px rgba(25,45,65,.06)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}a{color:var(--blue);text-underline-offset:3px}.wrap{max-width:1120px;margin:auto;padding:22px 18px 70px}.hero{padding:22px 0}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--blue)}h1{font-size:clamp(28px,5vw,43px);line-height:1.24;margin:8px 0 12px;letter-spacing:-.02em}h2{font-size:24px;line-height:1.3;margin:0 0 12px}h3{font-size:18px;line-height:1.4;margin:0 0 7px}.lead{font-size:17px;color:#344958;max-width:80ch}.meta{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:99px;background:#fff;color:#536575}.tag.blue{background:var(--bluebg);color:var(--blue);border-color:#c9ddec}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}.alert{border-left:5px solid var(--amber);background:var(--amberbg);padding:13px 15px;border-radius:8px;margin:13px 0}.alert.red{border-left-color:var(--red);background:var(--redbg)}.muted,.small{color:var(--muted)}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:11px;background:#fff;padding:15px}.card p:last-child{margin-bottom:0}.nav{position:sticky;top:0;z-index:20;background:rgba(238,242,246,.95);backdrop-filter:blur(10px);padding:8px 0;display:flex;gap:7px;overflow-x:auto}.nav a{flex:none;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;color:#34495a}.btn{border:0;border-radius:9px;background:var(--blue);color:#fff;font:inherit;font-weight:700;padding:10px 15px;cursor:pointer}.btn.secondary{background:#e5eef5;color:var(--blue);border:1px solid #cad9e5}.btn.red{background:#9b342e}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.stat{background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:12px}.stat strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;font-size:14px;min-width:610px}th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}th{background:#f3f6f8;font-size:12px;color:#4a5b68}tr:last-child td{border-bottom:0}.checklist{display:grid;gap:8px}.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}.check:last-child{border:0}.check input{width:19px;height:19px;margin-top:4px;flex:none;accent-color:var(--blue)}.check input:checked+span{text-decoration:line-through;color:#84919a}.steps{display:grid;gap:10px}.step{display:grid;grid-template-columns:34px 1fr;gap:11px;border-top:1px solid var(--line);padding:12px 0}.step:first-child{border-top:0}.stepno{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:800}.quizbox{background:#f6f8fa;border:1px solid var(--line);border-radius:13px;padding:16px}.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px}.qtext{font-size:19px;font-weight:700;line-height:1.55;margin:13px 0}.choice{display:flex;gap:10px;align-items:flex-start;padding:11px;margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:9px;cursor:pointer}.choice input{margin-top:6px;accent-color:var(--blue)}.qfeedback{padding:12px;border-radius:9px;margin-top:12px}.qfeedback.good{background:var(--greenbg);border:1px solid #cbe5d5}.qfeedback.bad{background:var(--redbg);border:1px solid #eed0cc}.progress{height:8px;border-radius:99px;background:#dfe6ec;overflow:hidden;margin:10px 0 14px}.progress span{display:block;height:100%;background:var(--blue);width:0}.hazsvg{width:100%;height:auto;display:block;border-radius:9px;border:1px solid var(--line);margin:12px 0}.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--blue)}.pill{display:inline-block;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:800;background:var(--bluebg);color:var(--blue)}.pill.green{background:var(--greenbg);color:var(--green)}.pill.red{background:var(--redbg);color:var(--red)}.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:28px}.resultbig{font-size:32px;font-weight:800}.reviewitem{padding:12px 0;border-bottom:1px solid var(--line)}.reviewitem:last-child{border:0}
 @media(max-width:650px){.wrap{padding:13px 11px 50px}.panel{padding:15px}.nav{margin:0 -11px;padding:8px 11px}h2{font-size:21px}.qtext{font-size:17px}}
@@ -851,15 +852,270 @@ th,td{border-bottom-color:#e6e1d6!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 
+
+<style id="dls-v6.5.1-kounosu-lesson-guidance">
+.lesson-guidance-panel{background:#c9c5b9!important;color:#303830!important}
+.lesson-guidance-panel p,.lesson-guidance-panel li,.lesson-guidance-panel small{color:#384238}
+.lesson-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(210px,.72fr);gap:18px;align-items:stretch;padding:24px;border:1px solid #596a5b;border-radius:16px;background:#263f32;color:#f0ecdf;box-shadow:0 5px 15px rgba(30,37,31,.10)}
+.lesson-hero-copy h2{margin:8px 0 10px;color:#f2eee2!important;font-size:clamp(22px,2.4vw,30px);line-height:1.4;font-weight:650}
+.lesson-hero-copy p{max-width:68ch;margin:0;color:#e1e4d9!important;font-size:15px;line-height:1.85}
+.lesson-kicker{display:block;color:#d5c39c!important;font-size:11px;font-weight:700;letter-spacing:.14em}
+.lesson-hero-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.lesson-hero-tags span{padding:6px 10px;border:1px solid #75806c;border-radius:999px;background:#354b3b;color:#f0ecdf;font-size:11px;font-weight:600}
+.lesson-hero-side{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:18px;border:1px solid #887957;border-radius:12px;background:#3b4a3a;color:#f0ecdf}
+.lesson-hero-side small{color:#e1d0a9!important;font-size:10px;letter-spacing:.13em;font-weight:700}
+.lesson-hero-side strong{color:#fffaf0!important;font-size:22px;line-height:1.55}
+.lesson-hero-side span{color:#e1e4d9!important;font-size:12px;line-height:1.7}
+.lesson-local-nav{margin-top:16px;background:#bcb8ad!important;border-color:#969487!important}
+.lesson-local-nav a{background:#c9c5b9!important;border-color:#999587!important;color:#303830!important}
+.lesson-local-nav a:hover{background:#c0bcae!important}
+.lesson-subsection{margin-top:28px;padding-top:24px;border-top:1px solid #a7a396}
+.lesson-section-heading{margin-bottom:16px}
+.lesson-section-heading>span{color:#665638;font-size:10px;font-weight:750;letter-spacing:.15em}
+.lesson-section-heading h3{margin:5px 0 5px;color:#2e3d32;font-size:22px;line-height:1.45;font-weight:650}
+.lesson-section-heading p{margin:0;color:#414b41;font-size:14px;line-height:1.75}
+.lesson-route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lesson-route-card{border:1px solid #969487;border-radius:13px;overflow:hidden;background:#bdb9ad;color:#303830}
+.lesson-route-head{padding:15px 17px;background:#344b3a;color:#f1edde;display:flex;flex-direction:column;gap:5px}
+.lesson-route-head span{color:#d9c79f;font-size:10px;font-weight:750;letter-spacing:.14em}
+.lesson-route-head b{color:#fffaf0;font-size:17px;line-height:1.5}
+.lesson-route-head em{color:#e2e5d9;font-style:normal;font-size:12px}
+.lesson-route-standard .lesson-route-head{background:#5a5545}
+.lesson-route-standard .lesson-route-head span{color:#e4d2aa}
+.lesson-flow{list-style:none;counter-reset:lesson-flow;margin:0;padding:15px 17px 10px}
+.lesson-flow li{counter-increment:lesson-flow;position:relative;padding:0 0 16px 38px;border-left:1px solid #929083;margin-left:12px}
+.lesson-flow li:last-child{border-left-color:transparent;padding-bottom:3px}
+.lesson-flow li:before{content:counter(lesson-flow);position:absolute;left:-13px;top:0;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#6c7659;color:#fffaf0;font-size:11px;font-weight:750}
+.lesson-flow b{display:block;color:#2e3b31;font-size:14px;line-height:1.5}
+.lesson-flow small{display:block;margin-top:3px;color:#414b41!important;font-size:12px;line-height:1.65}
+.lesson-flow-result b{color:#3d6043}
+.lesson-route-note{margin:0 14px 14px;padding:11px 12px;border-left:3px solid #776342;border-radius:5px;background:#d0cbbb;color:#3e4439;font-size:12px;line-height:1.7}
+.lesson-important-note{margin-top:14px;padding:14px 16px;border:1px solid #9b9077;border-left:4px solid #796540;border-radius:9px;background:#d0c8b8;color:#393e34;font-size:13px;line-height:1.8}
+.lesson-important-note strong{color:#57462b}
+.lesson-special-grid{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.55fr);gap:14px}
+.lesson-fee-card{padding:19px;border:1px solid #8e856f;border-radius:13px;background:#d1c8b5;color:#3c4037}
+.lesson-fee-card .lesson-kicker{color:#5c4a2c!important}
+.lesson-fee{display:block;margin:7px 0 0;color:#3a4939;font-size:38px;font-weight:750;line-height:1.1}
+.lesson-fee span{margin-left:4px;font-size:17px}
+.lesson-fee-sub{margin-top:7px;color:#41483e;font-size:13px;font-weight:650}
+.lesson-fee-alt{margin-top:12px;padding-top:10px;border-top:1px solid #b2a78f;color:#45483d;font-size:12px;line-height:1.65}
+.lesson-fee-card a{display:inline-block;margin-top:15px;color:#304c37!important;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lesson-special-detail{padding:17px;border:1px solid #9c9a8b;border-radius:13px;background:#c1c0b4;color:#303830}
+.lesson-special-detail h4,.lesson-provider-card h4,.lesson-skill-playbook h4{margin:0 0 12px;color:#2e3d32;font-size:16px;font-weight:650}
+.lesson-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lesson-module-grid>div{padding:12px;border:1px solid #a6a496;border-radius:9px;background:#cbc8bb}
+.lesson-module-grid b{display:block;color:#344c38;font-size:13px}
+.lesson-module-grid small{display:block;margin-top:4px;color:#454b41!important;font-size:11px;line-height:1.55}
+.lesson-special-detail p{margin:13px 0 0;color:#3f483f;font-size:12px;line-height:1.75}
+.lesson-cost-comparison{margin-top:14px;padding:15px 16px;border:1px solid #a39d8e;border-radius:11px;background:#c4c0b4;color:#303830}
+.lesson-cost-compare-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:10px}
+.lesson-cost-compare-head span{color:#514328;font-size:10px;font-weight:750;letter-spacing:.12em}
+.lesson-cost-compare-head b{color:#344c38;font-size:13px}
+.lesson-cost-compare-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lesson-cost-compare-grid>div{padding:12px;border:1px solid #aaa698;border-radius:8px;background:#cbc7ba}
+.lesson-cost-compare-grid small{display:block;color:#424a40;font-size:11px}
+.lesson-cost-compare-grid strong{display:block;margin:5px 0 2px;color:#2f4636;font-size:23px;font-weight:750}
+.lesson-cost-compare-grid em{display:block;color:#514c40;font-size:10px;line-height:1.55;font-style:normal}
+.lesson-cost-compare-grid .lesson-cost-difference{background:#bcb8ad;border-color:#969183}
+.lesson-cost-comparison>p{margin:10px 0 0;color:#424a40;font-size:11px;line-height:1.7}
+@media(max-width:760px){.lesson-cost-compare-head{display:block}.lesson-cost-compare-grid{grid-template-columns:1fr}}
+.lesson-independent-note{margin-top:13px;padding:15px 17px;border:1px solid #9d998d;border-left:4px solid #6b765a;border-radius:10px;background:#c4c1b5;color:#303830}
+.lesson-independent-note b{display:block;color:#344c38;font-size:14px}
+.lesson-independent-note p{margin:6px 0 8px;color:#424a40!important;font-size:12px;line-height:1.75}
+.lesson-independent-note a{color:#344c38!important;font-size:12px;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.lesson-caution-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:13px}
+.lesson-caution-grid>div{padding:13px;border:1px solid #a39f91;border-radius:9px;background:#c4c1b5}
+.lesson-caution-grid b{color:#4b432f;font-size:13px}
+.lesson-caution-grid p{margin:5px 0 0;color:#444a40;font-size:12px;line-height:1.7}
+.lesson-provider-card{padding:17px;border:1px solid #9e9a8e;border-radius:13px;background:#bebaae}
+.lesson-provider-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.lesson-provider-head h4{margin:5px 0;color:#293b30;font-size:18px}
+.lesson-provider-head p{margin:0;color:#414b41;font-size:13px;line-height:1.65}
+.lesson-provider-head p a{color:#344c38!important;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.lesson-provider-actions{display:flex;gap:7px;flex-wrap:wrap}
+.lesson-provider-actions .btn{white-space:nowrap}
+.lesson-provider-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:15px}
+.lesson-provider-facts>div{padding:12px;border-radius:9px;background:#c9c5b9;border:1px solid #aaa69b}
+.lesson-provider-facts b{display:block;color:#304936;font-size:13px}
+.lesson-provider-facts small{display:block;margin-top:4px;color:#424b42!important;font-size:11px;line-height:1.6}
+.lesson-price-heading{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:17px}
+.lesson-price-heading h4{margin:0;color:#2e3d32;font-size:15px}
+.lesson-price-heading a{color:#344e3a!important;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lesson-price-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
+.lesson-price-grid>div{padding:12px;border:1px solid #a7a396;border-radius:9px;background:#cbc7ba}
+.lesson-price-grid small{display:block;color:#4b5046!important;font-size:11px}
+.lesson-price-grid strong{display:block;margin-top:5px;color:#2f4636;font-size:17px}
+.lesson-price-foot{margin:10px 0 0;color:#454a40;font-size:11px;line-height:1.7}
+.lesson-skill-playbook{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.lesson-skill-playbook article{padding:16px;border:1px solid #9d9a8d;border-radius:12px;background:#c5c1b5;color:#303830}
+.lesson-step{display:inline-block;margin-bottom:7px;color:#514328;font-size:10px;font-weight:750;letter-spacing:.12em}
+.lesson-skill-playbook h4{font-size:15px}
+.lesson-skill-playbook ul{padding-left:18px;margin:0;color:#3c463d}
+.lesson-skill-playbook li{padding:3px 0;color:#3f483f;font-size:12px;line-height:1.65}
+.lesson-small-note{margin:10px 0 0;padding-top:9px;border-top:1px solid #aaa69b;color:#5b503b!important;font-size:11px;line-height:1.65}
+.lesson-training-principle{display:flex;flex-direction:column;gap:5px;margin-top:13px;padding:15px 17px;border-radius:10px;background:#344b3a;color:#f1edde}
+.lesson-training-principle b{color:#e1d0a9;font-size:12px}
+.lesson-training-principle span{color:#f0ecdf;font-size:13px;line-height:1.7}
+.lesson-check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.lesson-check-grid label{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid #a7a396;border-radius:10px;background:#c3bfb3;cursor:pointer}
+.lesson-check-grid input{flex:0 0 auto;margin-top:3px;accent-color:#405b42}
+.lesson-check-grid b{display:block;color:#2e3d32;font-size:13px}
+.lesson-check-grid small{display:block;margin-top:4px;color:#424a40!important;font-size:11px;line-height:1.6}
+.lesson-contact-card{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:13px;padding:16px;border:1px solid #8d8a7f;border-radius:11px;background:#c8c3b6}
+.lesson-contact-card b{color:#303c31;font-size:14px}
+.lesson-contact-card p{margin:4px 0 0;color:#434a40;font-size:12px;line-height:1.65}
+.lesson-contact-card .btn{flex:0 0 auto}
+.lesson-sources-details{margin-top:18px;border:1px solid #a29e91;border-radius:10px;background:#c3bfb3;color:#303830}
+.lesson-sources-details summary{padding:13px 15px;color:#344c38;font-weight:650;cursor:pointer}
+.lesson-sources-details ul{margin:0;padding:0 18px 10px 34px}
+.lesson-sources-details li{margin:6px 0;color:#424a40;font-size:11px;line-height:1.65}
+.lesson-sources-details a{color:#315239!important;text-decoration:underline;text-underline-offset:2px}
+.lesson-sources-note{margin:0;padding:11px 15px 14px;border-top:1px solid #aaa69b;color:#514c40!important;font-size:11px;line-height:1.65}
+.lesson-link-card{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0;padding:17px;border:1px solid #9a978a;border-radius:11px;background:#bebaae}
+.lesson-link-card h3{margin:4px 0;color:#2e3d32;font-size:16px}
+.lesson-link-card p{margin:0;color:#424a40;font-size:12px;line-height:1.65}
+.lesson-link-card .lesson-kicker{color:#665536!important}
+@media(max-width:760px){.lesson-hero{grid-template-columns:1fr;padding:18px}.lesson-hero-side{padding:14px}.lesson-route-grid,.lesson-special-grid,.lesson-skill-playbook{grid-template-columns:1fr}.lesson-caution-grid{grid-template-columns:1fr}.lesson-provider-head{display:block}.lesson-provider-actions{margin-top:12px}.lesson-provider-facts{grid-template-columns:1fr}.lesson-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-check-grid{grid-template-columns:1fr}.lesson-contact-card,.lesson-link-card{display:block}.lesson-contact-card .btn,.lesson-link-card .btn{margin-top:12px;width:100%}}
+@media(prefers-reduced-motion:reduce){.lesson-guidance-panel *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<style id="dls-v6.6.0-responsive-device-optimization">
+/* DLS v6.6.0: device-specific responsive layout system */
+:root{--dls-touch-target:48px;--dls-content-max:1320px}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:hidden;overscroll-behavior-x:none}
+.wrap{width:min(100%,var(--dls-content-max));margin-inline:auto}
+img,svg,video,canvas{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+button,.btn,.kon-button,.exam-start-btn,.home-primary,.choice{ -webkit-tap-highlight-color:transparent }
+:focus-visible{outline:2px solid #e2c68a!important;outline-offset:3px}
+.tablewrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.grid,.home-stats-v6,.home-shortcuts-v6,.dls-hub-grid,.lesson-route-grid,.lesson-special-grid,.lesson-skill-playbook,.kon-top,.kon-lesson{min-width:0}
+.grid>* , .panel>* , .card>*{min-width:0}
+/* Desktop: use available width without stretching reading lines. */
+@media (min-width:1200px){
+ .wrap{padding:26px 30px 96px}
+ .hero{padding:32px 36px}
+ .panel{padding:22px 24px}
+ .nav{gap:8px;padding:10px 0}
+ .nav a{padding:9px 13px;font-size:13px}
+ .home-stats-v6{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .home-shortcuts-v6{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dls-hub-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .quizbox,.rms-player,.lesson-guidance-panel{max-width:100%}
+ .qtext{max-width:78ch}
+}
+/* Laptop and landscape tablet: avoid narrow side-by-side cards. */
+@media (min-width:761px) and (max-width:1199px){
+ .wrap{padding:20px 20px 82px}
+ .hero{padding:24px 26px}
+ .panel{padding:18px}
+ .home-stats-v6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-shortcuts-v6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dls-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kon-stage{grid-template-columns:72px minmax(0,1fr) 145px}
+ .lesson-route-grid,.lesson-special-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* iPad portrait and large phones: tablet-first touch layout. */
+@media (min-width:601px) and (max-width:900px){
+ .wrap{padding:18px 18px 88px}
+ .hero{padding:22px;border-radius:19px}
+ .hero h1{font-size:clamp(28px,4.2vw,38px)}
+ .panel{padding:17px;border-radius:14px}
+ .nav{position:sticky;top:0;margin-inline:-18px;padding:9px 18px;gap:8px}
+ .nav a{min-height:42px;display:inline-flex;align-items:center}
+ .home-stats-v6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-shortcuts-v6{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dls-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kon-stage{grid-template-columns:1fr;gap:6px}
+ .kon-duration{justify-self:start;text-align:left}
+ .lesson-hero{grid-template-columns:1fr}
+ .lesson-route-grid,.lesson-special-grid,.lesson-skill-playbook{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .quizbox{padding:18px}
+ .choice{min-height:56px;padding:13px 14px}
+ .btn,.kon-button,.exam-start-btn{min-height:48px}
+ .mobile-dock{display:flex}
+}
+/* iPhone: one-column content, readable type, generous controls and safe areas. */
+@media (max-width:600px){
+ html{scroll-padding-top:72px}
+ body{font-size:15px;line-height:1.65}
+ .wrap{width:100%;padding:10px 12px calc(92px + env(safe-area-inset-bottom))}
+ .hero{padding:17px 15px;margin:5px 0 12px;border-radius:15px}
+ .hero h1{font-size:clamp(24px,6.4vw,31px);line-height:1.28}
+ .hero h2{font-size:20px}
+ .hero .lead{font-size:14px;line-height:1.65}
+ h2{font-size:20px;line-height:1.35}
+ h3{font-size:16px}
+ .panel{padding:14px 13px;margin:11px 0;border-radius:13px}
+ .card{padding:12px;border-radius:10px}
+ .nav{position:sticky;top:0;margin:0 -12px;padding:7px 12px;gap:6px;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}
+ .nav a{min-height:42px;display:inline-flex;align-items:center;padding:7px 10px;font-size:12px;white-space:nowrap}
+ .grid,.home-stats-v6,.home-shortcuts-v6,.dls-hub-grid,.lesson-route-grid,.lesson-special-grid,.lesson-skill-playbook,.kon-top,.kon-lesson{grid-template-columns:minmax(0,1fr)!important}
+ .home-stat{min-height:76px}
+ .home-shortcut{min-height:58px}
+ .dls-hub-card{min-height:0;padding:13px}
+ .quizbox{padding:12px;border-radius:12px}
+ .qhead{font-size:12px}
+ .qtext{font-size:17px;line-height:1.6;margin:11px 0}
+ .choice{min-height:54px;padding:12px 11px;gap:9px;font-size:15px}
+ .choice input{width:21px;height:21px;margin-top:2px}
+ .qfeedback,.instant-feedback{padding:12px;font-size:14px}
+ .btn,.kon-button,.exam-start-btn,.home-primary,.round-btn{min-height:48px;padding:11px 13px;font-size:14px}
+ .row{gap:7px}
+ .row>.btn,.row>.kon-button{flex:1 1 130px}
+ .stat{padding:10px}
+ .stat strong{font-size:21px}
+ .tablewrap{margin-inline:0;border-radius:8px}
+ table{font-size:12px;min-width:560px}
+ th,td{padding:8px 9px}
+ .kon-stage{grid-template-columns:minmax(0,1fr);gap:5px;padding:12px}
+ .kon-duration{justify-self:start;text-align:left}
+ .kon-table{min-width:560px}
+ .lesson-hero{grid-template-columns:1fr;padding:15px;gap:12px}
+ .lesson-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lesson-provider-head{display:block}
+ .lesson-provider-actions{margin-top:10px}
+ .lesson-provider-actions .btn{width:100%}
+ .license-sync-dialog{padding:15px!important}
+ .license-sync-actions .btn{flex:1 1 100%;min-height:48px}
+ .mobile-dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-around;gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));}
+ .mobile-dock a{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;line-height:1.2}
+ input,select,textarea{font-size:16px!important;min-height:44px;max-width:100%}
+ .foot{font-size:11px}
+}
+/* Small iPhone widths. */
+@media (max-width:375px){
+ .wrap{padding-inline:9px}
+ .hero{padding:14px 12px}
+ .panel{padding:12px 10px}
+ .home-stats-v6{gap:7px}
+ .home-stat strong{font-size:21px}
+ .qtext{font-size:16px}
+ .choice{padding:10px;font-size:14px}
+ .lesson-price-grid{grid-template-columns:1fr}
+}
+/* iPad landscape: use two columns, keep comfortable touch targets. */
+@media (min-width:901px) and (max-width:1199px){
+ .wrap{max-width:1180px;padding-inline:24px}
+ .home-stats-v6{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .home-shortcuts-v6{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dls-hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lesson-hero{grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style>
 </head>
 <body><div class="wrap">
 <header class="hero">
  <div style="display:flex;align-items:center;gap:13px;margin:0 0 12px">
-  <img src="./icon-192.png" width="64" height="64" alt="普通免許 学科マスターのアプリアイコン" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(5,23,66,.2);flex:none">
-  <div><div class="eyebrow">DIRECT EXAM MASTER FILE / VERSION 6.4.9</div><div class="hero-brandline">普通免許 AT一発試験・鴻巣専用アプリ v6.4.9</div></div>
+  <img src="./icon-192.png" width="64" height="64" alt="DLS Study: 本から目標へ進む道を描いたアプリアイコン" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(5,23,66,.2);flex:none">
+  <div><div class="eyebrow">DLS STUDY SYSTEM / LEARN · PRACTICE · PASS</div><div class="hero-brandline">普通免許 AT一発試験・鴻巣専用アプリ v6.6.1</div></div>
  </div>
  <div class="meta"><span class="tag blue">埼玉県・鴻巣一発試験専用 / 2026年12月20日更新</span><span class="tag">普通車 AT限定想定</span><span class="tag">ローカル保存＋クラウド同期</span><span class="tag">学科特化・技能補助</span></div>
- <h1>普通免許 AT一発試験<br>鴻巣ルート・学科マスター v6.4.9</h1>
+ <h1>普通免許 AT一発試験<br>鴻巣ルート・学科マスター v6.6.1</h1>
  <p class="lead">埼玉県警・鴻巣運転免許センターでの普通AT直接受験に特化。仮免・本免の学科演習、危険予測イラスト、公式配分模試、誤答復習に加え、取得ロードマップ、受験予約、持参物、路上練習ログ、費用、鴻巣での技能練習先を一元管理します。問題は公式出題基準に沿ったオリジナル練習問題です。</p>
 </header>
 
@@ -881,7 +1137,7 @@ th,td{border-bottom-color:#e6e1d6!important}
 
 <section class="home-dashboard v6-home" id="home-dashboard" aria-labelledby="homeTitle">
  <div class="home-heading-v6">
-  <div class="eyebrow">YOUR STUDY DESK / DLS 6.4.9</div>
+  <div class="eyebrow">YOUR STUDY DESK / DLS 6.6.1</div>
   <h2 id="homeTitle">今日の学習を、ここから始める。</h2>
   <p>迷わず学習を始め、間違いを理解し、次の課題につなげるためのホームです。</p>
  </div>
@@ -924,7 +1180,7 @@ th,td{border-bottom-color:#e6e1d6!important}
 <section class="panel" id="overview">
  <h2>埼玉・鴻巣の普通AT直接受験ルート</h2>
  <nav class="section-nav" aria-label="受験準備メニュー">
-  <a href="#konosu-roadmap">取得ロードマップ</a><a href="#admin">持参物・費用・受験当日</a>
+  <a href="#konosu-roadmap">取得ロードマップ</a><a href="#lesson-guidance">技能講習・特定教習</a><a href="#admin">持参物・費用・受験当日</a>
  </nav>
  <div class="alert info"><strong>実車練習について：</strong>このアプリは試験知識・練習計画・振り返りを支援します。実車の操作と安全判断は、法定条件を満たす環境で指導者の評価を受けてください。</div>
 
@@ -963,8 +1219,8 @@ th,td{border-bottom-color:#e6e1d6!important}
   <article class="kon-stage"><div class="kon-stage-num">STAGE 3</div><div><h3>鴻巣で仮免技能</h3><p>日程は技能試験予約の空き次第 / 場内実技</p><div class="kon-stage-body"><ul><li>学科合格後、技能試験は別途受験日指定・予約が必要。技能試験係へ平日9:00〜11:00または13:00〜15:00に電話・対面で確認。</li><li>AT試験車の有無・当日の集合場所・持参物・再試験費用は予約時に確認。</li><li>安全確認、発進停止、交差点、進路変更、狭路・方向変換等は試験実施要領に従う。旧来の教習所課題を本免ATの標準課題と混同しない。</li></ul><strong>持参：</strong>受験票・本人確認書類等、県警から指定された書類、眼鏡等、黒色ボールペン。学科受験時の提出物や必要書類は予約時にも再確認。</div><label class="kon-check"><input type="checkbox" data-konosu-check="pSkillBooking"><span>仮免技能の日程を指定してもらった。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="pSkillPass"><span>仮免技能に合格し、有効な仮免許証を受け取った。</span></label></div><div class="kon-duration">予約待ち＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage3"></div></div></article>
   <article class="kon-stage"><div class="kon-stage-num">STAGE 4</div><div><h3>仮免取得後の路上練習</h3><p>法定最低 5日以上 / 本免技能試験の前3か月以内</p><div class="kon-stage-body"><ul><li>仮免許証を携帯し、練習車の前後に「仮免許練習中」標識を見やすく表示。</li><li>同乗指導者は、練習車を運転できる第一種免許を通算3年以上（免許停止期間を除く）保有する人、または当該車種の第二種免許を受けた人など法定資格を満たす必要がある。</li><li>高速道路・自動車専用道路・交通の頻繁な道路では練習不可。練習以外の目的で運転しない。</li><li>各練習日を路上練習申告書に記録。法令上の最低日数は5日。1日あたりの時間は県警ページで数値指定されていないため、教材推奨時間を法定条件と誤認しない。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="road5"><span>路上練習5日以上を行い、申告書を記入した。</span></label></div></div><div class="kon-duration">5日以上・1〜3週目安<div class="kon-date">開始日 <input type="date" data-konosu-date="stage4"></div></div></article>
   <article class="kon-stage"><div class="kon-stage-num">STAGE 5</div><div><h3>本免学科の独学</h3><p>推奨 10〜21日 / 路上練習と並行可能</p><div class="kon-stage-body"><ul><li>文章問題90問と危険予測イラスト5場面の形式で練習。</li><li>採点上、イラスト問題は各場面3つの判断すべて正解で2点。部分点はない。</li><li>交通状況判断・標識・数字・例外規定を重点的に復習。</li><li>受験GO目標は未見模試95/100以上を3回連続（教材独自基準）。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="mAcademic"><span>本免の未見模試95点以上を3回連続で達成した。</span></label></div></div><div class="kon-duration">10〜21日（推奨）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage5"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 6</div><div><h3>本免AT技能の実車対策・受験日指定</h3><p>推奨 2〜6時限以上から評価で調整 / 予約待ちは変動</p><div class="kon-stage-body"><ul><li>路上：信号・一時停止、右左折、横断歩道、路端停車・発進、車線変更、障害物回避、歩行者・自転車対応。</li><li>場内：方向変換または縦列駐車、障害物設置場所の通過。</li><li>指導者に試験官役を依頼し、合図の時期・確認順・停止位置・進路選択・危険行為の有無を評価してもらう。</li><li>技能試験予約は技能試験係へ電話・対面。平日9:00〜11:00、13:00〜15:00。</li></ul><strong>持参：</strong>有効な仮免許証、路上練習申告書、本人確認書類、写真2枚（6か月以内・3×2.4cm）、住民票関係書類、眼鏡等、黒色ボールペン。取消処分歴等に該当する場合は追加書類。</div><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillReady"><span>指導者が路上・場内の両方で本免技能の受験水準と評価した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillBooking"><span>本免技能の受験日を指定してもらった。</span></label></div><div class="kon-duration">練習＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage6"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 7</div><div><h3>技能合格後の講習・免許交付</h3><p class="kon-cost">取得時講習等 17,750円（通常）</p><div class="kon-stage-body"><ul><li>技能合格後、普通車講習12,200円＋応急救護処置講習5,550円を受講しないと免許証が交付されない。免除対象は県警窓口で確認。</li><li>鴻巣の太陽グループ運転教育センターでは、同等内容の普通一種「特定教習」を前倒しで実施。公開料金18,600円、1日8時限。修了証明書が認められると合格当日交付の扱いになると案内されている。</li><li>通常の取得時講習と前倒し特定教習を二重に申し込まない。受講前に埼玉県警・教習所へ証明書の扱いと受講可能時期を確認。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="courseDone"><span>取得時講習または有効な特定教習を修了した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="licenseIssued"><span>免許証／マイナ免許証の交付を受けた。</span></label></div></div><div class="kon-duration">講習1日＋交付<div class="kon-date">予定日 <input type="date" data-konosu-date="stage7"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 6</div><div><h3>本免AT技能の実車対策・受験日指定</h3><p>推奨 2〜6時限以上から診断で調整 / 予約待ちは変動</p><div class="kon-stage-body"><ul><li>路上：信号・一時停止、右左折、横断歩道、路端停車・発進、車線変更、障害物回避、歩行者・自転車への対応。</li><li>場内：現行の普通AT試験で指定される方向変換または縦列駐車等。課題は受験時の県警案内を優先。</li><li>指導者に試験官役を依頼し、合図の時期・確認順・停止位置・進路選択・危険行為の有無を評価してもらう。最初に診断を受け、弱点だけのポイント教習から始める。</li><li><strong>合格日交付を目指す場合：</strong>本免技能試験の前に特定教習を予約・修了し、普通一種に使える終了証明書の正式名称・有効期限・提出方法を確認しておく（詳細は「技能講習・特定教習ガイド」）。</li><li>技能試験予約は技能試験係へ電話・対面。平日9:00〜11:00、13:00〜15:00。</li></ul><strong>持参：</strong>有効な仮免許証、路上練習申告書、本人確認書類、写真2枚（6か月以内・3×2.4cm）、住民票関係書類、眼鏡等、黒色ボールペン。取消処分歴等に該当する場合は追加書類。</div><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillReady"><span>指導者が路上・場内の両方で本免技能の受験水準と評価した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillBooking"><span>本免技能の受験日を指定してもらった。</span></label></div><div class="kon-duration">練習＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage6"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 7</div><div><h3>本免技能合格後の講習確認・免許交付</h3><p class="kon-cost">事前特定教習：18,600円（太陽グループ公開額）</p><div class="kon-stage-body"><ul><li>通常ルート：技能合格後、対象者は普通車講習12,200円＋応急救護処置講習5,550円を修了。埼玉県警は、必要な講習を受けていない場合は講習受講の通知後に免許証を交付すると案内。</li><li>事前ルート：特定教習は原則として本免技能試験前に修了し、指定教習課程の終了証明書を免許申請時に提出できれば、合格日交付を目指せる。証明書は講習修了から1年以内のものが必要。受講順序は教習所と県警へ事前確認。</li><li>太陽グループは普通一種特定教習を1日8時限・18,600円（応急救護免除者13,500円）と掲載。受講条件・受講時期・証明書一式の正式名称は予約時に確認。</li><li>事前教習を受ければ即日交付が保証されるわけではない。受験資格、適性、必要書類、証明書の確認、交付事務・窓口処理など全条件が整った場合の目標ルート。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="courseDone"><span>取得時講習または有効な特定教習を修了し、証明書を保管した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="licenseIssued"><span>免許証／マイナ免許証の交付を受けた。</span></label></div></div><div class="kon-duration">事前教習1日または合格後講習<div class="kon-date">予定日 <input type="date" data-konosu-date="stage7"></div></div></article>
  </div>
  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="kon-button" type="button" onclick="konosuPlanExport()">ロードマップを書き出す</button><button class="kon-button secondary" type="button" onclick="konosuPlanPrint()">印刷・PDF保存</button><span class="kon-small">進捗・目標日は同じSupabaseアカウントで他端末に同期されます。</span></div>
 </section>
@@ -992,12 +1248,7 @@ th,td{border-bottom-color:#e6e1d6!important}
   <div class="card"><h3>技能試験の予約</h3><p>電話・対面で受験日指定。</p><p><strong>090-4827-1702</strong></p><p>平日9:00〜11:00 / 13:00〜15:00（祝休日・12/29〜1/3を除く）。</p></div>
   <div class="card"><h3>運転免許センター</h3><p>〒365-8501 埼玉県鴻巣市鴻巣405-4</p><p><strong>048-543-2001</strong></p><p><a href="https://www.police.pref.saitama.lg.jp/" target="_blank" rel="noopener">埼玉県警察公式サイト</a></p></div>
  </div>
- <h3>技能の追加講習・スクール候補</h3>
- <div class="kon-lesson">
-  <div class="card"><span class="pill">第一候補・鴻巣</span><h3>太陽グループ 運転教育センター</h3><p>免許センター至近。公式案内は、鴻巣市内の本番と同じ路上・同じ車で練習できると明記。Kounosu一本のルートと最も整合します。</p><p><strong>普通一種AT：</strong>入所金11,000円／2時限教習13,200円／8時限パック51,000円／30時限パック177,200円（税込）。費用の合算・対象時間・パックの適用は申込時に確認。</p><p><strong>特定教習：</strong>18,600円、1日8時限。取得時講習同等として前倒し可能と案内。</p><p>〒365-0032 鴻巣市中央1-31 / 048-543-3500</p><p><a href="https://www.taiyo-group.co.jp/konosu/price/" target="_blank" rel="noopener">料金表</a> ・ <a href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">教習・特定教習</a> ・ <a href="https://www.taiyo-group.co.jp/konosu/access/" target="_blank" rel="noopener">アクセス</a></p><p class="kon-small">予約制。初回に「普通ATの新規・試験場直接受験」「仮免場内と本免路上・方向変換/縦列」「法定5日路上練習の記録対応範囲」を伝えて必要時限を見積もる。</p></div>
-  <div class="card"><span class="pill">東京の講習を使う場合</span><h3>東京の試験場向け講習は慎重に</h3><p>東京の鮫洲・府中専用コースや試験直前講習は、鴻巣の試験車・路上ルートを再現するとは限りません。基本操作の補習には使えても、鴻巣の本番対策としての費用対効果は低下します。</p><p>東京のスクールへ問い合わせる場合、契約前に次を確認してください。</p><ul><li>鴻巣市内での路上教習に対応するか。</li><li>鴻巣の試験車と同等のAT車か。</li><li>場内の方向変換・縦列駐車・障害物通過を練習できるか。</li><li>路上練習申告書の5日分に算入できる教習か（法定要件を満たす同乗者・仮免許・標識が前提）。</li><li>教習料、車両費、出張費、キャンセル料込みの総額。</li></ul><p class="kon-small">現時点で鴻巣専用のコース・車両対応と総額が公表情報で確認できた第一候補は上記の運転教育センターです。東京スクールの東京試験場向けパッケージを、鴻巣用として購入することは勧めません。</p></div>
- </div>
- <details class="kon-details"><summary>技能教習を最低限に抑えるための依頼テンプレート</summary><div class="inside"><p>「普通ATの新規取得で、鴻巣の指定教習所卒業以外の直接受験を予定しています。仮免前の場内技能、本免前の鴻巣路上、現行普通ATの方向変換または縦列駐車、障害物通過を練習したいです。最初に技能評価を受けて、必要な時限だけ申し込みたいです。2時限・8時限パックの税込総額、試験車と同じ車か、路上練習申告書に記録可能な条件、特定教習18,600円の受講タイミングを教えてください。」</p><button class="kon-button secondary" type="button" onclick="navigator.clipboard?.writeText('普通ATの新規取得で、鴻巣の指定教習所卒業以外の直接受験を予定しています。仮免前の場内技能、本免前の鴻巣路上、現行普通ATの方向変換または縦列駐車、障害物通過を練習したいです。最初に技能評価を受けて、必要な時限だけ申し込みたいです。2時限・8時限パックの税込総額、試験車と同じ車か、路上練習申告書に記録可能な条件、特定教習18,600円の受講タイミングを教えてください。')">問い合わせ文をコピー</button></div></details>
+ <div class="lesson-link-card"><div><span class="lesson-kicker">SKILL PRACTICE / SPECIAL TRAINING</span><h3>技能対策講習・特定教習の比較と申込準備</h3><p>鴻巣の場内・路上対策、ポイント教習の料金、特定教習の内容、即日交付を目指す2つの手順、申込前チェックを別セクションにまとめました。</p></div><a class="btn" href="#lesson-guidance">講習ガイドを見る →</a></div>
  <h3>このページの最終確認チェック</h3>
  <div class="checklist">
   <label class="check"><input type="checkbox" data-key="ad1_pretest_check_v2"><span>受験日・仮免許証の有効期限・必要書類を確認した。</span></label>
@@ -1254,12 +1505,45 @@ th,td{border-bottom-color:#e6e1d6!important}
  <p class="rms-disclaimer">学習用の外部教材記録です。RMS原本に訂正文・解説がない問題は、アプリ独自のテーマ別理解補助を表示します。これはRMS公式解説ではありません。問題文・正答・図版の第三者への公開・再配布は、権利者の書面許諾と利用条件を別途確認してください。法令・試験実施基準は最新の警察庁・埼玉県警の案内を優先してください。</p>
 </section>
 
+<section class="panel lesson-guidance-panel" id="lesson-guidance">
+ <div class="lesson-hero"><div class="lesson-hero-copy"><span class="lesson-kicker">KOUNOSU / SKILL LESSON & LICENSE DELIVERY</span><h2>技能試験対策講習・特定教習ガイド</h2><p>学科はDLSで独学。実車は必要な課題だけを鴻巣で練習。そして特定教習を先に終えておけば、技能合格後の免許交付を同日に進められる可能性があります。</p><div class="lesson-hero-tags"><span>普通一種 AT</span><span>鴻巣直接受験</span><span>必要な講習だけを選ぶ</span></div></div><div class="lesson-hero-side"><small>IMPORTANT ROUTE</small><strong>特定教習は<br>本免技能より前に</strong><span>証明書の有効期間と提出方法を事前確認</span></div></div>
+ <nav class="section-nav lesson-local-nav" aria-label="技能講習ガイド"><a href="#lesson-delivery">免許交付ルート</a><a href="#lesson-special">特定教習</a><a href="#lesson-skill">技能対策講習</a><a href="#lesson-check">申込チェック</a></nav>
+ <section class="lesson-subsection" id="lesson-delivery"><div class="lesson-section-heading"><span>01 / LICENSE DELIVERY</span><h3>免許交付までの2つのルート</h3><p>分岐点は「免許申請時点で、必要な講習を修了した証明が確認できるか」です。</p></div><div class="lesson-route-grid">
+  <article class="lesson-route-card lesson-route-fast"><div class="lesson-route-head"><span>ROUTE A</span><b>事前に特定教習を修了</b><em>合格日交付を目指す</em></div><ol class="lesson-flow"><li><b>仮免許を取得</b><small>有効な仮免許・受講条件を確認</small></li><li><b>本免学科に合格・技能試験を予約</b><small>学科合格後、技能試験日を指定</small></li><li><b>特定教習を修了</b><small>本免技能試験より前に普通一種の指定課程を終え、証明書を受領</small></li><li class="lesson-flow-result"><b>本免技能に合格・免許交付手続き</b><small>証明書・適性・申請条件などが確認でき、窓口処理が完了すれば合格日交付が可能</small></li></ol><div class="lesson-route-note">特定教習の修了証明書は、免許申請時に修了日から1年を経過していないものを提出する必要があります。</div></article>
+  <article class="lesson-route-card lesson-route-standard"><div class="lesson-route-head"><span>ROUTE B</span><b>事前に特定教習を受けない</b><em>合格後に取得時講習</em></div><ol class="lesson-flow"><li><b>仮免許を取得</b><small>路上練習などの受験条件を満たす</small></li><li><b>本免学科に合格・技能試験に合格</b><small>特定教習を事前に修了していない場合</small></li><li><b>取得時講習を受講</b><small>普通車講習・応急救護処置講習など、該当する講習を修了</small></li><li class="lesson-flow-result"><b>講習完了の確認後に交付</b><small>埼玉県警の事務要領では、必要な講習が未了の場合、受講した旨の通知後に交付</small></li></ol><div class="lesson-route-note">埼玉県警の掲載額：普通車講習12,200円＋応急救護処置講習5,550円。免除の有無は個別に確認してください。</div></article>
+ </div><div class="lesson-important-note"><strong>即日交付について：</strong>埼玉県警の事務要領では、免許証は原則として試験合格日に交付。ただし、法定講習を受けていない人は講習受講通知後の交付です。したがって、事前特定教習は合格日交付を目指すための準備であり、即日交付を保証するものではありません。</div><div class="lesson-cost-comparison"><div class="lesson-cost-compare-head"><span>FEE COMPARISON / PUBLISHED AMOUNTS</span><b>公開額の単純比較</b></div><div class="lesson-cost-compare-grid"><div><small>事前の特定教習</small><strong>18,600円</strong><em>太陽グループ掲載額</em></div><div><small>合格後の通常講習</small><strong>17,750円</strong><em>普通車12,200円＋応急救護5,550円</em></div><div class="lesson-cost-difference"><small>差額</small><strong>＋850円</strong><em>特定教習の公開額が高い</em></div></div><p>これは公開されている講習料金だけの比較です。応急救護の免除、個別の受講義務、別途必要な技能練習費などで総額は変わります。事前特定教習の主な価値は、料金の安さではなく、本免技能合格後に別日で講習を受ける工程を減らし、合格日交付を目指せることです。</p></div></section>
+ <section class="lesson-subsection" id="lesson-special"><div class="lesson-section-heading"><span>02 / SPECIAL TRAINING</span><h3>特定教習だけを先に受ける選択肢</h3><p>通常の技能対策レッスンとは別の法定講習です。技能講習パックを契約せず、特定教習のみ受講できるかは申込先へ確認します。</p></div><div class="lesson-special-grid"><div class="lesson-fee-card"><span class="lesson-kicker">TAIYO GROUP / PUBLISHED FEE</span><strong class="lesson-fee">18,600<span>円</span></strong><div class="lesson-fee-sub">普通一種 / 1日・8時限</div><div class="lesson-fee-alt">応急救護の免除対象者：13,500円（教習所掲載額。該当条件を要確認）</div><a href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">教習所の特定教習案内 ↗</a></div><div class="lesson-special-detail"><h4>掲載されているカリキュラム</h4><div class="lesson-module-grid"><div><b>応急救護</b><small>救護の学科・実技、AED等</small></div><div><b>危険予測</b><small>実車による危険予測教習</small></div><div><b>観察・討議</b><small>観察学習と危険予測ディスカッション</small></div><div><b>高速道路</b><small>高速道路教習・まとめ</small></div></div><p>太陽グループは埼玉県公安委員会から普通一種を含む特定教習の指定を受けていると案内しています。修了時の証明書の正式名称・内訳・提出方法は予約時に確認してください。</p></div></div><div class="lesson-independent-note"><b>「特定教習のみ」で受講するという選択肢</b><p>ご提示のAI-RA・普通一種ページでは、技能講習とは別に特定教習のみで受講する形態が案内されています。技能練習は必要な分だけ別途行い、法定講習だけを単独で受ける組み合わせも検討できます。ただし、AI-RAの受講条件・料金・現在の受付状況、および鴻巣の教習所での単独申込可否はそれぞれ直接確認してください。</p><a href="https://www.ai-ra.net/training_plan/normal_specific/" target="_blank" rel="noopener">AI-RA：普通一種・特定教習の案内 ↗</a></div><div class="lesson-caution-grid"><div><b>受講タイミング</b><p>同校は、本免学科・技能の受験中または合格後でも受講できると案内。合格日交付を目指すなら、証明書を技能試験合格前に用意する必要があるため、予約時に順序を確認してください。</p></div><div><b>有効期間</b><p>警察庁通知では、講習終了証明書は免許申請時に修了日から1年を経過していないものを添付するとされています。</p></div><div><b>二重受講を避ける</b><p>事前特定教習と合格後の取得時講習を二重に申し込まないよう、対象講習・免除範囲・証明書を先に確認してください。</p></div></div></section>
+ <section class="lesson-subsection" id="lesson-skill"><div class="lesson-section-heading"><span>03 / SKILL TEST PREPARATION</span><h3>技能試験対策講習をどう使うか</h3><p>講習は「合格するまで何時間も通う」前提ではなく、最初の診断で弱点を特定し、必要な課題だけを練習する使い方を推奨します。</p></div>
+  <div class="lesson-provider-card"><div class="lesson-provider-head"><div><span class="lesson-kicker">KOUNOSU / LOCAL PRACTICE OPTION</span><h4>太陽グループ・運転教育センター</h4><p>〒365-0032 埼玉県鴻巣市中央1-31 ／ TEL <a href="tel:0485433500">048-543-3500</a><br>運転免許センター近く。個別指導、トータル教習、ポイント教習を案内。</p></div><div class="lesson-provider-actions"><a class="btn" href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">教習内容 ↗</a><a class="btn secondary" href="https://www.taiyo-group.co.jp/konosu/access/" target="_blank" rel="noopener">アクセス ↗</a></div></div><div class="lesson-provider-facts"><div><b>鴻巣市内の路上</b><small>本試験が行われるエリアでの路上教習を案内</small></div><div><b>場内課題コース</b><small>本試験課題を再現した専用コースと試験車両での練習を案内</small></div><div><b>必要な時限だけ</b><small>2時限単位の教習やポイント教習を案内</small></div></div><div class="lesson-price-heading"><h4>普通一種の公開料金（税込）</h4><a href="https://www.taiyo-group.co.jp/konosu/price/" target="_blank" rel="noopener">公式料金表 ↗</a></div><div class="lesson-price-grid"><div><small>入所金</small><strong>11,000円</strong></div><div><small>2時限教習</small><strong>13,200円</strong></div><div><small>8時限パック</small><strong>51,000円</strong></div><div><small>30時限AT安心パック</small><strong>177,200円</strong></div></div><p class="lesson-price-foot">料金表では入所金と教習料が別項目で掲載されています。初回の支払総額、パックの適用条件、追加料金、予約変更・キャンセル条件は申込前に必ず確認してください。掲載上、予約変更・キャンセルは2日前の14時まで、前日は教習料の50%、当日は100%のキャンセル料とされています。</p></div>
+  <div class="lesson-skill-playbook"><article><span class="lesson-step">A / PROVISIONAL</span><h4>仮免・場内技能の講習で確認すること</h4><ul><li>発進・停止、周囲確認、合図、進路変更の順序</li><li>交差点の寄せ・曲がり方・優先判断・安全確認</li><li>坂道、踏切、S字・クランク等、現行試験で対象となる場内課題</li><li>課題直前だけでなく、課題へ入る前の速度・車体位置・目線</li></ul><p class="lesson-small-note">試験コースの詳細・課題配置は受験時の案内が優先。東京の鮫洲・府中の固有コース情報を鴻巣の配置として流用しません。</p></article><article><span class="lesson-step">B / MAIN ROAD</span><h4>本免・路上＋場内講習で確認すること</h4><ul><li>信号・一時停止・優先道路の読み取りと早めの判断</li><li>左折前の左寄せ、右折時の位置取り、合図と目視確認</li><li>駐車車両・自転車・歩行者・横断歩道への対応</li><li>路端停車・発進、車線変更、障害物回避</li><li>場内の方向変換または縦列駐車など、指定される課題</li></ul><p class="lesson-small-note">山手DSの一般的な指導論点を参考に整理。掲載されている鮫洲・府中の試験場固有のコース・速度・配置は鴻巣へ転用しません。</p></article></div><div class="lesson-training-principle"><b>おすすめの受講順</b><span>①最初に技能診断 → ②苦手課題をポイント教習 → ③最後に通し練習 → ④指導者の評価を見て必要分だけ追加</span></div>
+ </section>
+ <section class="lesson-subsection" id="lesson-check"><div class="lesson-section-heading"><span>04 / BEFORE YOU BOOK</span><h3>予約・支払い前のチェックリスト</h3><p>料金だけでなく、普通一種AT・直接受験・鴻巣の条件に合っているか確認します。</p></div><div class="lesson-check-grid">
+  <label><input type="checkbox" data-konosu-check="lessonSkillAssessment"><span><b>技能診断を先に受ける</b><small>いきなり長時間パックを申し込まず、場内・路上・後退課題の弱点を確認する。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonKounosuRoad"><span><b>鴻巣市内の路上教習を確認</b><small>対象エリア、集合場所、教習可能時間、ルートの扱いを聞く。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonATVehicle"><span><b>普通一種ATの教習車を確認</b><small>試験車と同一車種・操作系か、利用可能なAT車の仕様を聞く。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonCurrentTasks"><span><b>現行試験課題に対応しているか確認</b><small>普通ATの最新課題、方向変換・縦列などの実施範囲を聞く。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonRoadLog"><span><b>路上練習申告書との関係を確認</b><small>教習が法定の5日以上の路上練習に算入できるかは、同乗者資格・仮免・標識・記録等の条件込みで県警と教習所に確認。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonPriceCancel"><span><b>税込総額・キャンセル規定を確認</b><small>入所金・車両費・追加料金・キャンセル料まで見積もる。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="specialCourseOnly"><span><b>特定教習のみの申込可否を確認</b><small>通常技能レッスンの契約なしで特定教習単独を受けられるか確認。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="specialCertificate"><span><b>修了証明書の正式名称・有効期限を確認</b><small>普通一種ATの申請に使える証明書一式か、発行日・提出先を確認。</small></span></label>
+ </div><div class="lesson-contact-card"><div><b>問い合わせテンプレート</b><p>普通一種ATの直接受験であること、鴻巣の場内・路上練習、特定教習のみの受講可否、証明書、料金総額を一度に確認できる文章です。</p></div><button type="button" class="btn" onclick="navigator.clipboard?.writeText('普通一種ATの直接受験を予定しています。仮免の場内技能と、本免前の鴻巣市内路上・場内課題について、最初に技能診断を受けて必要な時限だけ申し込みたいです。試験車と同じ車両か、現行普通ATの課題に対応する内容、入所金を含む税込総額、予約変更・キャンセル規定を教えてください。あわせて、通常の技能教習を申し込まず特定教習のみを単独受講できるか、受講条件・日程・普通一種ATに使える修了証明書の正式名称と発行後の有効期間、免許申請時の提出方法も確認したいです。')">問い合わせ文をコピー</button></div></section>
+ <details class="lesson-sources-details"><summary>参照元・適用範囲・確認日</summary><ul>
+  <li><a href="https://www.police.pref.saitama.lg.jp/f0130/menkyo/siteiigai-hutu.html" target="_blank" rel="noopener">埼玉県警：普通免許試験（指定教習所を卒業されていない方）</a>（2026年6月22日更新。受験条件、受講義務、書類、手数料の一次資料）</li>
+  <li><a href="https://www.police.pref.saitama.lg.jp/documents/152/t_kt_16_737_menkyo_jimusyori.pdf" target="_blank" rel="noopener">埼玉県警：運転免許関係事務処理要領</a>（原則合格日交付、必要講習が未了の場合の交付処理）</li>
+  <li><a href="https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20250829_516.pdf" target="_blank" rel="noopener">警察庁：講習終了証明書の取扱い（2025年8月29日通知）</a>（免許申請時に修了日から1年を経過しない証明書を添付）</li>
+  <li><a href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">太陽グループ：教習案内・特定教習</a> / <a href="https://www.taiyo-group.co.jp/konosu/price/" target="_blank" rel="noopener">料金案内</a>（技能講習、特定教習、公開料金。事業者自身の案内）</li>
+  <li><a href="https://yamate-ds.com/exam-point/" target="_blank" rel="noopener">山手ドライビングスクール：技能試験合格のポイント</a>（鮫洲・府中の固有情報は除外し、コース把握・先読み・法規走行の一般論のみ参考）</li>
+  <li><a href="https://www.cls.jp/2022/02/21/ippatsushiken-nagare/" target="_blank" rel="noopener">CLS：一発試験で普通免許を取得する流れ</a>（2022年公開・大阪向け。一般的な取得フローの参考のみ）</li>
+  <li><a href="https://www.ai-ra.net/training_plan/normal_specific/" target="_blank" rel="noopener">AI-RA：普通一種・特定教習案内</a>（ユーザー提供の参考リンク。ページ本文・料金条件をこの環境では十分に取得できていないため、金額や受講条件はDLSに転記していません）</li>
+  <li><a href="https://www.ai-ra.net/training_plan/normal_two/" target="_blank" rel="noopener">AI-RA：普通二種の講習案内</a>（二種向け。普通一種ATの受験条件・料金としては使用しません）</li>
+ </ul><p class="lesson-sources-note">更新・確認日：2026年12月20日。民間教習所の料金・予約枠・特定教習の受付条件は変更されます。申込・受験の直前に必ず掲載元へ再確認してください。鴻巣の現行試験コース配置や走行順路を、民間の東京・大阪向け資料から推定していません。</p></details>
+</section>
 
 <section class="panel skill-core-panel" id="skill-core">
  <div class="eyebrow">PRACTICAL SKILL / TWO EXAM STAGES</div>
  <h2>技能試験センター</h2>
  <p class="lead">仮免の場内技能から、本免の路上・場内技能までを一つの流れで管理します。ここでは「試験で求められる課題」と「合格に向けた練習方法」を分けて整理します。</p>
- <nav class="section-nav skill-local-nav" aria-label="技能メニュー"><a href="#skill-plan">最短合格プラン</a><a href="#pskill">仮免・場内技能</a><a href="#mskill">本免・路上＋場内技能</a><a href="#road">路上練習・5日ログ</a></nav>
+ <nav class="section-nav skill-local-nav" aria-label="技能メニュー"><a href="#lesson-guidance">技能講習・特定教習</a><a href="#skill-plan">最短合格プラン</a><a href="#pskill">仮免・場内技能</a><a href="#mskill">本免・路上＋場内技能</a><a href="#road">路上練習・5日ログ</a></nav>
  <div class="skill-route-grid">
   <a class="skill-route-card provisional" href="#pskill"><span class="skill-tag">STAGE 1 / PROVISIONAL</span><strong>仮免技能・場内</strong><span>発進停止、交差点、S字・屈折、坂道、踏切、障害物</span><b>課題と練習チェックを見る →</b></a>
   <a class="skill-route-card main" href="#mskill"><span class="skill-tag">STAGE 2 / ORDINARY AT</span><strong>本免技能・普通AT</strong><span>路上走行、右左折、横断歩道、路端停車、方向変換・縦列</span><b>路上課題と採点対策を見る →</b></a>
@@ -1532,7 +1816,7 @@ th,td{border-bottom-color:#e6e1d6!important}
   <div class="license-sync-note"><strong>初回設定：</strong><ol style="margin:6px 0 0;padding-left:20px"><li>Supabaseに <code>license_device_progress</code> テーブルを作成済みなら追加作業は不要です。</li><li>CBA MasterGuideと同じメールアドレス・パスワードでログインします。</li><li>他の端末でも同じ公開URLを開き、同じアカウントでログインします。</li></ol><p style="margin:8px 0 0">学習データは端末ごとにクラウド保存してから統合します。端末内のローカル記録も残します。</p></div>
  </section>
 </div>
- <div class="settings-footer-links"><a href="#sources">公式出典・更新履歴を見る</a><span>アプリ v6.4.9</span></div>
+ <div class="settings-footer-links"><a href="#sources">公式出典・更新履歴を見る</a><span>アプリ v6.6.0</span></div>
 </section>
 <section class="panel" id="sources">
  <h2>公式出典・更新履歴</h2>
@@ -1550,11 +1834,16 @@ th,td{border-bottom-color:#e6e1d6!important}
   <li><a href="https://www.taiyo-group.co.jp/konosu/price/" target="_blank" rel="noopener">太陽グループ運転教育センター：技能料金</a></li>
   <li><a href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">太陽グループ運転教育センター：普通一種特定教習・試験場対策</a></li>
   <li><a href="https://www.taiyo-group.co.jp/konosu/access/" target="_blank" rel="noopener">太陽グループ運転教育センター：所在地・アクセス</a></li>
+  <li><a href="https://www.police.pref.saitama.lg.jp/f0130/menkyo/siteiigai-hutu.html" target="_blank" rel="noopener">埼玉県警：普通免許の直接受験（2026年6月22日更新）</a></li>
+  <li><a href="https://www.police.pref.saitama.lg.jp/documents/152/t_kt_16_737_menkyo_jimusyori.pdf" target="_blank" rel="noopener">埼玉県警：運転免許関係事務処理要領（交付手続）</a></li>
+  <li><a href="https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20250829_516.pdf" target="_blank" rel="noopener">警察庁：講習終了証明書の取扱い（1年以内の証明書添付）</a></li>
+  <li><a href="https://yamate-ds.com/exam-point/" target="_blank" rel="noopener">山手ドライビングスクール：技能試験の一般的な攻略ポイント（東京固有コース情報は除外）</a></li>
+  <li><a href="https://www.cls.jp/2022/02/21/ippatsushiken-nagare/" target="_blank" rel="noopener">CLS：一発試験の取得フロー（大阪向け・一般フローのみ参考）</a></li>
  </ul>
- <div class="alert"><strong>更新日：</strong>2026年12月18日。学科教材は警察庁教則の2026年11月版を反映。予約の空き、受付、手数料、受験資格、写真・住民票の条件は変更されることがあります。試験申請・教習申込の直前に埼玉県警と教習所の最新案内を確認してください。</div>
+ <div class="alert"><strong>更新日：</strong>2026年12月20日。学科教材は警察庁教則の2026年11月版を反映。予約の空き、受付、手数料、受験資格、写真・住民票の条件は変更されることがあります。試験申請・教習申込の直前に埼玉県警と教習所の最新案内を確認してください。</div>
 </section>
 
-<footer class="foot">学習教材として利用してください。v6.4.9 埼玉・鴻巣専用版。途中セッションは端末内に自動保存し、同一アカウントのクラウド同期で別端末から再開できます。学科問題はオリジナル練習問題であり、実際の試験問題・過去問そのものではありません。出題配分は警察庁の学科試験出題基準に準拠します。試験の実施・採点・法令は受験先の公安委員会と最新の公式案内が優先します。チェック状態、誤答記録、分野別成績、模試履歴、練習ログはこのブラウザ内に保存され、ログイン後にクラウド同期されます。</footer>
+<footer class="foot">学習教材として利用してください。v6.6.0 埼玉・鴻巣専用版。途中セッションは端末内に自動保存し、同一アカウントのクラウド同期で別端末から再開できます。学科問題はオリジナル練習問題であり、実際の試験問題・過去問そのものではありません。出題配分は警察庁の学科試験出題基準に準拠します。試験の実施・採点・法令は受験先の公安委員会と最新の公式案内が優先します。チェック状態、誤答記録、分野別成績、模試履歴、練習ログはこのブラウザ内に保存され、ログイン後にクラウド同期されます。</footer>
 <nav class="mobile-dock" aria-label="メインメニュー">
  <a href="#home-dashboard" data-nav="home"><span class="dock-glyph">⌂</span><span>ホーム</span></a>
  <a href="#overview" data-nav="prep"><span class="dock-glyph">⌁</span><span>受験準備</span></a>
@@ -2266,7 +2555,7 @@ window.addEventListener('online',()=>{if(licenseCloudUser)licensePullAndMerge().
  dates.forEach(el=>el.addEventListener('change',()=>put('konosuPlanDates',el.dataset.konosuDate,el.value)));
  window.konosuPlanRefresh=refresh;
  window.konosuPlanExport=function(){
-  const payload={version:'5.0.0',exportedAt:new Date().toISOString(),checks:store.konosuPlanChecks||{},dates:store.konosuPlanDates||{},roadDates:store.roadDates||{},roadDone:store.roadDone||{}};
+  const payload={version:'6.5.0',exportedAt:new Date().toISOString(),checks:store.konosuPlanChecks||{},dates:store.konosuPlanDates||{},roadDates:store.roadDates||{},roadDone:store.roadDone||{}};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='konosu-roadmap-progress.json';a.click();URL.revokeObjectURL(url);
  };
  window.konosuPlanPrint=function(){window.print()};
@@ -2855,6 +3144,896 @@ textarea:focus-visible,.choice:focus-visible,.dls-fold-toggle:focus-visible{
 .mobile-dock{background:rgba(232,229,219,.98)!important;border-top-color:#d4d0c4!important}
 .mobile-dock a{color:#526158!important}
 .mobile-dock a.active{background:#e0e7dc!important;color:#244b3c!important}
+</style>
+
+
+<style id="dls-v6.5.1-low-stimulation-warm-stone">
+/* v6.5.1: lower luminous area and saturation. Keep text contrast high,
+   reduce large white fields, bright gradients, pastel flashes and hover jumps. */
+:root{
+  --bg:#bcb8ad; --paper:#c9c5b9; --ink:#303830; --muted:#414d42;
+  --line:#aaa69b; --blue:#36533f; --bluebg:#cbd2c5;
+  --green:#3b6045; --greenbg:#c5d0c0; --red:#84483e; --redbg:#d9c2bb;
+  --amber:#6d5734; --amberbg:#d8ceb6;
+  --shadow:0 4px 12px rgba(28,32,27,.06);
+  --dls-forest:#263f32; --dls-forest-deep:#1c3027; --dls-sage:#bfc9b9;
+  --dls-sage-light:#cbd2c4; --dls-brass:#8d764d; --dls-brass-light:#d2c7b1;
+  --dls-paper:#c9c5b9; --dls-terracotta:#805748;
+  --dls-key:#365541; --dls-key-underline:#788d70; --dls-key-soft:#cbd2c4; --dls-muted-readable:#414d42; --dls-brass-readable:#66512f;
+}
+html{background:#bcb8ad!important;color-scheme:light}
+body{
+  background:linear-gradient(180deg,#c0bcb0 0%,#bcb8ad 100%)!important;
+  color:#303830!important;
+}
+/* Brand masthead stays dark, but its decorative glow is muted. */
+.hero{
+  background:linear-gradient(118deg,#20372c 0%,#294536 60%,#344b3b 100%)!important;
+  border-color:#66715f!important;
+  box-shadow:0 8px 21px rgba(24,34,27,.13)!important;
+}
+.hero:before{background:none!important;opacity:0!important}
+.hero:after{border-color:rgba(220,211,190,.10)!important;box-shadow:0 -18px 0 -17px rgba(220,211,190,.08),0 -42px 0 -41px rgba(220,211,190,.06),0 -68px 0 -67px rgba(220,211,190,.04)!important}
+.hero .hero-brandline{color:#eee9dc!important;text-shadow:none!important}
+.hero .eyebrow,.hero .lead{color:#d9d6c9!important}
+.hero .meta .tag.blue{
+  background:#685638!important;color:#f0eadb!important;border-color:#8e7b57!important;
+}
+.hero .tag:not(.blue){background:rgba(203,197,180,.12)!important;color:#e9e4d8!important;border-color:rgba(185,177,155,.28)!important;}
+.hero .tag,.hero .tag.blue{border-color:rgba(220,211,190,.24)!important}
+/* Remove the remaining bright periwinkle/white home header treatment. */
+#home-dashboard.v6-home{
+  background:#c9c5b9!important;border-color:#aaa69b!important;
+  border-top-color:#8c754d!important;box-shadow:var(--shadow)!important;
+}
+/* Main section surfaces: warm stone, not white or near-white. */
+.panel,#home-dashboard,#academic-core,#study,#pquiz,#mquiz,#quiz-panel,#result-panel,
+#overview,#konosu-roadmap,#admin,#skill-core,#skill-plan,#pskill,#mskill,#road,
+#rms-study,#coverage-audit,#settings,#sources,#knowledge-master{
+  background:#c9c5b9!important;border-color:#aaa69b!important;
+  box-shadow:0 4px 13px rgba(35,40,33,.045)!important;
+}
+/* Card fields are a shade darker than the panels to reduce high-luminance blocks. */
+.card,.home-stat,.home-shortcut,.learning-grade-block,.km-number-card,
+.km-chapter,.km-chapter-map a,.km-path-step,.choice,.kon-stage,.rms-metric,
+.rms-set-card,.skill-route-card,.settings-note-grid>div,.sync-strip,.stat,
+.grade-history-row,.dls-fine-cell,.skill-fast-track article,.skill-practice-grid article,
+.road-five-plan article,.tablewrap,.reviewitem,.mock-result-counts,.kon-cost-card,
+.home-stats-v6 .home-stat,.home-shortcuts-v6 .home-shortcut{
+  background:#bebaae!important;border-color:#a9a599!important;
+}
+/* Reading, question and input surfaces remain distinct but not glaring. */
+.quizbox,.km-point,.km-chapter>ul>.km-point,.km-chapter-actions,.section-nav,
+.section-fold-tools,.controller-strip,.settings-note-grid,.license-sync-note,
+input:not([type="checkbox"]):not([type="radio"]),select,textarea,
+.review-answer-cell,.review-explanation,.grade-history-row,.dls-runtime-diagnostics,
+.gamepad-diagnostics,.kon-note,.kon-top,.skill-route-note{
+  background:#cfcbbe!important;border-color:#b2ada1!important;
+}
+.choice{background:#cfcbbe!important}
+.choice:hover{background:#c4c1b5!important;border-color:#969b8c!important}
+/* Navigation and controls use quiet, compact color blocks. */
+.primary-nav,.nav,.mobile-dock{
+  background:rgba(192,188,175,.97)!important;border-color:#aaa69b!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.primary-nav a,.nav a{background:#c3bfb2!important;border-color:#aaa69b!important;color:#3d493f!important;box-shadow:none!important}
+.primary-nav a.active,.nav a.active,.mobile-dock a.active{
+  background:#344d3a!important;border-color:#344d3a!important;color:#eee9dc!important;
+}
+.mobile-dock a{color:#414d42!important}
+.section-fold-tools{background:#bebaae!important;color:#3c473e!important}
+.section-fold-tools button,.dls-fold-indicator{
+  background:#c8c4b7!important;border-color:#aaa69b!important;color:#655536!important;
+}
+.btn,.home-next-v6 .home-primary,.home-next-v6 .home-primary:hover{
+  background:#344e3a!important;border-color:#344e3a!important;color:#f0ecdf!important;
+  box-shadow:none!important;filter:none!important;transform:none!important;
+}
+.btn.secondary,.fine-drill-btn,.rms-tab{
+  background:#c2cbbd!important;color:#334b39!important;border-color:#aeb9a8!important;box-shadow:none!important;
+}
+.btn.red{background:#80483f!important;border-color:#80483f!important;color:#f3e9e2!important}
+.btn:disabled{opacity:.68!important;background:#b8b5aa!important;color:#4f554d!important}
+/* Home and learning tracks: subdued forest, sage and brass, no vivid teal. */
+.home-next-v6{background:linear-gradient(125deg,#263f32,#344d3a)!important;border-color:#526b56!important;box-shadow:none!important}
+.home-next-v6:after{opacity:.22!important}
+.home-next-v6 .home-primary{background:#806b45!important;border-color:#806b45!important;color:#f3ecdc!important}
+.home-stats-v6 .home-stat,.home-shortcut{background:#c9c5b9!important;border-color:#b5b0a4!important}
+.shortcut-icon,.home-shortcut:nth-child(n) .shortcut-icon{background:#bfc8b8!important;color:#344d3a!important}
+.focus-number{background:#c9c0ab!important;color:#59482e!important}
+.academic-track-card.provisional{background:#c7d0c2!important;border-color:#aebaa8!important;color:#334b39!important}
+.academic-track-card.main{background:#d0c8b7!important;border-color:#bdb096!important;color:#55472f!important}
+.academic-track-card p{color:#414d42!important}
+/* Knowledge master: muted cards and low-saturation illustration beds. */
+.km-learning-path,.km-number-board,.round-card,.rms-round-panel,.learning-grade-panel,
+.dls-daily-board,.dls-fine-learning-map,.fine-purpose-grid>div{
+  background:#c0c1b5!important;border-color:#a9aea2!important;
+}
+.km-path-step,.km-number-card,.km-chapter-map a,.km-chapter{background:#c9c5b9!important}
+.km-chapter>summary{background:#c2cabb!important}
+.km-chapter>ul>.km-point,.km-chapter-actions{background:#d8d4c8!important}
+.km-number-card strong,.km-point-index,.km-path-title span,.km-number-heading span,
+.km-chapter-map a>span,.kon-stage-num,.kon-cost,.dls-kicker,.rms-kicker{
+  color:#655536!important;
+}
+.km-point-kind{background:#c4cdbd!important;color:#344d3a!important}
+.km-point[data-kind=exception] .km-point-kind{background:#d5c9ae!important;color:#5e4829!important}
+.km-point[data-kind=prohibited] .km-point-kind{background:#d8c1b9!important;color:#713e36!important}
+.km-point[data-kind=condition] .km-point-kind{background:#c7cbc5!important;color:#3e5148!important}
+/* Meaningful feedback remains clear but less saturated. */
+.alert,.qfeedback.good,.instant-feedback.good,.pill,.tag.blue,
+.completed-round-note,.review-status.good{
+  background:#bdc8b8!important;color:#2f4d37!important;border-color:#aab8a3!important;
+}
+.alert{border-left-color:#806b45!important}
+.alert.red,.qfeedback.bad,.instant-feedback.bad,.review-status.bad,.incomplete-note{
+  background:#d0bab2!important;color:#713f36!important;border-color:#bda39a!important;
+}
+.pill.red{background:#d0bab2!important;color:#713f36!important}
+.review-answer-cell.user-wrong{background:#d9c2bb!important;border-color:#bda39a!important}
+.review-answer-cell.user-right{background:#c5d0c0!important;border-color:#aab8a3!important}
+/* Metrics, tables and progress bars use calm contrast and restrained highlights. */
+.progress,.bar,.round-progress-track,.dls-meter-track{background:#b9b8ad!important}
+.progress span,.bar i,.round-progress-track span,.dls-meter-fill{background:#6f7857!important}
+th{background:#c3c2b7!important;color:#3f4a40!important}
+th,td{border-bottom-color:#bcb7ab!important}
+.pill,.tag,.rms-chip,.rms-tab{border-color:#b4b9aa!important}
+.sync-dot.live{background:#4e7954!important;box-shadow:0 0 0 3px #c3cebd!important}
+.sync-dot.busy{background:#8b7449!important;box-shadow:0 0 0 3px #d2c8b4!important}
+.sync-dot.error{background:#85483f!important;box-shadow:0 0 0 3px #d8c3bc!important}
+/* Avoid brightness jumps or floating cards on hover. */
+.card:hover,.home-shortcut:hover,.km-chapter-map a:hover,
+.btn:hover,.home-next-v6 .home-primary:hover{
+  filter:none!important;transform:none!important;box-shadow:none!important;
+}
+.dls-fold-trigger:hover{background:rgba(52,77,58,.055)!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,.choice:focus-visible,.dls-fold-toggle:focus-visible{
+  outline:2px solid #806b45!important;outline-offset:2px;
+}
+/* Keep all text dark enough on the new mid-tone surfaces. */
+.panel p,.panel li,.panel label,.panel .small,.panel .muted,
+.home-stat span,.home-stat small,.home-shortcut small,.settings-note-grid span,
+.dls-map-loading,.dls-fine-map-head p,.dls-fine-map-stats span,.dls-fine-legend span,
+.dls-fine-cell-meta,.home-session-note,.home-focus small,.review-copy,.rms-subtle{
+  color:#3e493f!important;
+}
+@media(max-width:650px){
+  .wrap{background:transparent!important}
+  .panel{background:#d3cfc3!important}
+  .mobile-dock{background:rgba(192,188,175,.985)!important}
+}
+
+/* Remaining specialty surfaces found in the low-luminance audit. */
+.tag{background:#bebaae!important;border-color:#a9a599!important;color:#3d493f!important}
+.tag.blue{background:#bfc7b7!important;border-color:#a5b19f!important;color:#344b38!important}
+.hazard-figure,.hazard-art,.hazard-statement,.controller-map kbd,
+.kon-meter,.kon-details,.kon-check,.skill-plan-card,.skill-fast-track article,
+.skill-practice-grid article,.road-five-plan article,.km-point-grid>.km-point,
+.dls-hub-card,.dls-trend-block,.dls-fine-map-stats span,.dls-fine-filters button,
+.km-memory-sequence b,.dls-rms-guide-grid>div>span,.dls-skill-progress-item,
+.dls-road-log-summary,.skill-plan-go,.section-nav a,.mobile-dock button,
+.kon-cost-card,.kon-date input,.rms-image-fallback,.rms-round-panel,
+.license-sync-dialog,.license-sync-close,.license-sync-input,
+.dls-runtime-diagnostics,.gamepad-telemetry,.controller-strip{
+  background:#bebaae!important;border-color:#a9a599!important;
+}
+.hazard-statement-title span,.dls-hub-no,.dls-trend-delta,.dls-meter,
+.dls-fine-filters button[aria-pressed="true"],.skill-plan-tag,
+.kon-pill,.kon-check input:checked+span{
+  background:#c0c8b9!important;color:#344b38!important;border-color:#aab5a4!important;
+}
+.kon-pill:nth-child(2),.academic-track-card.main .track-eyebrow,
+.dls-trend-delta.down{background:#d0c7b5!important;color:#5a482f!important}
+.saitama-route-status,.skill-note.good,.completed-round-note{
+  background:#bdc8b8!important;color:#2f4d37!important;border-color:#aab8a3!important;
+}
+.skill-note.caution,.kon-note,.incomplete-stat,.incomplete-note{
+  background:#cbbca9!important;color:#5b4935!important;border-color:#b9a68d!important;
+}
+.kon-meter .bar,.dls-trend-track,.dls-fine-cell-meter,.dls-meter-track,
+.progress,.round-progress-track{background:#b0afa3!important}
+.section-nav{background:#c8c4b8!important;border-color:#b5b0a4!important}
+.section-nav a{color:#344b3a!important}
+.section-nav a:hover,.dls-fine-filters button:hover{background:#c0c7b9!important}
+.license-sync-dialog{background:#d3cfc3!important;color:#303830!important}
+.license-sync-close{color:#3e493f!important}
+.license-sync-input{background:#d8d4c8!important;color:#303830!important}
+.license-sync-note{background:#c9c5b9!important;color:#465248!important}
+.dls-hub-card strong,.dls-trend-block strong,.dls-skill-progress-item strong,
+.dls-fine-map-stats strong,.dls-road-log-summary strong{color:#303f33!important}
+.dls-hub-no,.km-memory-sequence b,.dls-rms-guide-grid>div>span{color:#354a38!important}
+.rms-visuals img{background:#c9c5b9!important;border-color:#b5b0a4!important}
+.mobile-dock button{color:#3e493f!important}
+.btn:disabled,.home-primary:disabled,button:disabled{opacity:1!important;background:#b5b2a7!important;color:#424a42!important;border-color:#aaa69a!important}
+::selection{background:#aebba6!important;color:#26372a!important}
+/* Less chromatic and less conspicuous hover/focus states throughout. */
+*:not(.hero):not(.home-next-v6){scrollbar-color:#99998d #c8c4b8}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+
+
+<style id="dls-v6.6.0-balanced-dark-mode">
+/* DLS v6.5.1: conventional balanced dark mode.
+   Deep charcoal canvas, readable slate surfaces, warm white typography,
+   restrained forest/brass accents. No low-contrast muddy mid-tone surfaces. */
+:root{
+  color-scheme:dark;
+  --bg:#151b1f;
+  --paper:#20292e;
+  --ink:#edf2ef;
+  --muted:#bac6c1;
+  --line:#3b484e;
+  --blue:#a9d1e5;
+  --bluebg:#243946;
+  --green:#9bd0aa;
+  --greenbg:#23382c;
+  --red:#f0aaa3;
+  --redbg:#422a2b;
+  --amber:#e7ca88;
+  --amberbg:#3e3524;
+  --shadow:0 10px 28px rgba(0,0,0,.22);
+  --dls-forest:#315f46;
+  --dls-forest-deep:#1b3025;
+  --dls-sage:#263b31;
+  --dls-sage-light:#2c4237;
+  --dls-brass:#b99b62;
+  --dls-brass-light:#dfc58e;
+  --dls-paper:#20292e;
+  --dls-terracotta:#75413e;
+  --dls-key:#c4e5cc;
+  --dls-key-underline:#9fc8a8;
+  --dls-key-soft:#253a2d;
+  --dls-muted-readable:#bac6c1;
+  --dls-brass-readable:#e1c88f;
+}
+html{background:#151b1f!important;color-scheme:dark!important}
+body{
+  background:#151b1f!important;
+  color:#edf2ef!important;
+  color-scheme:dark!important;
+}
+body,body *{scrollbar-color:#536168 #20292e}
+/* Main masthead: retain the forest identity, but give all labels clear contrast. */
+.hero{
+  background:linear-gradient(132deg,#172b23 0%,#203a2d 58%,#284638 100%)!important;
+  color:#f4f7f4!important;
+  border:1px solid #40594a!important;
+  box-shadow:0 16px 36px rgba(0,0,0,.26)!important;
+}
+.hero:before{background:none!important;opacity:0!important}
+.hero:after{border-color:rgba(222,201,150,.13)!important;box-shadow:0 -18px 0 -17px rgba(222,201,150,.10),0 -42px 0 -41px rgba(222,201,150,.07),0 -68px 0 -67px rgba(222,201,150,.05)!important}
+.hero .hero-brandline,.hero h1,.hero h2,.hero h3{color:#f5f7f5!important;text-shadow:none!important}
+.hero .eyebrow,.hero .lead,.hero p{color:#d0dad4!important}
+.hero .meta .tag.blue{background:#344d3b!important;color:#f2f4ed!important;border-color:#6f856f!important}
+.hero .tag:not(.blue){background:#273a31!important;color:#dfe8e2!important;border-color:#53675b!important}
+.hero .tag,.hero .tag.blue{border-color:#52685b!important}
+.hero .meta{color:#d7e0da!important}
+.hero-brandline{font-weight:600!important;letter-spacing:.01em!important}
+/* Global typography. Light text is reserved for content, not decorative glow. */
+h1,h2,h3,h4,h5,h6,.panel h2,.panel h3,.panel h4,.eyebrow,.sec-label,.section-title{
+  color:#edf2ef!important;
+}
+p,li,dd,dt,label,figcaption,caption,.small,.muted,.desc,.description,
+.panel p,.panel li,.panel label,.panel .small,.panel .muted,
+.home-stat span,.home-stat small,.home-shortcut small,.settings-note-grid span,
+.dls-map-loading,.dls-fine-map-head p,.dls-fine-map-stats span,.dls-fine-legend span,
+.dls-fine-cell-meta,.home-session-note,.home-focus small,.review-copy,.rms-subtle,
+.kon-stage-body,.kon-date,.kon-details .inside,.controller-help,.sync-copy,
+.grade-history-row,.fine-purpose-grid,.road-five-plan,.skill-route-note{
+  color:#bac6c1!important;
+}
+strong,b,.home-stat strong,.resultbig,.focus-number,.dls-number,.metric-value{color:#f2f5f3!important}
+a:not(.btn):not(.navbtn):not(.home-primary):not(.kon-button){color:#a9d1e5!important}
+::selection{background:#42664f!important;color:#fff!important}
+/* Global surfaces. Use a clear hierarchy rather than large black or white blocks. */
+.panel,#home-dashboard,#academic-core,#study,#pquiz,#mquiz,#quiz-panel,#result-panel,
+#overview,#konosu-roadmap,#admin,#skill-core,#skill-plan,#pskill,#mskill,#road,
+#rms-study,#coverage-audit,#settings,#sources,#knowledge-master,
+section.panel,article.panel,.panel-card{
+  background:#20292e!important;
+  color:#edf2ef!important;
+  border-color:#3b484e!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+#home-dashboard.v6-home,.home-dashboard{
+  background:linear-gradient(145deg,#25332e 0%,#20292e 78%)!important;
+  color:#edf2ef!important;border-color:#42574b!important;
+  border-top-color:#b99b62!important;
+}
+.card,.home-stat,.home-shortcut,.learning-grade-block,.km-number-card,
+.km-chapter,.km-chapter-map a,.km-path-step,.choice,.kon-stage,.rms-metric,
+.rms-set-card,.skill-route-card,.settings-note-grid>div,.sync-strip,.stat,
+.grade-history-row,.dls-fine-cell,.skill-fast-track article,.skill-practice-grid article,
+.road-five-plan article,.tablewrap,.reviewitem,.mock-result-counts,.kon-cost-card,
+.home-stats-v6 .home-stat,.home-shortcuts-v6 .home-shortcut,
+.kon-details,.skill-plan-card,.dls-hub-card,.dls-trend-block,
+.dls-skill-progress-item,.dls-road-log-summary,.fine-purpose-grid>div{
+  background:#273238!important;color:#e7eeea!important;border-color:#435158!important;
+}
+.quizbox,.km-point,.km-chapter>ul>.km-point,.km-chapter-actions,.section-nav,
+.section-fold-tools,.controller-strip,.settings-note-grid,.license-sync-note,
+input:not([type=checkbox]):not([type=radio]),select,textarea,
+.review-answer-cell,.review-explanation,.dls-runtime-diagnostics,
+.gamepad-diagnostics,.kon-note,.kon-top,.skill-route-note,.hazard-statement,
+.hazard-figure,.controller-map kbd,.kon-check,.kon-meter,.dls-fine-map-stats span,
+.km-memory-sequence b,.dls-rms-guide-grid>div>span{
+  background:#303b40!important;color:#e4ece8!important;border-color:#4a585e!important;
+}
+.panel .card,.panel .stat,.panel .quizbox{color:#e7eeea!important}
+/* Avoid light backgrounds surviving in legacy nested UI components. */
+.sync-strip,.controller-strip,.license-sync-dialog,.license-sync-close,
+.license-sync-input,.license-sync-note,.section-nav,.section-fold-tools,
+.section-nav a,.mobile-dock,.mobile-dock button,.tablewrap,.review-explanation,
+.kon-meter,.kon-details,.kon-check,.kon-date input,.kon-cost-card,
+.rms-round-panel,.rms-set-card,.rms-metric,.rms-tab,.rms-chip,
+.dls-daily-board,.dls-fine-learning-map,.dls-meter,.dls-trend-block,
+.dls-fine-cell,.dls-hub-card,.dls-road-log-summary,.dls-skill-progress-item,
+.skill-plan-go,.skill-practice-grid article,.road-five-plan article{
+  background:#273238!important;color:#e7eeea!important;border-color:#435158!important;
+}
+/* Navigation: compact dark surfaces, a distinct but not fluorescent active state. */
+.primary-nav,.nav,.mobile-dock{
+  background:rgba(25,33,37,.98)!important;border-color:#3b484e!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.2)!important;
+  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+}
+.primary-nav a,.nav a,.section-nav a,.mobile-dock a,.mobile-dock button{
+  background:#273238!important;border:1px solid #435158!important;color:#d7e1dc!important;box-shadow:none!important;
+}
+.primary-nav a.active,.nav a.active,.mobile-dock a.active,.section-nav a.active{
+  background:#315a43!important;border-color:#5e896a!important;color:#fff!important;
+}
+.primary-nav a:hover,.nav a:hover,.section-nav a:hover,.mobile-dock a:hover{
+  background:#334149!important;color:#fff!important;
+}
+.section-fold-tools{background:#273238!important;color:#e2e9e5!important}
+.section-fold-tools button,.dls-fold-indicator{
+  background:#303b40!important;border-color:#536168!important;color:#dfc58e!important;
+}
+/* Primary and secondary actions. */
+.btn,.home-next-v6 .home-primary,.home-next-v6 .home-primary:hover,
+.kon-button,.exam-start-btn,.round-btn,.next-btn,.skill-plan-go{
+  background:#3b7653!important;border:1px solid #5b9a70!important;color:#fff!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.18)!important;
+}
+.btn.secondary,.fine-drill-btn,.rms-tab,.kon-button.secondary,.navbtn,
+.dls-fine-filters button,.section-fold-tools button{
+  background:#303e44!important;color:#e5ece8!important;border:1px solid #536168!important;
+}
+.btn.red{background:#713d3b!important;border-color:#a45e58!important;color:#fff!important}
+.btn:disabled,.home-primary:disabled,button:disabled{
+  opacity:1!important;background:#30373b!important;color:#98a6a0!important;
+  border-color:#485157!important;box-shadow:none!important;
+}
+button:hover,.btn:hover,.home-primary:hover,.kon-button:hover,.exam-start-btn:hover{
+  filter:brightness(1.08)!important;transform:translateY(-1px)!important;
+}
+/* Home learning focus, status blocks and track cards. */
+.home-next-v6{background:linear-gradient(125deg,#203b2d,#2c5140)!important;border-color:#557c60!important;box-shadow:0 10px 22px rgba(0,0,0,.20)!important}
+.home-next-v6:after{opacity:.14!important}
+.home-next-v6 .home-primary{background:#8d7547!important;border-color:#b49b68!important;color:#fff8e8!important}
+.home-stats-v6 .home-stat,.home-shortcut{background:#273238!important;border-color:#435158!important}
+.shortcut-icon,.home-shortcut:nth-child(n) .shortcut-icon{background:#34483c!important;color:#c9e3d0!important}
+.focus-number{background:#4a402e!important;color:#f1d79e!important}
+.academic-track-card.provisional{background:#263d32!important;border-color:#4e735a!important;color:#e4efe7!important}
+.academic-track-card.main{background:#3b3528!important;border-color:#796747!important;color:#f0e4c7!important}
+.academic-track-card p{color:#c8d2cc!important}
+/* Knowledge master: editorial dark cards with calm green and bronze illustration surfaces. */
+.km-learning-path,.km-number-board,.round-card,.rms-round-panel,.learning-grade-panel,
+.dls-daily-board,.dls-fine-learning-map,.fine-purpose-grid>div{
+  background:#25312f!important;border-color:#43564b!important;color:#e6eee9!important;
+}
+.km-path-step,.km-number-card,.km-chapter-map a,.km-chapter{background:#29353a!important;border-color:#46545a!important}
+.km-chapter>summary{background:#314238!important;color:#edf3ef!important}
+.km-chapter>ul>.km-point,.km-chapter-actions{background:#303b40!important}
+.km-number-card strong,.km-point-index,.km-path-title span,.km-number-heading span,
+.km-chapter-map a>span,.kon-stage-num,.kon-cost,.dls-kicker,.rms-kicker{
+  color:#dfc58e!important;
+}
+.km-point-kind{background:#294333!important;color:#c5e4ce!important}
+.km-point[data-kind=exception] .km-point-kind{background:#493c28!important;color:#edd5a3!important}
+.km-point[data-kind=prohibited] .km-point-kind{background:#4a2e2e!important;color:#f1bcb5!important}
+.km-point[data-kind=condition] .km-point-kind{background:#293d48!important;color:#c4ddeb!important}
+.km-point[data-kind=exception],.km-point[data-kind=prohibited],.km-point[data-kind=condition]{border-color:#4a585e!important}
+/* Meaningful feedback: clear semantic colors on dark surfaces. */
+.alert,.qfeedback.good,.instant-feedback.good,.pill,.tag.blue,
+.completed-round-note,.review-status.good,.skill-note.good,.saitama-route-status{
+  background:#203b2c!important;color:#c4e8ce!important;border-color:#4d8060!important;
+}
+.alert{border-left-color:#c5a76c!important}
+.alert.red,.qfeedback.bad,.instant-feedback.bad,.review-status.bad,.incomplete-note,
+.pill.red,.skill-note.caution,.incomplete-stat{
+  background:#452c2c!important;color:#f2c0ba!important;border-color:#86514d!important;
+}
+.review-answer-cell.user-wrong{background:#472e2e!important;border-color:#87514d!important;color:#f3c5c0!important}
+.review-answer-cell.user-right{background:#203b2c!important;border-color:#4d8060!important;color:#c4e8ce!important}
+.kon-note{background:#403724!important;color:#f0dba9!important;border-color:#806a3f!important}
+/* Numbers, progress and tables. */
+.progress,.bar,.round-progress-track,.dls-meter-track,.kon-meter .bar,
+.dls-trend-track,.dls-fine-cell-meter{background:#3d494e!important}
+.progress span,.bar i,.round-progress-track span,.dls-meter-fill{background:#75a985!important}
+th{background:#303d42!important;color:#eaf0ed!important}
+th,td{border-bottom-color:#46545a!important}
+td{color:#d6dfda!important}
+.stat{background:#273238!important;color:#e5ece8!important}
+.sync-dot.live{background:#80c995!important;box-shadow:0 0 0 3px #294735!important}
+.sync-dot.busy{background:#d5b36d!important;box-shadow:0 0 0 3px #463c28!important}
+.sync-dot.error{background:#e58f87!important;box-shadow:0 0 0 3px #4a2c2b!important}
+/* Inputs stay dark, including browser-native controls. */
+input:not([type=checkbox]):not([type=radio]),select,textarea,.license-sync-input,.kon-date input{
+  background:#172025!important;color:#edf2ef!important;border:1px solid #536168!important;
+  accent-color:#7db18b!important;
+}
+input::placeholder,textarea::placeholder{color:#aab8b2!important;opacity:1!important}
+input[type=checkbox],input[type=radio]{accent-color:#80b58c!important}
+select option{background:#20292e!important;color:#edf2ef!important}
+.choice{background:#273238!important;border-color:#536168!important;color:#e7eeea!important}
+.choice:hover{background:#303d42!important;border-color:#71917c!important}
+.choice:has(input:checked){background:#263f31!important;border-color:#75a985!important;color:#f3f7f4!important}
+/* Roadmap, training and delivery flow: legible on dark surfaces. */
+.kon-hero{background:linear-gradient(130deg,#172c23,#244434)!important;color:#f2f6f3!important;border:1px solid #45614e!important}
+.kon-meter{background:#29353a!important;border-color:#435158!important;color:#eaf0ed!important}
+.kon-meter strong{color:#d7c08b!important}
+.kon-meter .bar{background:#3d494e!important}
+.kon-stage{background:#273238!important;border-color:#435158!important;color:#e7eeea!important}
+.kon-stage-body{border-top-color:#46545a!important;color:#c4cfca!important}
+.kon-date{color:#b8c5bf!important}
+.kon-date input{background:#172025!important;color:#edf2ef!important}
+.kon-check{background:#303b40!important;color:#dfe7e2!important}
+.kon-pill{background:#294333!important;color:#c5e4ce!important;border:1px solid #4d7358!important}
+.kon-pill:nth-child(2){background:#443a28!important;color:#ecd6a6!important}
+.kon-cost{color:#e0c78f!important}
+.kon-details{background:#273238!important;border-color:#435158!important}
+.kon-details summary{color:#e8efe9!important}
+.kon-details summary:after{color:#d6bd83!important}
+.kon-details .inside{color:#c3cec8!important}
+.kon-table th{background:#303d42!important;color:#edf2ef!important}
+.kon-table td{color:#d2ddd6!important}
+.kon-table th,.kon-table td{border-bottom-color:#46545a!important}
+/* Sync and controller dialogs. */
+.license-sync-overlay{background:rgba(3,8,10,.78)!important}
+.license-sync-dialog{background:#20292e!important;color:#edf2ef!important;border:1px solid #435158!important;box-shadow:0 24px 70px rgba(0,0,0,.5)!important}
+.license-sync-dialog h2,.license-sync-dialog h3,.license-sync-dialog strong{color:#f0f4f1!important}
+.license-sync-note{background:#303b40!important;color:#c7d2cc!important}
+.license-sync-close{background:#303b40!important;color:#e5ece8!important;border-color:#536168!important}
+.controller-symbol{background:#34483c!important;color:#d0e6d5!important}
+.controller-map kbd{background:#303b40!important;color:#f0f4f1!important;border-color:#536168!important}
+/* RMS and illustration frames. Keep source learning images intact; darken only their UI frames. */
+.rms-visuals img{background:#273238!important;border:1px solid #435158!important}
+.rms-image-fallback{background:#3c3028!important;color:#f1d3b3!important;border-color:#986e50!important}
+.rms-tab.active,.rms-tab[aria-selected="true"]{background:#315a43!important;color:#fff!important;border-color:#6a9674!important}
+.rms-chip{background:#293d32!important;color:#c4e2cd!important;border-color:#4c7056!important}
+/* Disabled and helper states must remain readable, never fade into the canvas. */
+.tag{background:#303b40!important;border-color:#536168!important;color:#d8e1dc!important}
+.tag.blue{background:#243c32!important;border-color:#547460!important;color:#c7e6d0!important}
+.pill{border-color:#4d8060!important}
+.dls-hub-card strong,.dls-trend-block strong,.dls-skill-progress-item strong,
+.dls-fine-map-stats strong,.dls-road-log-summary strong{color:#eff4f1!important}
+.dls-hub-no,.km-memory-sequence b,.dls-rms-guide-grid>div>span{color:#dfc58e!important}
+.dls-fine-cell-top em{background:#355b42!important;color:#f3f7f4!important}
+.dls-fine-cell[data-mastery=weak] .dls-fine-cell-top em{background:#76413b!important;color:#fff!important}
+.dls-fine-cell[data-mastery=mid] .dls-fine-cell-top em{background:#6b542d!important;color:#fff3d5!important}
+.dls-fine-cell[data-mastery=good] .dls-fine-cell-top em{background:#315d42!important;color:#eaffef!important}
+.dls-trend-delta.down{background:#49372b!important;color:#ecd0a9!important}
+/* Clear keyboard focus with a restrained warm brass ring. */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,.choice:focus-visible,.dls-fold-toggle:focus-visible{
+  outline:2px solid #dfc58e!important;outline-offset:3px;
+}
+/* Reduce glows, oversaturated gradients and large hover jumps. */
+.card:hover,.home-shortcut:hover,.km-chapter-map a:hover,
+.btn:hover,.home-next-v6 .home-primary:hover{
+  filter:brightness(1.08)!important;transform:translateY(-1px)!important;
+  box-shadow:0 8px 18px rgba(0,0,0,.22)!important;
+}
+.dls-fold-trigger:hover{background:#303d42!important}
+@media(max-width:650px){
+  .wrap{background:transparent!important}
+  .panel{background:#20292e!important}
+  .mobile-dock{background:rgba(25,33,37,.98)!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{
+  html,body{background:#fff!important;color:#111!important;color-scheme:light!important}
+  .hero,.panel,.card{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+
+
+<style id="dls-v6.6.0-accessibility-contrast-overhaul">
+/* DLS v6.6.0: full-surface dark theme repair.
+   The prior theme changed global tokens but missed newly introduced lesson,
+   learning-flow, memory-card, academic-track and helper components. This layer
+   explicitly themes their surfaces AND their descendants to prevent mixed
+   light/dark cards and inherited low-contrast text. */
+:root{
+  color-scheme:dark!important;
+  --bg:#11191e; --paper:#1c272d; --ink:#f0f4f1; --muted:#c5d0ca;
+  --line:#48575e; --blue:#a9d6ec; --bluebg:#243c49;
+  --green:#a8d9b4; --greenbg:#203b2d; --red:#f2b4ad; --redbg:#482c2d;
+  --amber:#efd49a; --amberbg:#423721;
+}
+html,body{background:#11191e!important;color:#f0f4f1!important;color-scheme:dark!important}
+body{font-size:16px;line-height:1.72}
+body :is(p,li,small,label,dt,dd,figcaption,caption,td,th,summary,.small,.muted,.desc,.description){color:#c5d0ca!important}
+body :is(h1,h2,h3,h4,h5,h6,strong,b,.resultbig,.metric-value,.focus-number,.dls-number){color:#f0f4f1!important}
+body a:not(.btn):not(.navbtn):not(.home-primary):not(.kon-button):not(.round-btn):not(.exam-start-btn){color:#a9d6ec!important;text-decoration-thickness:1px;text-underline-offset:3px}
+body :is(.eyebrow,.sec-label,.section-title,.dls-kicker,.lesson-kicker,.track-eyebrow,.home-kicker,.rms-kicker){color:#e4c98d!important}
+/* Dark surfaces at every structural level. */
+.panel,section.panel,article.panel,.panel-card,#home-dashboard,#academic-core,#study,#pquiz,#mquiz,#quiz-panel,#result-panel,#overview,#konosu-roadmap,#admin,#skill-core,#skill-plan,#pskill,#mskill,#road,#rms-study,#coverage-audit,#settings,#sources,#knowledge-master{
+  background:#1c272d!important;color:#f0f4f1!important;border-color:#48575e!important;
+  box-shadow:0 9px 26px rgba(0,0,0,.24)!important;
+}
+.card,.stat,.quizbox,.choice,.home-stat,.home-shortcut,.learning-grade-block,.km-number-card,.km-chapter,.km-chapter-map a,.km-path-step,.rms-metric,.rms-set-card,.skill-route-card,.settings-note-grid>div,.sync-strip,.grade-history-row,.dls-fine-cell,.skill-fast-track article,.skill-practice-grid article,.road-five-plan article,.tablewrap,.reviewitem,.mock-result-counts,.kon-cost-card,.kon-details,.skill-plan-card,.dls-hub-card,.dls-trend-block,.dls-skill-progress-item,.dls-road-log-summary,.fine-purpose-grid>div,.km-memory-card{
+  background:#27343b!important;color:#e7eeea!important;border-color:#48575e!important;
+}
+/* Home: subtitles, metrics, and next-step copy were too dim in the prior build. */
+#home-dashboard.v6-home,.home-dashboard{background:linear-gradient(145deg,#23342e,#1d292e 82%)!important;color:#f0f4f1!important;border-color:#4a6253!important}
+.home-heading-v6 h2,.home-heading-v6 p,.home-next-copy,.home-next-copy strong,.home-next-copy .resume-line,.home-session-note,.home-focus strong,.home-focus small,.home-stat span,.home-stat strong,.home-stat small,.home-shortcut strong,.home-shortcut small,.shortcut-arrow,.home-bottom-v6,.home-heading-v6 .eyebrow,.dls-daily-board-copy,.dls-daily-board-copy p,.dls-daily-meta,.home-next-v6 .home-next-copy p{
+  color:#d5dfd9!important;
+}
+.home-heading-v6 h2,.home-next-copy strong,.home-focus strong,.home-stat strong,.home-shortcut strong{color:#f2f5f2!important}
+.home-heading-v6 p,.home-next-v6 .home-next-copy p,.home-stat span,.home-shortcut small,.home-focus small,.home-session-note{color:#c5d0ca!important}
+.home-stat small,.home-heading-v6 .eyebrow,.dls-kicker,.home-kicker{color:#e3c787!important}
+.home-next-v6,.dls-daily-board{background:linear-gradient(135deg,#203c2e,#2a4a39)!important;color:#f3f6f3!important;border-color:#55745e!important}
+.home-next-v6 .home-primary,.home-primary,.home-next-v6 .home-primary:hover{background:#8c7548!important;border-color:#b89e6a!important;color:#fff8e8!important}
+.home-stats-v6 .home-stat,.home-shortcut{background:#27343b!important;border-color:#48575e!important}
+.shortcut-icon{background:#344b3d!important;color:#d4ebd9!important}
+.focus-number{background:#4b412f!important;color:#f1d79e!important}
+/* Fold controls and navigation: no low-contrast blue/gray labels. */
+.nav,.primary-nav,.section-nav,.section-fold-tools,.mobile-dock{background:#182329!important;border-color:#435159!important;color:#e7eeea!important}
+.nav a,.primary-nav a,.section-nav a,.mobile-dock a,.mobile-dock button,.section-fold-tools button{background:#27343b!important;color:#dce6e0!important;border-color:#4b5b62!important}
+.nav a.active,.primary-nav a.active,.section-nav a.active,.mobile-dock a.active{background:#315e44!important;color:#fff!important;border-color:#6a9876!important}
+.section-fold-tools>*,.section-fold-tools .small,.section-fold-tools span{color:#d5dfd9!important}
+.section-fold-tools button,.dls-fold-indicator{background:#303e44!important;color:#efd49a!important;border-color:#5c6b70!important}
+/* Restore consistent section title rule; previous inherited blue/purple bars leaked through. */
+.panel>h2:before,.panel>h2:after,#academic-core>h2:before,#coverage-audit>h2:before,#knowledge-master>h2:before{background:#b99b62!important;border-color:#b99b62!important}
+/* Academic hub: the former pale cream panel had nearly white text on it. */
+.dls-academic-hub{background:#202d32!important;border:1px solid #4a5b60!important;border-radius:15px!important;padding:16px!important}
+.dls-hub-heading{background:#263a33!important;border:1px solid #506b59!important;border-radius:12px!important;padding:14px!important}
+.dls-hub-heading .dls-kicker{color:#e5c98a!important}
+.dls-hub-heading strong{color:#f1f5f2!important}
+.dls-hub-heading small{color:#c9d4ce!important}
+.dls-hub-grid{background:transparent!important}
+.dls-hub-card{background:#2a383d!important;border:1px solid #4a5b60!important;color:#e9efeb!important}
+.dls-hub-card :is(.dls-hub-no,.dls-hub-title,b){color:#f1f5f2!important}
+.dls-hub-card small{color:#c6d1cb!important}
+.dls-hub-card .dls-hub-no{background:#4b402d!important;color:#f0d49a!important}
+.academic-track-card{color:#f0f4f1!important}
+.academic-track-card.provisional{background:#203b2d!important;border-color:#52755b!important}
+.academic-track-card.main{background:#3a3328!important;border-color:#786747!important}
+.academic-track-card :is(.track-eyebrow,strong,b,p){color:#edf3ef!important}
+.academic-track-card .track-spec{background:#34464b!important;color:#e7edf0!important;border:1px solid #596a70!important}
+.academic-track-card.main .track-spec{background:#51442e!important;color:#fff0cf!important;border-color:#87734e!important}
+/* Fine-item coverage map and purpose cards. */
+.fine-purpose-grid>div{background:#27353a!important;border-color:#485a5c!important}
+.fine-purpose-grid span{color:#e1c487!important}
+.fine-purpose-grid strong{color:#f0f4f1!important}
+.fine-purpose-grid small,.fine-purpose-note{color:#c5d0ca!important}
+.fine-purpose-note{border-left-color:#b99b62!important}
+.dls-fine-learning-map,.dls-fine-map-head,.dls-fine-map-stats{background:#202d32!important;color:#e7eeea!important;border-color:#48575e!important}
+.dls-map-loading,.dls-fine-map-head p,.dls-fine-map-stats span,.dls-fine-cell-meta,.dls-fine-legend span{color:#c5d0ca!important}
+.dls-fine-cell{background:#27343b!important;color:#edf2ef!important;border-color:#4c5b61!important}
+.dls-fine-cell :is(strong,b,em,span,small){color:#e7eeea!important}
+.dls-fine-cell[data-mastery=weak] .dls-fine-cell-top em{background:#79433f!important;color:#fff!important}
+.dls-fine-cell[data-mastery=mid] .dls-fine-cell-top em{background:#6c552e!important;color:#fff2d6!important}
+.dls-fine-cell[data-mastery=good] .dls-fine-cell-top em{background:#315e43!important;color:#edfff1!important}
+.fine-drill-btn{background:#303e44!important;color:#e8efeb!important;border-color:#586a70!important}
+.fine-out-of-scope{color:#bdc8c2!important}
+/* Knowledge master: dark surfaces for every child card, including visual-memory cards. */
+#knowledge-master{background:#1c272d!important;color:#f0f4f1!important}
+.km-learning-path,.km-number-board,.km-visual-memory{background:#233138!important;border:1px solid #485a60!important;color:#edf2ef!important}
+.km-path-title span,.km-number-heading span,.km-chapter-map a>span{color:#e2c68a!important}
+.km-path-title strong,.km-number-heading strong{color:#f0f4f1!important}
+.km-path-step,.km-number-card,.km-chapter-map a,.km-memory-card{background:#2a383e!important;border:1px solid #4a5b61!important;color:#e7eeea!important}
+.km-path-step>span{background:#355a43!important;color:#e8f4eb!important}
+.km-path-step strong,.km-number-card span,.km-chapter-map a strong{color:#eaf1ed!important}
+.km-path-step small,.km-number-card small,.km-number-note,.km-chapter-map a small{color:#c2cec7!important}
+.km-number-card strong,.km-number-card .km-number-value{color:#efd49a!important}
+.km-memory-card>span{color:#e4c98e!important}
+.km-memory-card>strong{color:#f3f6f3!important}
+.km-memory-card p{color:#c8d3cd!important}
+.km-memory-sequence b{background:#35493d!important;color:#f0d69d!important;border:1px solid #5c7661!important}
+.km-memory-sequence i{color:#e0c487!important}
+.km-chapter{background:#27343b!important;border-color:#4a5b61!important}
+.km-chapter>summary{background:#314238!important;color:#f0f4f1!important}
+.km-chapter-summary-text{color:#f0f4f1!important}
+.km-chapter-badge{background:#3b6148!important;color:#f2f7f3!important}
+.km-chapter-chevron{color:#e1c68c!important}
+.km-chapter>ul>.km-point{background:#303e44!important;border-color:#4b5b61!important;color:#dce6e0!important}
+.km-chapter>ul>.km-point:before{background:#a6c8aa!important}
+.km-chapter>p.small{background:#3c3528!important;color:#ead7ac!important;border-left-color:#c4a46b!important}
+.km-chapter-actions{background:#202c31!important;border-top-color:#48575e!important}
+/* RMS / skills / all training cards use the same charcoal-slate family. */
+.rms-dashboard,.rms-study-panel,.rms-player,.rms-round-panel,.rms-today,.rms-metric,.rms-set-card,.rms-section-head,.rms-inline-note,.rms-disclaimer,.rms-resume,.rms-controls,.rms-status-line,.rms-player-body,
+.skill-route-card,.skill-plan-card,.skill-note-grid>div,.skill-practice-grid article,.skill-fast-track article,.road-five-plan article,.dls-skill-progress-item,.dls-road-log-summary{
+  background:#27343b!important;color:#e7eeea!important;border-color:#48575e!important;
+}
+.rms-dashboard :is(h3,strong,b),.rms-player :is(h3,strong,b),.skill-route-card :is(h3,strong,b),.skill-plan-card :is(h3,strong,b){color:#f0f4f1!important}
+.rms-subtle,.rms-disclaimer,.rms-status-line,.skill-route-note,.skill-plan-card p,.skill-note-grid p{color:#c5d0ca!important}
+.rms-kicker,.dls-skill-progress-head .dls-kicker{color:#e2c68a!important}
+.rms-tab,.rms-chip{background:#303e44!important;color:#dce6e0!important;border-color:#536168!important}
+.rms-tab.active,.rms-tab[aria-selected=true]{background:#315e44!important;color:#fff!important;border-color:#6b9977!important}
+.skill-route-card.provisional,.skill-route-card.main{background:#26363a!important;color:#ecf2ee!important}
+/* Kounosu roadmap, settings, dialogs, inputs. */
+.kon-hero{background:linear-gradient(130deg,#172b22,#244333)!important;color:#f0f4f1!important;border-color:#526d58!important}
+.kon-meter,.kon-stage,.kon-details,.kon-check,.kon-top,.kon-note,.kon-cost-card,.kon-table,.kon-table td,.kon-table th{background:#27343b!important;color:#e7eeea!important;border-color:#4a5960!important}
+.kon-stage :is(h3,strong,b),.kon-details summary{color:#f0f4f1!important}
+.kon-stage-body,.kon-details .inside,.kon-small,.kon-date{color:#c5d0ca!important}
+.kon-stage-num,.kon-cost,.kon-meter strong{color:#e4c98e!important}
+.kon-pill{background:#31533d!important;color:#eaf5ec!important;border-color:#5c8064!important}
+.kon-pill:nth-child(2){background:#4a402d!important;color:#f0d9a4!important}
+.lesson-guidance-panel,.lesson-guidance-panel.panel{background:#1c272d!important;color:#f0f4f1!important;border-color:#48575e!important}
+/* Complete dark styling of the full lesson/training section. This was the largest
+   omission in v6.5.1: its recently added cards retained beige backgrounds while
+   the global theme recolored their text to pale gray or white. */
+.lesson-guidance-panel :is(p,li,small,span,label,dd,dt){color:#c7d2cc!important}
+.lesson-guidance-panel :is(h2,h3,h4,strong,b,summary){color:#f0f4f1!important}
+.lesson-hero{background:linear-gradient(130deg,#1c3529,#294535)!important;color:#f0f4f1!important;border:1px solid #55735c!important}
+.lesson-hero-copy h2,.lesson-hero-copy p,.lesson-hero-side strong,.lesson-hero-side span{color:#edf3ef!important}
+.lesson-kicker,.lesson-hero-side small,.lesson-section-heading>span,.lesson-route-head span,.lesson-cost-compare-head span,.lesson-step{color:#e4c98e!important}
+.lesson-hero-tags span{background:#31493a!important;color:#eff5f0!important;border-color:#66806b!important}
+.lesson-hero-side{background:#344331!important;color:#f0f4f1!important;border-color:#8b7851!important}
+.lesson-local-nav{background:#202c32!important;border-color:#4b5a60!important}
+.lesson-local-nav a{background:#2b393e!important;color:#dfeae3!important;border-color:#53636a!important}
+.lesson-local-nav a:hover{background:#35464b!important;color:#fff!important}
+.lesson-subsection{border-top-color:#46545b!important}
+.lesson-section-heading h3{color:#f0f4f1!important}
+.lesson-section-heading p{color:#c5d0ca!important}
+.lesson-route-card,.lesson-special-detail,.lesson-cost-comparison,.lesson-fee-card,.lesson-module-grid>div,.lesson-independent-note,.lesson-caution-grid>div,.lesson-provider-card,.lesson-provider-facts>div,.lesson-price-grid>div,.lesson-skill-playbook article,.lesson-check-grid label,.lesson-contact-card,.lesson-sources-details,.lesson-link-card,.lesson-route-note,.lesson-important-note{
+  background:#27343b!important;color:#e5ece8!important;border-color:#4b5a60!important;
+}
+.lesson-route-head{background:#31523e!important;color:#f0f4f1!important}
+.lesson-route-standard .lesson-route-head{background:#51432e!important;color:#fff3d8!important}
+.lesson-route-head b,.lesson-route-head em{color:#f2f5f2!important}
+.lesson-route-head span{color:#f0d89e!important}
+.lesson-flow li{border-left-color:#5d7068!important}
+.lesson-flow li:before{background:#527b5b!important;color:#fff!important}
+.lesson-flow b,.lesson-flow-result b{color:#edf4ef!important}
+.lesson-flow small{color:#c6d1cb!important}
+.lesson-route-note,.lesson-important-note{background:#3b3528!important;color:#f0dfba!important;border-color:#7c6b49!important;border-left-color:#c1a36b!important}
+.lesson-important-note strong{color:#f1d69a!important}
+.lesson-fee-card{background:#3a352a!important;border-color:#806d49!important;color:#f0e6cf!important}
+.lesson-fee-card .lesson-kicker,.lesson-fee,.lesson-fee-sub,.lesson-fee-alt{color:#efd49a!important}
+.lesson-fee-card a,.lesson-independent-note a,.lesson-provider-head p a,.lesson-price-heading a,.lesson-sources-details a{color:#a9d6ec!important}
+.lesson-fee-card .lesson-fee{color:#f0d49a!important}
+.lesson-special-detail h4,.lesson-provider-card h4,.lesson-skill-playbook h4,.lesson-price-heading h4{color:#f0f4f1!important}
+.lesson-module-grid>div{background:#303e44!important;border-color:#536168!important}
+.lesson-module-grid b,.lesson-cost-compare-grid strong,.lesson-provider-facts b,.lesson-price-grid strong,.lesson-independent-note b,.lesson-caution-grid b,.lesson-contact-card b{color:#f0f4f1!important}
+.lesson-module-grid small,.lesson-special-detail p,.lesson-cost-compare-grid small,.lesson-cost-compare-grid em,.lesson-cost-comparison>p,.lesson-independent-note p,.lesson-caution-grid p,.lesson-provider-head p,.lesson-provider-facts small,.lesson-price-grid small,.lesson-price-foot,.lesson-skill-playbook li,.lesson-small-note,.lesson-contact-card p,.lesson-sources-details li,.lesson-sources-note,.lesson-link-card p{color:#c7d2cc!important}
+.lesson-cost-comparison{background:#222f34!important}
+.lesson-cost-compare-grid>div{background:#2d3a3f!important;border-color:#536168!important}
+.lesson-cost-compare-grid .lesson-cost-difference{background:#403827!important;border-color:#786747!important}
+.lesson-cost-compare-head b{color:#f0f4f1!important}
+.lesson-independent-note{background:#203a2d!important;border-left-color:#8eb99a!important}
+.lesson-caution-grid>div{background:#303a3d!important}
+.lesson-provider-card{background:#253239!important}
+.lesson-provider-facts>div,.lesson-price-grid>div{background:#303c41!important;border-color:#526168!important}
+.lesson-skill-playbook article{background:#27343b!important}
+.lesson-skill-playbook ul,.lesson-skill-playbook li{color:#c7d2cc!important}
+.lesson-training-principle{background:#31533f!important;color:#f1f5f2!important}
+.lesson-training-principle b{color:#f0d69b!important}
+.lesson-training-principle span{color:#eff4f0!important}
+.lesson-check-grid label{background:#2d3a3f!important;cursor:pointer}
+.lesson-check-grid b{color:#f0f4f1!important}
+.lesson-check-grid small{color:#c5d0ca!important}
+.lesson-check-grid input{accent-color:#93c79e!important}
+.lesson-contact-card{background:#2b383d!important}
+.lesson-sources-details{background:#26343a!important}
+.lesson-sources-details summary{color:#f0d69b!important}
+.lesson-sources-note{border-top-color:#4a5960!important}
+.lesson-link-card{background:#26343a!important;border-color:#536168!important}
+.lesson-link-card h3{color:#f0f4f1!important}
+.lesson-link-card .lesson-kicker{color:#e4c98e!important}
+/* Supporting text and checklists across remaining older sections. */
+.check,.check span,.checklist label,.step,.step p,.step small,.controller-help,.controller-caution,.sync-copy,.settings-note-grid span,.license-sync-note,.dls-runtime-diagnostics,.gamepad-diagnostics{color:#c5d0ca!important}
+.stepno{background:#315e44!important;color:#fff!important}
+.settings-panel,.settings-note-grid>div,.sync-strip,.controller-strip,.controller-map,.controller-caution{background:#27343b!important;color:#e7eeea!important;border-color:#48575e!important}
+.license-sync-overlay{background:rgba(0,0,0,.82)!important}
+.license-sync-dialog{background:#1c272d!important;color:#f0f4f1!important;border-color:#4b5a60!important}
+.license-sync-dialog :is(p,span,small,label){color:#c5d0ca!important}
+.license-sync-dialog :is(h2,h3,strong){color:#f0f4f1!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea,.license-sync-input,.kon-date input{background:#172126!important;color:#f0f4f1!important;border:1px solid #586970!important}
+input::placeholder,textarea::placeholder{color:#bac7c0!important;opacity:1!important}
+input[type=checkbox],input[type=radio]{accent-color:#8cbd98!important}
+select option{background:#202c32!important;color:#f0f4f1!important}
+.btn,.home-next-v6 .home-primary,.kon-button,.exam-start-btn,.round-btn,.next-btn,.skill-plan-go{background:#3b7653!important;border:1px solid #6a9b76!important;color:#fff!important}
+.btn.secondary,.fine-drill-btn,.rms-tab,.kon-button.secondary,.navbtn,.dls-fine-filters button,.section-fold-tools button{background:#303e44!important;color:#e8efeb!important;border:1px solid #5b6b71!important}
+.btn.red{background:#713d3b!important;border-color:#a45e58!important;color:#fff!important}
+.btn:disabled,button:disabled,.home-primary:disabled{opacity:1!important;background:#303a3e!important;color:#b8c4be!important;border-color:#59666b!important}
+.alert,.qfeedback.good,.instant-feedback.good,.pill.green,.review-status.good,.skill-note.good,.saitama-route-status{background:#203b2d!important;color:#d5efdb!important;border-color:#547d5d!important}
+.alert.red,.qfeedback.bad,.instant-feedback.bad,.review-status.bad,.incomplete-note,.pill.red,.skill-note.caution,.incomplete-stat{background:#482d2e!important;color:#f3c4be!important;border-color:#8c5a54!important}
+.pill,.tag{background:#303e44!important;color:#e8efeb!important;border-color:#5a6b70!important}
+.pill.green{background:#244532!important;color:#d9f2df!important}
+.pill.red{background:#492d2e!important;color:#f3c3bd!important}
+.tag.blue{background:#263d33!important;color:#d8eddd!important;border-color:#5b8064!important}
+.progress,.bar,.round-progress-track,.dls-meter-track,.kon-meter .bar,.dls-trend-track,.dls-fine-cell-meter{background:#3c4a50!important}
+.progress span,.bar i,.round-progress-track span,.dls-meter-fill{background:#79b18a!important}
+th{background:#303e44!important;color:#f0f4f1!important}
+td{background:#222e33!important;color:#dbe4df!important}
+th,td{border-color:#4a5960!important}
+.review-answer-cell{background:#303d42!important;color:#e7eeea!important;border-color:#536168!important}
+.review-answer-cell.user-right{background:#203b2d!important;color:#dcf2e1!important}
+.review-answer-cell.user-wrong{background:#482d2e!important;color:#f3c4be!important}
+::selection{background:#42664f!important;color:#fff!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.choice:focus-visible,.dls-fold-toggle:focus-visible{outline:2px solid #e2c68a!important;outline-offset:3px}
+button:hover,.btn:hover,.home-primary:hover,.kon-button:hover,.exam-start-btn:hover{filter:brightness(1.05)!important;transform:translateY(-1px)!important}
+@media(max-width:760px){.lesson-guidance-panel,.dls-academic-hub{padding:13px!important}.lesson-route-grid,.lesson-special-grid,.lesson-skill-playbook{grid-template-columns:1fr}.lesson-cost-compare-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{html,body{background:#fff!important;color:#111!important;color-scheme:light!important}.hero,.panel,.card{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+
+
+<style id="dls-v6.6.0-contrast-specificity-repair">
+/* Specificity repair for legacy selectors that overrode the first dark theme. */
+.dls-daily-board .dls-kicker,.dls-hub-heading .dls-kicker,.dls-rms-guide .dls-kicker,
+.dls-rms-guide-heading .dls-kicker,.fine-purpose-grid>div>span,.round-card #pRoundStatus,
+.round-card #mRoundStatus,.rms-round-panel #rms-round-status,.rms-round-panel #rmsRoundStatus,
+.dls-skill-progress-item>span,.dls-skill-progress-item .dls-kicker,.home-heading-v6 .eyebrow,
+.home-bottom-v6 .eyebrow,.dls-skill-progress-head .dls-kicker{
+  color:#f0d99f!important;
+}
+.dls-daily-board .dls-kicker,.dls-hub-heading .dls-kicker,.dls-rms-guide .dls-kicker{font-weight:750!important;text-shadow:none!important}
+/* Journey chips: light text on dark green / bronze, not dark text on green. */
+.kon-pills .kon-pill:nth-child(1),.kon-pills .kon-pill:nth-child(2),.kon-pills .kon-pill:nth-child(3){
+  background:#355842!important;color:#eff6f0!important;border-color:#73917a!important;
+}
+.kon-pills .kon-pill:nth-child(2){background:#51432e!important;color:#f6e5bd!important;border-color:#957b4b!important}
+.kon-pills .kon-pill:nth-child(3){background:#35414a!important;color:#e4edf2!important;border-color:#657783!important}
+.kon-top .kon-small,.kon-top .small,.kon-meter .small,.kon-meter .kon-small{color:#d0dbd4!important}
+.kon-meter strong,.kon-meter .kon-cost{color:#f0d99f!important}
+/* Number badges must use light type on deep green/bronze, including even cards. */
+.dls-hub-card .dls-hub-no,.dls-hub-card:nth-child(even) .dls-hub-no,
+.km-path-step>span,.km-path-step:nth-child(even)>span{
+  background:#365b43!important;color:#f0f7f1!important;border:1px solid #62856b!important;
+}
+.dls-hub-card:nth-child(even) .dls-hub-no,.km-path-step:nth-child(even)>span{
+  background:#594a31!important;color:#fff0ca!important;border-color:#90784d!important;
+}
+.dls-hub-heading .dls-kicker,.dls-kicker,.fine-purpose-grid>div>span{color:#f0d99f!important}
+.dls-hub-card:nth-child(even) .dls-hub-no{color:#fff0ca!important}
+.academic-track-card.main .track-eyebrow{background:#594a31!important;color:#fff0ca!important;border:1px solid #90784d!important;border-radius:6px;padding:3px 7px;display:inline-block}
+/* The RMS guide had a cream gradient and translucent cream cards left over. */
+.dls-rms-guide{background:#202f34!important;border:1px solid #4d6065!important;border-radius:14px!important;color:#edf3ef!important}
+.dls-rms-guide-heading{background:#273a34!important;border:1px solid #506b5a!important;border-radius:10px!important;padding:12px!important}
+.dls-rms-guide-heading .dls-kicker{color:#f0d99f!important}
+.dls-rms-guide-heading strong,.dls-rms-guide-heading small{color:#edf3ef!important}
+.dls-rms-guide-grid>div,.dls-rms-guide-grid>div:nth-child(n){background:#2b3a40!important;color:#edf3ef!important;border:1px solid #506067!important;border-radius:10px!important}
+.dls-rms-guide-grid>div>span,.dls-rms-guide-grid>div>span strong,.dls-rms-guide-grid>div strong{color:#f0d99f!important}
+.dls-rms-guide-grid>div small,.dls-rms-guide-grid>div p{color:#cbd6d0!important}
+/* Skill quick-track and plan badges. */
+.skill-fast-track article{background:#27343b!important;border:1px solid #4b5b61!important;color:#edf3ef!important}
+.skill-fast-track article>span,.skill-fast-track article .stepno{background:#365b43!important;color:#f0f7f1!important;border:1px solid #698b70!important}
+.skill-plan-card.provisional,.skill-plan-card.main{background:#26363b!important;background-image:none!important;border:1px solid #52636a!important;color:#edf3ef!important}
+.skill-plan-card.provisional .skill-plan-tag,.skill-plan-card.main .skill-plan-tag{background:#355b43!important;color:#f0f7f1!important;border:1px solid #64896d!important}
+.skill-plan-card.main .skill-plan-tag{background:#594a31!important;color:#fff0ca!important;border-color:#91794f!important}
+.skill-plan-card :is(h3,h4,strong,b,p,small){color:#e7eeea!important}
+.skill-plan-go,.skill-plan-card .skill-plan-go{background:#315e44!important;color:#fff!important;border:1px solid #75a181!important}
+.skill-plan-go span,.skill-plan-card .skill-plan-go span{color:#f4f7f4!important}
+/* Progress labels and muted copy are visible but visually secondary. */
+.round-card #pRoundStatus,.round-card #mRoundStatus,.rms-round-panel #rms-round-status,
+.rms-round-panel #rmsRoundStatus,.dls-skill-progress-item span,.dls-skill-progress-item small,
+.dls-road-log-summary span,.settings-note-grid>div span,.kon-small,.kon-meter span{
+  color:#cbd6d0!important;
+}
+.round-card #pRoundStatus,.round-card #mRoundStatus,.rms-round-panel #rms-round-status,.rms-round-panel #rmsRoundStatus,
+.dls-skill-progress-item .dls-skill-progress-value{color:#efd49a!important}
+/* Gamepad instructions were left with a light-theme slate-blue text color. */
+.controller-map,.controller-map>div,.controller-map span,.controller-map kbd,
+.controller-help,.controller-help span,.controller-help small,.controller-caution{
+  color:#dce6e0!important;
+}
+.controller-map{background:#27343b!important;border:1px solid #4c5d64!important}
+.controller-map kbd{background:#35444a!important;color:#f0d99f!important;border:1px solid #63737a!important}
+.controller-help-title{color:#f0f4f1!important}
+/* Settings and road-log notes. */
+.settings-note-grid>div{background:#2a383e!important;border:1px solid #4c5d63!important}
+.settings-note-grid>div span,.dls-road-log-summary span{color:#cbd6d0!important}
+#dlsRoadLogSummary{background:#27343b!important;color:#e7eeea!important;border-color:#4c5d63!important}
+.settings-footer-links span{color:#cbd6d0!important}
+/* Ensure compact helper text never falls back to the old muted olive/blue-gray. */
+.kon-top .small,.kon-top small,.kon-small,.dls-daily-board small,.dls-daily-board .small,
+.dls-rms-guide small,.dls-rms-guide .small,.fine-purpose-grid small,.fine-purpose-note,
+.dls-hub-card small,.dls-hub-card b,.dls-fine-map-stats span,.dls-fine-cell-meta{
+  color:#c5d1ca!important;
+}
+</style>
+
+
+<style id="dls-v6.6.0-final-contrast-hardening">
+/* Final fixes for high-specificity light-theme remnants discovered in rendered audit. */
+#knowledge-master .km-path-step:nth-child(even)>span{
+  color:#fff0ca!important;background:#594a31!important;border-color:#967d50!important;
+}
+#dlsAcademicHub .dls-kicker{color:#f0d99f!important;text-shadow:none!important}
+#overview .kon-meter .small,#overview .kon-meter .kon-small{color:#d6e0da!important}
+/* Keep every section kicker readable on dark surfaces. */
+#overview .dls-kicker,#overview .eyebrow,#overview .sec-label,
+#academic-core .dls-kicker,#academic-core .eyebrow,#academic-core .sec-label,
+#knowledge-master .dls-kicker,#knowledge-master .eyebrow,#knowledge-master .sec-label,
+#coverage-audit .dls-kicker,#coverage-audit .eyebrow,#coverage-audit .sec-label,
+#rms-study .dls-kicker,#rms-study .eyebrow,#rms-study .sec-label,
+#skill-core .dls-kicker,#skill-core .eyebrow,#skill-core .sec-label,
+#konosu-roadmap .dls-kicker,#konosu-roadmap .eyebrow,#konosu-roadmap .sec-label{
+ color:#f0d99f!important;text-shadow:none!important;
+}
+/* Normalize remaining legacy text on dark cards without changing semantic status colors. */
+.dls-hub-card :is(p,small,.small,.muted,.desc),
+.km-path-step :is(p,small,.small,.desc),
+.fine-purpose-grid :is(p,small,.small),
+.lesson-guidance-panel :is(p,small,.small),
+.lesson-route-grid :is(p,small,.small),
+.lesson-special-grid :is(p,small,.small),
+.dls-rms-guide :is(p,small,.small),
+.skill-plan-card :is(p,small,.small),
+.skill-fast-track :is(p,small,.small),
+.settings-note-grid :is(p,small,.small){color:#d5dfda!important}
+/* Override labels that retained bronze/green dark text from the light theme. */
+.km-path-step>span,.km-path-step:nth-child(even)>span,
+.dls-hub-card .dls-hub-no,.dls-hub-card:nth-child(even) .dls-hub-no{
+ text-shadow:none!important;
+}
+/* Ensure inline muted status text is not allowed to fade into slate surfaces. */
+#overview .kon-meter span,#overview .kon-meter .kon-small,#overview .kon-meter .small,
+#overview .kon-top .kon-small,#overview .kon-top .small{color:#d6e0da!important}
+/* Table form controls and placeholder copy in the dark theme. */
+input::placeholder,textarea::placeholder{color:#aebdb6!important;opacity:1!important}
+/* Disable decorative opacity on text-bearing disabled controls; state stays visible. */
+button:disabled,.btn:disabled,[aria-disabled="true"]{opacity:1!important;filter:saturate(.55)!important}
+</style>
+
+
+<style id="dls-v6.6.0-dark-surface-contrast-fixes">
+/* Dark-theme remnants found on rendered pages: normalize section-specific surfaces. */
+/* Home eyebrow had a legacy bronze-on-dark color. */
+.home-heading-v6 .eyebrow,.home-dashboard .eyebrow{color:#f0d99f!important;text-shadow:none!important}
+/* Kounosu route chips: consistent dark chips with light labels. */
+.panel .kon-hero .kon-pill,
+.panel .kon-hero .kon-pill:nth-child(1),
+.panel .kon-hero .kon-pill:nth-child(2),
+.panel .kon-hero .kon-pill:nth-child(3){
+ background:#354c40!important;color:#f0f5f1!important;border:1px solid #6f8979!important;
+}
+.panel .kon-hero .kon-pill:nth-child(2){background:#4b402c!important;color:#fff0ca!important;border-color:#947c50!important}
+.panel .kon-hero .kon-pill:nth-child(3){background:#35434b!important;color:#e8f0f4!important;border-color:#687b84!important}
+/* Timeline durations retained dark blue text from the light theme. */
+.kon-duration,.kon-stage .kon-duration,.kon-stage .kon-duration .kon-date,
+.kon-stage .kon-duration .kon-date label{color:#e1eae5!important}
+.kon-duration input[type=date]{color:#f1f4f1!important;background:#202d33!important;border-color:#58676d!important;color-scheme:dark}
+/* Skill progress had a light theme gradient behind light typography. */
+.dls-skill-progress{
+ background:#26363b!important;background-image:none!important;color:#edf3ef!important;
+ border:1px solid #53666b!important;box-shadow:0 8px 22px rgba(0,0,0,.20)!important;
+}
+.dls-skill-progress .dls-kicker{color:#f0d99f!important}
+.dls-skill-progress :is(h2,h3,h4,strong,b,p,small,span){text-shadow:none!important}
+.dls-skill-progress-item{background:#304047!important;border:1px solid #56686e!important;color:#edf3ef!important}
+.dls-skill-progress-item strong{color:#f1f4f1!important}
+.dls-skill-progress-item .dls-skill-progress-value,.dls-skill-progress-item>span{color:#e3c787!important}
+.dls-skill-progress-item a{color:#c7e8f4!important;text-decoration:underline;text-underline-offset:2px}
+.dls-skill-progress small{color:#d3ded8!important}
+/* Sync, gamepad and RMS auxiliary copy were muted with light-theme blue-gray values. */
+.license-sync-user{color:#d3dfd9!important}
+.gamepad-telemetry{background:#2b3b42!important;color:#e0e9e4!important;border:1px solid #53656c!important}
+#rms-resume-sub,.rms-resume span{color:#d4dfd9!important}
+.rms-player-top span{color:#d5dfda!important}
+.rms-metric span{color:#d5dfda!important}
+/* Small captions and data legend in RMS need full secondary-text contrast. */
+.rms-legend span,.rms-chart-legend span,.rms-progress-legend span,
+.rms-player-top small,.rms-player-top em{color:#d5dfda!important}
+/* All secondary text in dark cards uses a stable readable neutral. */
+.panel :is(.small,.kon-small,.muted,.caption,.note,.help-text){color:#ced9d3}
+.panel :is(.small,.kon-small,.muted,.caption,.note,.help-text) a{color:#c7e8f4!important}
+</style>
+
+
+<style id="dls-v6.6.0-final-contrast-specificity-fix">
+#home-dashboard .home-heading-v6 .eyebrow{color:#f0d99f!important;text-shadow:none!important}
+.rms-player-top{background:#2b3a40!important;background-image:none!important;border-color:#56686f!important;color:#edf3ef!important}
+.rms-player-top strong,.rms-player-top #rms-player-title,.rms-player-top #rms-player-count{color:#f0f4f1!important}
+.rms-player-top span{color:#d5dfda!important}
 </style>
 
 </body></html>

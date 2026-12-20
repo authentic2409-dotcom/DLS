@@ -1,8 +1,8 @@
-const CACHE_NAME = 'license-study-shell-v6.4.9';
+const CACHE_NAME = 'license-study-shell-v6.6.1';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
-  './favicon.ico', './favicon-16.png', './favicon-32.png',
+  './favicon.ico', './favicon.svg', './favicon-16.png', './favicon-32.png', './favicon-48.png',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './assets/rms/full01_p01_167386b9450a.jpeg',
   './assets/rms/full01_p01_2635905a3123.jpeg',

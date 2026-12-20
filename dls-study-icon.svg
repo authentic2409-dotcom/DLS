@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">DLS Study</title><desc id="desc">An open book with a rising path toward a star, symbolizing progress through study.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142b43"/><stop offset="0.56" stop-color="#10243a"/><stop offset="1" stop-color="#0b192b"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="34%" r="58%"><stop offset="0" stop-color="#1b8b81" stop-opacity=".35"/><stop offset="1" stop-color="#1b8b81" stop-opacity="0"/></radialGradient>
+  <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce9ed"/></linearGradient>
+  <linearGradient id="mint" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1cc7a2"/><stop offset="1" stop-color="#69efd0"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a0"/><stop offset="1" stop-color="#e8ad43"/></linearGradient>
+  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect x="8" y="8" width="496" height="496" rx="112" fill="url(#bg)"/>
+<rect x="8" y="8" width="496" height="496" rx="112" fill="url(#glow)"/>
+<path d="M256 67c-18 28-20 47 0 68 20-21 18-40 0-68Z" fill="#ffffff" opacity=".05"/>
+<circle cx="256" cy="140" r="48" fill="#f3c96e" opacity=".12" filter="url(#softShadow)"/>
+<path d="m256 91 12 29 31 2-24 20 8 30-27-17-27 17 8-30-24-20 31-2 12-29Z" fill="url(#gold)" stroke="#fff1c7" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="256" cy="140" r="5" fill="#fff9e9"/>
+<!-- Rising study path -->
+<path d="M256 354c-2-39-19-60-20-89-1-27 15-47 40-70" fill="none" stroke="#061a2a" stroke-width="48" stroke-linecap="round" opacity=".42"/>
+<path d="M256 354c-2-39-19-60-20-89-1-27 15-47 40-70" fill="none" stroke="url(#mint)" stroke-width="34" stroke-linecap="round"/>
+<path d="m243 206 35-40 31 40" fill="none" stroke="url(#mint)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 337c-1-18-5-29-9-41" fill="none" stroke="#eafff8" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 15" opacity=".95"/>
+<!-- Open book -->
+<path d="M76 337c60-26 119-20 180 16v99c-61-35-120-43-180-18-8 3-16-3-16-12v-68c0-7 6-14 16-17Z" fill="#071728" opacity=".32"/>
+<path d="M76 322c60-27 119-20 180 17v96c-61-35-120-42-180-17-8 3-16-3-16-12v-67c0-7 6-13 16-17Z" fill="url(#page)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M436 322c-60-27-119-20-180 17v96c61-35 120-42 180-17 8 3 16-3 16-12v-67c0-7-6-13-16-17Z" fill="url(#page)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<path d="M256 338v97" stroke="#8ca8b3" stroke-width="5" stroke-linecap="round"/>
+<path d="M92 346c45-15 89-10 133 10M92 371c43-13 86-8 126 10M420 346c-45-15-89-10-133 10M420 371c-43-13-86-8-126 10" fill="none" stroke="#9eb4bd" stroke-width="5" stroke-linecap="round" opacity=".82"/>
+<!-- Subtle progress glints -->
+<circle cx="180" cy="186" r="4" fill="#9ef6df" opacity=".75"/><circle cx="337" cy="245" r="5" fill="#f7d987" opacity=".8"/>
+</svg>
