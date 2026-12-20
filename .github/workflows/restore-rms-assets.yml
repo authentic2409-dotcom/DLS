@@ -1,0 +1,101 @@
+name: Restore RMS study image assets
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - assets_rms_clean_upload.zip
+
+permissions:
+  contents: write
+
+jobs:
+  restore-rms-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validate archive against the app's image references
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          import shutil
+          import stat
+          import tempfile
+          import zipfile
+          from pathlib import Path, PurePosixPath
+
+          archive = Path("assets_rms_clean_upload.zip")
+          data_file = Path("rms-data.js")
+          sw_file = Path("sw.js")
+
+          if not archive.is_file():
+              raise SystemExit("Upload archive is missing.")
+          if not data_file.is_file() or not sw_file.is_file():
+              raise SystemExit("Required app files are missing.")
+
+          data_refs = set(re.findall(r"assets/rms/[A-Za-z0-9_.-]+", data_file.read_text(encoding="utf-8")))
+          sw_refs = set(re.findall(r"assets/rms/[A-Za-z0-9_.-]+", sw_file.read_text(encoding="utf-8")))
+          if len(data_refs) != 402:
+              raise SystemExit(f"Expected 402 unique image references in rms-data.js, found {len(data_refs)}.")
+          if not sw_refs.issubset(data_refs):
+              raise SystemExit("Service Worker contains image paths not present in rms-data.js.")
+
+          with zipfile.ZipFile(archive) as zf:
+              infos = [i for i in zf.infolist() if not i.is_dir()]
+              names = [i.filename for i in infos]
+              if len(names) != len(set(names)):
+                  raise SystemExit("Archive contains duplicate paths.")
+
+              for info in infos:
+                  p = PurePosixPath(info.filename)
+                  mode = info.external_attr >> 16
+                  if p.is_absolute() or ".." in p.parts or len(p.parts) != 3:
+                      raise SystemExit(f"Unsafe archive path: {info.filename}")
+                  if p.parts[:2] != ("assets", "rms"):
+                      raise SystemExit(f"Unexpected archive path: {info.filename}")
+                  if stat.S_ISLNK(mode):
+                      raise SystemExit(f"Symbolic links are not accepted: {info.filename}")
+                  if info.file_size <= 0:
+                      raise SystemExit(f"Empty image file: {info.filename}")
+
+              archive_paths = set(names)
+              if archive_paths != data_refs:
+                  missing = sorted(data_refs - archive_paths)
+                  extra = sorted(archive_paths - data_refs)
+                  raise SystemExit(
+                      f"Archive mismatch. Missing: {missing[:10]}; unexpected: {extra[:10]}"
+                  )
+
+              target = Path("assets/rms")
+              target.mkdir(parents=True, exist_ok=True)
+              (target / ".gitkeep").unlink(missing_ok=True)
+
+              with tempfile.TemporaryDirectory() as tmp:
+                  zf.extractall(tmp)
+                  source_root = Path(tmp) / "assets" / "rms"
+                  for name in sorted(data_refs):
+                      source = Path(tmp) / name
+                      destination = Path(name)
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copyfile(source, destination)
+
+          print(f"Validated and installed {len(data_refs)} RMS image files.")
+          PY
+
+      - name: Remove the one-time upload archive
+        run: rm assets_rms_clean_upload.zip
+
+      - name: Commit restored image files
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets/rms assets_rms_clean_upload.zip
+          git commit -m "fix: restore RMS study image assets"
+          git push origin HEAD:main
