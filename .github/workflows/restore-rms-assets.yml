@@ -1,17 +1,17 @@
-name: Restore RMS study image assets
+name: Deploy DLS v6.6.1 package
 
 on:
   push:
     branches:
       - main
     paths:
-      - assets_rms_clean_upload.zip
+      - DLS_v6.6.1_Clean_Package_Study_Icon.zip
 
 permissions:
   contents: write
 
 jobs:
-  restore-rms-assets:
+  deploy-package:
     runs-on: ubuntu-latest
     steps:
       - name: Check out main
@@ -19,7 +19,7 @@ jobs:
         with:
           ref: main
 
-      - name: Validate archive against the app's image references
+      - name: Validate and apply the clean release package
         shell: bash
         run: |
           python3 - <<'PY'
@@ -30,72 +30,108 @@ jobs:
           import zipfile
           from pathlib import Path, PurePosixPath
 
-          archive = Path("assets_rms_clean_upload.zip")
-          data_file = Path("rms-data.js")
-          sw_file = Path("sw.js")
+          archive = Path("DLS_v6.6.1_Clean_Package_Study_Icon.zip")
+          prefix = "DLS_v6.6.1/"
+          root_files = {
+              "index.html",
+              "manifest.webmanifest",
+              "rms-app.js",
+              "rms-data.js",
+              "rms-ui.css",
+              "sw.js",
+              "apple-touch-icon.png",
+              "favicon-16.png",
+              "favicon-32.png",
+              "favicon-48.png",
+              "favicon.ico",
+              "favicon.svg",
+              "dls-study-icon.svg",
+              "icon-192.png",
+              "icon-512.png",
+          }
 
           if not archive.is_file():
-              raise SystemExit("Upload archive is missing.")
-          if not data_file.is_file() or not sw_file.is_file():
-              raise SystemExit("Required app files are missing.")
-
-          data_refs = set(re.findall(r"assets/rms/[A-Za-z0-9_.-]+", data_file.read_text(encoding="utf-8")))
-          sw_refs = set(re.findall(r"assets/rms/[A-Za-z0-9_.-]+", sw_file.read_text(encoding="utf-8")))
-          if len(data_refs) != 402:
-              raise SystemExit(f"Expected 402 unique image references in rms-data.js, found {len(data_refs)}.")
-          if not sw_refs.issubset(data_refs):
-              raise SystemExit("Service Worker contains image paths not present in rms-data.js.")
+              raise SystemExit("Release ZIP is missing.")
 
           with zipfile.ZipFile(archive) as zf:
-              infos = [i for i in zf.infolist() if not i.is_dir()]
-              names = [i.filename for i in infos]
+              files = [info for info in zf.infolist() if not info.is_dir()]
+              names = [info.filename for info in files]
               if len(names) != len(set(names)):
                   raise SystemExit("Archive contains duplicate paths.")
 
-              for info in infos:
-                  p = PurePosixPath(info.filename)
+              for info in files:
+                  path = PurePosixPath(info.filename)
                   mode = info.external_attr >> 16
-                  if p.is_absolute() or ".." in p.parts or len(p.parts) != 3:
-                      raise SystemExit(f"Unsafe archive path: {info.filename}")
-                  if p.parts[:2] != ("assets", "rms"):
-                      raise SystemExit(f"Unexpected archive path: {info.filename}")
+                  if path.is_absolute() or ".." in path.parts or not info.filename.startswith(prefix):
+                      raise SystemExit(f"Unsafe or unexpected archive path: {info.filename}")
                   if stat.S_ISLNK(mode):
                       raise SystemExit(f"Symbolic links are not accepted: {info.filename}")
-                  if info.file_size <= 0:
-                      raise SystemExit(f"Empty image file: {info.filename}")
 
-              archive_paths = set(names)
-              if archive_paths != data_refs:
-                  missing = sorted(data_refs - archive_paths)
-                  extra = sorted(archive_paths - data_refs)
-                  raise SystemExit(
-                      f"Archive mismatch. Missing: {missing[:10]}; unexpected: {extra[:10]}"
-                  )
+              available = set(names)
+              for name in root_files:
+                  if prefix + name not in available:
+                      raise SystemExit(f"Required release file is missing: {name}")
 
-              target = Path("assets/rms")
-              target.mkdir(parents=True, exist_ok=True)
-              (target / ".gitkeep").unlink(missing_ok=True)
+              data = zf.read(prefix + "rms-data.js").decode("utf-8")
+              sw = zf.read(prefix + "sw.js").decode("utf-8")
+              html = zf.read(prefix + "index.html").decode("utf-8")
+              data_refs = set(re.findall(r"assets/rms/[A-Za-z0-9_.-]+", data))
+              sw_refs = set(re.findall(r"assets/rms/[A-Za-z0-9_.-]+", sw))
+              archive_assets = {
+                  name[len(prefix):]
+                  for name in names
+                  if name.startswith(prefix + "assets/rms/")
+                  and len(PurePosixPath(name).parts) == 3
+              }
+
+              if len(data_refs) != 402:
+                  raise SystemExit(f"Expected 402 unique RMS image refs, found {len(data_refs)}.")
+              if archive_assets != data_refs:
+                  missing = sorted(data_refs - archive_assets)
+                  extra = sorted(archive_assets - data_refs)
+                  raise SystemExit(f"RMS image mismatch. Missing: {missing[:10]}; extra: {extra[:10]}")
+              if sw_refs != data_refs:
+                  missing = sorted(data_refs - sw_refs)
+                  extra = sorted(sw_refs - data_refs)
+                  raise SystemExit(f"Service Worker image refs mismatch. Missing: {missing[:10]}; extra: {extra[:10]}")
+              if "v6.6.1" not in html or "license-study-shell-v6.6.1" not in sw:
+                  raise SystemExit("HTML or Service Worker version is not v6.6.1.")
 
               with tempfile.TemporaryDirectory() as tmp:
-                  zf.extractall(tmp)
-                  source_root = Path(tmp) / "assets" / "rms"
-                  for name in sorted(data_refs):
-                      source = Path(tmp) / name
+                  for name in sorted(root_files):
                       destination = Path(name)
                       destination.parent.mkdir(parents=True, exist_ok=True)
-                      shutil.copyfile(source, destination)
+                      destination.write_bytes(zf.read(prefix + name))
 
-          print(f"Validated and installed {len(data_refs)} RMS image files.")
+                  for name in sorted(data_refs):
+                      destination = Path(name)
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      destination.write_bytes(zf.read(prefix + name))
+
+          readme = Path("README.md")
+          if readme.exists():
+              text = readme.read_text(encoding="utf-8")
+              text = text.replace(
+                  "現行のHTML表示バージョンは v6.4.9 です。別途作成された v6.6.x 配布ZIPは、現時点でこのリポジトリの `main` に統合済みではありません。",
+                  "現行のHTML表示バージョンは v6.6.1 です。アプリ本体、PWA設定、RMS学習画像402点はGitHub `main` に統合されています。"
+              )
+              text = text.replace(
+                  "- GitHubの現行ツリーに `assets/rms/` がありません。一方、`rms-data.js` は同フォルダ配下の画像を参照し、`sw.js` は一部をキャッシュ対象に指定しています。RMS画像の表示とService Workerのインストールを本番環境で確認し、欠落資産を復元する必要があります。\n- 公開リポジトリにRMS由来データが含まれています。公開権利の確認が必要です。\n- v6.6.x配布ZIPとGitHub `main` のコードは一致していません。統合時はソース差分、画像参照、Service Worker、データ構造を検査してから行ってください。",
+                  "- 公開環境でPWAの初回読み込み、Service Workerの更新、RMS画像の表示を最終確認してください。"
+              )
+              readme.write_text(text, encoding="utf-8")
+
+          print("Validated v6.6.1 and applied the app files plus all 402 RMS images.")
           PY
 
-      - name: Remove the one-time upload archive
-        run: rm assets_rms_clean_upload.zip
+      - name: Remove the one-time upload ZIP
+        run: rm DLS_v6.6.1_Clean_Package_Study_Icon.zip
 
-      - name: Commit restored image files
+      - name: Commit the release package
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A assets/rms assets_rms_clean_upload.zip
-          git commit -m "fix: restore RMS study image assets"
+          git add -A -- index.html manifest.webmanifest rms-app.js rms-data.js rms-ui.css sw.js README.md assets/rms apple-touch-icon.png favicon-16.png favicon-32.png favicon-48.png favicon.ico favicon.svg dls-study-icon.svg icon-192.png icon-512.png DLS_v6.6.1_Clean_Package_Study_Icon.zip
+          git commit -m "release: deploy DLS v6.6.1 with RMS assets"
           git push origin HEAD:main
