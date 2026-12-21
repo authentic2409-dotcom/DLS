@@ -4947,4 +4947,64 @@ button:disabled,.btn:disabled,[aria-disabled="true"]{opacity:1!important;filter:
 }
 </style>
 
+
+<style id="dls-v6.6.2-accessibility-contrast-repair">
+/* Repair light-theme remnants that survived the dark-theme cascade. */
+body a.dls-settings-shortcut:not(.btn):not(.navbtn):not(.home-primary):not(.kon-button){
+  background:#303e44!important;
+  color:#f0d69b!important;
+  border-color:#5b6b71!important;
+  text-decoration:none!important;
+}
+body a.dls-settings-shortcut:hover{
+  background:#35464c!important;
+  color:#fff0ca!important;
+  border-color:#b99b62!important;
+}
+/* Expandable audit and supplemental-material surfaces must match the dark UI. */
+body .dls-audit-details,
+body .dls-extra-materials{
+  background:#27343b!important;
+  color:#e7eeea!important;
+  border-color:#4a5960!important;
+}
+body .dls-audit-details>summary,
+body .dls-extra-materials>summary{
+  color:#f0f4f1!important;
+}
+body .dls-audit-details>summary span,
+body .dls-extra-materials>summary span{
+  color:#c5d0ca!important;
+}
+/* Review cards: answer labels and provenance should not retain slate-blue text. */
+body .review-index,
+body .review-answer-cell span,
+body .review-source{
+  color:#c5d0ca!important;
+}
+body .review-explanation-label{
+  color:#e4c98e!important;
+}
+body .review-explanation-label.review-correct-reason{
+  color:#a8d9b4!important;
+}
+body .review-explanation-label.review-wrong-reason{
+  color:#f2b4ad!important;
+}
+body .review-status.neutral{
+  background:#303e44!important;
+  color:#e8efeb!important;
+  border:1px solid #536168!important;
+}
+/* Learning-history micro-labels are meaningful data, not decorative metadata. */
+body .learning-grade-heading>span,
+body .learning-grade-block-head span,
+body .grade-history-name{
+  color:#c5d0ca!important;
+}
+body .grade-history-rate{
+  color:#a8d9b4!important;
+}
+</style>
+
 </body></html>
