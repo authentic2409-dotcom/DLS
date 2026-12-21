@@ -1533,6 +1533,7 @@ th,td { padding:8px 10px; }
 
 <main id="main-content" tabindex="-1">
 <section class="home-dashboard v6-home dls-path-home" id="home-dashboard" aria-labelledby="homeTitle">
+ <nav class="section-nav dls-section-tab" aria-label="メインメニュー：ホーム"><a href="#home-dashboard" data-nav="home"><b>01</b> ホーム</a></nav>
  <header class="dls-path-heading">
   <div class="dls-path-eyebrow">DLS STUDY PATH / HOME</div>
   <h2 id="homeTitle">合格までの道筋と、今日の一歩。</h2>
@@ -1619,6 +1620,7 @@ th,td { padding:8px 10px; }
 </section>
 
 <section class="panel" id="overview">
+ <nav class="section-nav dls-section-tab" aria-label="メインメニュー：取得ルート"><a href="#overview" data-nav="prep"><b>02</b> 取得ルート</a></nav>
  <h2>埼玉・鴻巣の普通AT直接受験ルート</h2>
  <nav class="section-nav" aria-label="受験準備メニュー">
   <a href="#konosu-roadmap">取得ロードマップ</a><a href="#lesson-guidance">技能講習・特定教習</a><a href="#admin">持参物・費用・受験当日</a>
@@ -1714,6 +1716,7 @@ th,td { padding:8px 10px; }
 
 
 <section class="panel" id="academic-core">
+ <nav class="section-nav dls-section-tab" aria-label="メインメニュー：学科"><a href="#academic-core" data-nav="study"><b>03</b> 学科</a></nav>
  <div class="eyebrow">ACADEMIC MASTER / 2026 LAW SET</div>
  <h2>学科対策・出題範囲照合エリア</h2>
  <nav class="section-nav dls-primary-steps" aria-label="学科の学習順">
@@ -1906,6 +1909,7 @@ th,td { padding:8px 10px; }
 <section class="panel hidden" id="result-panel"><h2>採点結果</h2><div id="result-content"></div><div class="row"><button class="btn secondary" onclick="startQuiz(lastKind)">同じ形式でもう一度</button><button class="btn secondary" onclick="startQuiz('wrong')">誤答を復習</button><button class="btn" onclick="closeQuiz()">閉じる</button></div></section>
 
 <section class="panel" id="rms-study">
+ <nav class="section-nav dls-section-tab" aria-label="メインメニュー：教材・分析"><a href="#rms-study" data-nav="materials"><b>04</b> 教材・分析</a></nav>
  <div class="rms-section-head"><div><div class="rms-kicker">RMS EXTERNAL MATERIALS / IN-APP STUDY</div><h2>RMS教材センター</h2><p class="lead">問題を読み、○×で答え、解説を確認して次へ進む。PDFを別画面で開いたり、得点を手入力したりする必要はありません。</p>
  <div class="alert red" style="margin-top:12px"><strong>2026年9月1日の法定速度改正に関する注意：</strong>RMS旧教材の本免2問（自動車専用道路と一般道路の速度関係、一般道路の普通貨物・大型自動車の一律60km/h）は、現行法の道路条件との照合が完了するまで通常の採点演習から一時除外しています。原本の問題・正答記録は変更せず保存しています。また、旧教材にある60km/hの上限表現は、すべての一般道路の実際の法定速度が60km/hという意味ではありません。</div></div><span class="pill green">仮免優先・鴻巣対策</span></div>
  <div id="rms-home">
@@ -1988,6 +1992,7 @@ th,td { padding:8px 10px; }
 </section>
 
 <section class="panel skill-core-panel" id="skill-core">
+ <nav class="section-nav dls-section-tab" aria-label="メインメニュー：技能"><a href="#skill-core" data-nav="skills"><b>05</b> 技能</a></nav>
  <div class="eyebrow">PRACTICAL SKILL / TWO EXAM STAGES</div>
  <h2>技能試験センター</h2>
  <p class="lead">仮免の場内技能から、本免の路上・場内技能までを一つの流れで管理します。ここでは「試験で求められる課題」と「合格に向けた練習方法」を分けて整理します。</p>
@@ -2194,6 +2199,7 @@ th,td { padding:8px 10px; }
 
 
 <section class="panel settings-panel" id="settings">
+ <nav class="section-nav dls-section-tab" aria-label="メインメニュー：設定"><a href="#settings" data-nav="settings"><b>06</b> 設定</a></nav>
  <div class="eyebrow">DEVICE / SYNC / CONTROLLER</div>
  <h2>設定と端末管理</h2>
  <p>学習記録はこの端末に自動保存されます。複数端末で同じ進捗を使う場合だけクラウド同期を設定してください。コントローラーは接続確認後に操作できます。</p>
@@ -3163,7 +3169,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   skills:['skill-core','skill-plan','pskill','mskill','road'],
   settings:['settings','sources']
  };
- const all=[...document.querySelectorAll('.primary-nav a[data-nav],.mobile-dock a[data-nav]')];
+ const all=[...document.querySelectorAll('.primary-nav a[data-nav],.mobile-dock a[data-nav],.dls-section-tab a[data-nav]')];
  const idGroup={};Object.entries(groups).forEach(([key,ids])=>ids.forEach(id=>idGroup[id]=key));
  let raf=0;
  function activeGroup(){
