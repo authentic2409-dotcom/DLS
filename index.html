@@ -3193,7 +3193,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const mTheoryPass=!!c.mTheoryPass_v1||mSkillReady;
   const mTheoryBooking=!!c.mTheoryBooking_v1||mTheoryPass;
   const mAcademic=!!c.mAcademic||mTheoryBooking;
-  const road5=!!c.road5||mAcademic;
+  const road5=!!c.road5||mSkillReady;
   const pSkillPass=!!c.pSkillPass||road5;
   const pSkillBooking=!!c.pSkillBooking||pSkillPass;
   const pPass=!!c.pPass||pSkillBooking;
