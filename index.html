@@ -1393,6 +1393,7 @@ th,td { padding:8px 10px; }
 .dls-journey-step.is-done{border-color:#4e735b;background:#20362a}
 .dls-journey-step.is-done .dls-journey-no{background:#3c6849;color:#edf7ee}
 .dls-journey-step.is-done em{color:#9dd4a8}
+.dls-journey-step.is-parallel{border-color:#796a49;background:#302e25}.dls-journey-step.is-parallel .dls-journey-no{background:#78643e;color:#fff6e4}.dls-journey-step.is-parallel em{color:#ead29b}
 .dls-cycle-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .dls-cycle-grid>div{display:grid;grid-template-columns:25px 1fr;align-items:center;column-gap:8px;row-gap:2px;padding:9px 10px;border:1px solid #414f55;border-radius:9px;background:#202c32}
 .dls-cycle-grid>div>span{grid-row:span 2;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#33463b;color:#d7c48f;font-size:10px;font-weight:800}
@@ -3204,7 +3205,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
  const routeStages=[
   {id:'p-theory',name:'仮免学科',desc:'要点を理解し、全問演習と模試で合格水準を確認する。',href:'#academic-core'},
   {id:'p-skill',name:'仮免技能',desc:'場内課題を理解し、実車練習と指導者評価を受ける。',href:'#skill-core'},
-  {id:'road',name:'路上練習',desc:'仮免取得後、本免技能の前3か月以内に5日以上行う。',href:'#road'},
+  {id:'road',name:'路上練習',desc:'本免学科の準備と並行し、指導者の条件を満たして5日以上を記録する。',href:'#road'},
   {id:'m-theory',name:'本免学科',desc:'全範囲と危険予測を学び、模試・本試験へ進む。',href:'#academic-core'},
   {id:'m-skill',name:'本免技能',desc:'路上・場内の課題を実車で評価し、試験に備える。',href:'#skill-core'},
   {id:'delivery',name:'講習・免許交付',desc:'必要な講習・証明書を確認し、免許交付を受ける。',href:'#lesson-guidance'}
@@ -3223,17 +3224,18 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const s=routeSnapshot(),states=routeStageState(s),done=states.filter(Boolean).length;
   const active=Math.max(0,states.findIndex(v=>!v));
   const current=routeStages[active]||routeStages[5];
+  const parallelPrep=s.pSkillPass&&!s.road5&&!s.mTheoryPass;
   const number=$('dlsCurrentStageNumber'),title=$('dlsCurrentStageTitle'),description=$('dlsCurrentStageDescription');
   const progress=$('dlsRouteProgress'),label=$('dlsRouteProgressLabel'),journey=$('dlsJourney');
-  if(number)number.textContent=s.licenseIssued?'COMPLETE / 06':'STAGE '+String(active+1).padStart(2,'0')+' / 06';
-  if(title)title.textContent=s.licenseIssued?'免許取得が完了しました':current.name;
-  if(description)description.textContent=s.licenseIssued?'取得までの6段階が完了しました。記録と証明書を保管し、必要な公式更新だけ確認してください。':current.desc;
+  if(number)number.textContent=s.licenseIssued?'COMPLETE / 06':parallelPrep?'STAGE 03 + 04 / 06':'STAGE '+String(active+1).padStart(2,'0')+' / 06';
+  if(title)title.textContent=s.licenseIssued?'免許取得が完了しました':parallelPrep?'本免受験の準備':current.name;
+  if(description)description.textContent=s.licenseIssued?'取得までの6段階が完了しました。記録と証明書を保管し、必要な公式更新だけ確認してください。':parallelPrep?'路上練習5日以上の記録と、本免学科の学習・模試を並行して進めます。':current.desc;
   if(progress)progress.style.width=Math.round(done/6*100)+'%';
   if(label)label.textContent=done+' / 6 段階完了';
   if(journey){
    journey.innerHTML=routeStages.map((item,i)=>{
-    const status=states[i]?'done':i===active?'current':'upcoming';
-    const statusText=states[i]?'完了':i===active?'今ここ':'これから';
+    const status=states[i]?'done':parallelPrep&&i===3?'parallel':i===active?'current':'upcoming';
+    const statusText=states[i]?'完了':parallelPrep&&i===3?'並行して進める':i===active?'今ここ':'これから';
     return '<a class="dls-journey-step is-'+status+'" href="'+item.href+'" aria-current="'+(i===active?'step':'false')+'"><span class="dls-journey-no">'+String(i+1).padStart(2,'0')+'</span><span class="dls-journey-name">'+item.name+'</span><small>'+item.desc+'</small><em>'+statusText+'</em></a>';
    }).join('');
   }
@@ -3268,17 +3270,17 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
    if(!s.pSkillBooking)return navRecommendation('skill-plan','仮免技能の実車診断と練習計画を立てる','学科合格後は場内技能へ進みます。最初に実車診断を受け、S字・屈折・発進停止などの弱点を確認します。','仮免許取得後の技能準備');
    return navRecommendation('pskill','仮免技能の課題と試験準備を確認する','試験日が決まったら、場内課題・安全確認・当日の手順を整理します。','技能試験の予約済み');
   }
-  if(!s.road5)return navRecommendation('road','路上練習5日分を計画・記録する','仮免取得後の必須ステップです。指導者・練習車両の条件を確認し、実施日を記録します。','本免路上技能試験の前3か月以内に5日以上');
   if(!s.mTheoryPass){
    const ready=!!c.mAcademic||passRun(mMocks,95);
    if(!ready){
-    if(mRounds<5)return {mode:'m-round',kind:'本免学科',title:'本免学科の第'+(mRounds+1)+'周を進める',reason:'本免全範囲551問を通じて、例外・応用・危険予測の土台を作ります。',meta:mRounds+' / 5 周完了・残り '+(5-mRounds)+' 周',actionLabel:'第'+(mRounds+1)+'周を始める →'};
+    if(mRounds<5)return {mode:'m-round',kind:'本免学科',title:'本免学科の第'+(mRounds+1)+'周を進める',reason:'本免全範囲551問を通じて、例外・応用・危険予測の土台を作ります。路上練習の手配と並行して進められます。',meta:mRounds+' / 5 周完了・残り '+(5-mRounds)+' 周',actionLabel:'第'+(mRounds+1)+'周を始める →'};
     if(!passRun(mMocks,95))return {mode:mMocks.length?'m-weak':'m-mock',kind:'本免学科',title:mMocks.length?'本免学科の弱点を重点復習する':'本免学科の本番模試で確認する',reason:mMocks.length?'直近の模試で不安定な分野を復習し、危険予測と例外規定を確認します。':'文章問題90問と危険予測を含む95問の本番形式で実力を測ります。',meta:mMocks.length+' 回の模試記録',actionLabel:mMocks.length?'弱点を復習する →':'本免模試を始める →'};
     return navRecommendation('konosu-roadmap','本免学科の受験準備を確認する','未見模試の基準に到達しています。ロードマップでGO基準を確認し、予約・受験日を決めましょう。','未見模試 95 / 100 以上を直近3回');
    }
-   if(!c.mTheoryBooking_v1)return navRecommendation('admin','本免学科試験の予約・受験準備を確認する','模試の準備基準を満たしました。埼玉県警の最新案内で予約方法・受付・必要書類を確認します。','次の段階：本免学科試験');
-   return navRecommendation('admin','本免学科の受験当日準備を確認する','予約済みです。受付時間・路上練習申告書・持参物などを最終確認します。','予約済み・合格チェック待ち');
+   if(!c.mTheoryBooking_v1)return navRecommendation('admin','本免学科試験の予約・受験準備を確認する','模試の準備基準を満たしました。埼玉県警の最新案内で予約方法・受付・必要書類を確認します。路上練習は本免学科の準備と並行できます。','次の段階：本免学科試験');
+   return navRecommendation('admin','本免学科の受験当日準備を確認する','予約済みです。受付時間・必要書類を最終確認します。路上練習5日分は本免技能試験までに完了させます。','予約済み・合格チェック待ち');
   }
+  if(!s.road5)return navRecommendation('road','路上練習5日分を計画・記録する','本免学科の準備と並行して進める必須ステップです。指導者・練習車両の条件を確認し、実施日を5日以上記録します。','本免路上技能試験の前3か月以内に5日以上');
   if(!s.mSkillPass){
    if(!s.mSkillReady)return navRecommendation('skill-plan','本免技能の実車診断を受ける','本免学科合格後は、路上・場内の実車評価で弱点を特定します。動画や判断ドリルだけで技能評価を代替せず、指導者の評価を受けてください。','路上・場内の両方を評価');
    if(!s.mSkillBooking)return navRecommendation('skill-core','本免技能の受験日と練習内容を確認する','指導者の評価を踏まえて、必要な補習と技能試験の予約を進めます。','実車診断済み');
