@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v6.6.1-study-path';
+const CACHE_NAME = 'license-study-shell-v6.6.1-deadline-20270331';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
