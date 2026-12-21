@@ -1503,6 +1503,41 @@ th,td { padding:8px 10px; }
 }
 </style>
 
+
+<style id="dls-v6.7-roadmap-navigation">
+.primary-nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px!important;overflow:visible!important}
+.primary-nav a{min-width:0;white-space:normal!important;text-align:center;line-height:1.25;padding:9px 7px!important;font-size:clamp(11px,1.05vw,13px)!important}
+.primary-nav a.active{background:#244b3c!important;border-color:#244b3c!important;color:#fffdf6!important}
+.dls-phase-suite{padding:clamp(15px,2.3vw,25px)!important;margin:18px 0 24px!important;scroll-margin-top:86px}
+.dls-phase-head{padding:2px 2px 18px;border-bottom:1px solid #e5e0d5;margin-bottom:4px}
+.dls-phase-head h2{margin:4px 0 8px;font-size:clamp(22px,2.2vw,28px)}
+.dls-phase-head p{margin:0;color:#637064;font-size:14px}
+.dls-phase-sequence{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;color:#315b45;font-size:12px;font-weight:700}
+.dls-phase-sequence span{padding:5px 9px;border:1px solid #dce5d8;background:#f7faf5;border-radius:7px}
+.dls-phase-sequence i{font-style:normal;color:#a58b58}
+.dls-phase-suite>.dls-phase-subsection{margin:0!important;padding:23px 2px!important;border:0!important;border-top:1px solid #e5e0d5!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.dls-phase-suite>.dls-phase-subsection:first-of-type{border-top:0!important;padding-top:12px!important}
+.dls-phase-suite>.dls-phase-subsection>h2{margin:0 0 12px;font-size:clamp(18px,1.8vw,22px)}
+.dls-phase-subsection .rms-section-head h2{font-size:clamp(18px,1.8vw,22px)}
+.dls-phase-subsection .section-nav{margin-top:10px}
+.dls-audit-details{border:1px solid #dedfd3;border-radius:12px;padding:12px 14px;background:#fffdf8}
+.dls-audit-details>summary{cursor:pointer;display:flex;flex-direction:column;gap:3px;color:#36513d;font-weight:750;list-style-position:inside}
+.dls-audit-details>summary span{font-size:12px;color:#778176;font-weight:500}
+.dls-audit-body{padding-top:12px}
+.dls-settings-shortcut{margin-left:auto;display:inline-flex;align-items:center;text-decoration:none;color:#315b45;font-size:12px;font-weight:700;padding:5px 10px;border:1px solid #dce5d8;border-radius:8px;background:#fffdf8}
+.dls-settings-shortcut:hover{border-color:#b99658}
+@media(max-width:900px){.primary-nav{display:none!important}}
+@media(max-width:600px){
+ .dls-phase-suite{padding:13px!important;margin:12px 0 18px!important}
+ .dls-phase-head{padding-bottom:14px}
+ .dls-phase-suite>.dls-phase-subsection{padding:18px 0!important}
+ .dls-phase-sequence{gap:5px;font-size:11px}
+ .dls-phase-sequence span{padding:4px 7px}
+ .dls-settings-shortcut{font-size:11px;margin-left:0}
+ .section-fold-tools{gap:7px;flex-wrap:wrap}
+ .mobile-dock a{font-size:9px!important;line-height:1.12!important;white-space:normal}
+}
+</style>
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
 <header class="hero">
@@ -1515,25 +1550,24 @@ th,td { padding:8px 10px; }
  <p class="lead">埼玉県警・鴻巣運転免許センターでの普通AT直接受験に特化。仮免・本免の学科演習、危険予測イラスト、公式配分模試、誤答復習に加え、取得ロードマップ、受験予約、持参物、路上練習ログ、費用、鴻巣での技能練習先を一元管理します。問題は公式出題基準に沿ったオリジナル練習問題です。</p>
 </header>
 
-<nav class="nav primary-nav" aria-label="メインメニュー">
- <a href="#home-dashboard" data-nav="home">ホーム</a>
- <a href="#overview" data-nav="prep">取得ルート</a>
- <a href="#academic-core" data-nav="study">学科</a>
- <a href="#rms-study" data-nav="materials">教材・分析</a>
- <a href="#skill-core" data-nav="skills">技能</a>
- <a href="#settings" data-nav="settings">設定</a>
+<nav class="nav primary-nav" aria-label="免許取得の進行メニュー">
+  <a href="#overview" data-nav="route">受験ルート</a>
+  <a href="#konosu-roadmap" data-nav="roadmap">ロードマップ</a>
+  <a href="#admin" data-nav="documents">手続き・持参物</a>
+  <a href="#provisional-phase" data-nav="provisional">仮免取得</a>
+  <a href="#road" data-nav="road">路上練習</a>
+  <a href="#main-phase" data-nav="main">本免・免許交付</a>
 </nav>
 <div class="section-fold-tools" role="group" aria-label="セクション表示設定">
  <span>ページ表示</span>
  <button type="button" data-fold-all="collapse">すべて折りたたむ</button>
- <button type="button" data-fold-all="expand">すべて展開</button>
+ <button type="button" data-fold-all="expand">すべて展開</button><a class="dls-settings-shortcut" href="#settings">⚙ 設定・同期</a>
 </div>
 
 
 
 <main id="main-content" tabindex="-1">
 <section class="home-dashboard v6-home dls-path-home" id="home-dashboard" aria-labelledby="homeTitle">
- <nav class="section-nav dls-section-tab" aria-label="メインメニュー：ホーム"><a href="#home-dashboard" data-nav="home"><b>01</b> ホーム</a></nav>
  <header class="dls-path-heading">
   <div class="dls-path-eyebrow">DLS STUDY PATH / HOME</div>
   <h2 id="homeTitle">合格までの道筋と、今日の一歩。</h2>
@@ -1620,7 +1654,6 @@ th,td { padding:8px 10px; }
 </section>
 
 <section class="panel" id="overview">
- <nav class="section-nav dls-section-tab" aria-label="メインメニュー：取得ルート"><a href="#overview" data-nav="prep"><b>02</b> 取得ルート</a></nav>
  <h2>埼玉・鴻巣の普通AT直接受験ルート</h2>
  <nav class="section-nav" aria-label="受験準備メニュー">
   <a href="#konosu-roadmap">取得ロードマップ</a><a href="#lesson-guidance">技能講習・特定教習</a><a href="#admin">持参物・費用・受験当日</a>
@@ -1707,22 +1740,15 @@ th,td { padding:8px 10px; }
  </div>
 </section>
 
-
-
-
-
-
-
-
-
-<section class="panel" id="academic-core">
- <nav class="section-nav dls-section-tab" aria-label="メインメニュー：学科"><a href="#academic-core" data-nav="study"><b>03</b> 学科</a></nav>
+<section class="panel dls-phase-suite" id="provisional-phase">
+ <header class="dls-phase-head"><span class="dls-section-kicker">STAGE 1–3 / PROVISIONAL LICENSE</span><h2>仮免取得</h2><p>学科の理解と演習を終え、鴻巣で仮免学科・技能に合格するまでを一つにまとめています。</p><div class="dls-phase-sequence"><span>学科の理解</span><i>→</i><span>学科試験</span><i>→</i><span>場内技能</span></div></header>
+<section class="panel dls-phase-subsection" id="academic-core">
  <div class="eyebrow">ACADEMIC MASTER / 2026 LAW SET</div>
- <h2>学科対策・出題範囲照合エリア</h2>
+ <h2>学科対策の全体像</h2>
  <nav class="section-nav dls-primary-steps" aria-label="学科の学習順">
   <a href="#knowledge-master"><b>01</b> 要点を理解</a><a href="#pquiz"><b>02</b> 仮免学科</a><a href="#mquiz"><b>03</b> 本免学科</a><a href="#study"><b>04</b> 弱点・成績</a>
  </nav>
- <details class="dls-secondary-links"><summary>診断・補助ツールを開く</summary><div><a href="#coverage-audit">35細目診断</a></div></details>
+ <p class="dls-section-lead">教材の出題範囲・問題数の点検表は、この学習エリア末尾にまとめています。</p>
  <p class="dls-section-lead">初めて学ぶときは、まず要点を理解し、仮免学科の演習へ進みます。仮免合格後は本免全範囲へ。模試と誤答復習は、理解度を確かめるために使います。</p>
  <div class="dls-section-sequence"><span>理解</span><i>→</i><span>仮免演習</span><i>→</i><span>本免演習</span><i>→</i><span>弱点・模試</span></div>
  <div class="alert info"><strong>教材上の注意：</strong>問題は公式出題基準に沿ったオリジナル練習問題です。実際の非公開試験問題ではありません。全漢字への振り仮名付けは未完了です。</div>
@@ -1783,28 +1809,21 @@ th,td { padding:8px 10px; }
  <div class="row"><button class="btn secondary" type="button" onclick="startQuiz('wrong')">誤答ノートを解き直す</button><button class="btn secondary" type="button" onclick="clearWrongNotebook()">誤答ノートをクリア</button><button class="btn secondary" type="button" onclick="renderAcademicProgress()">成績を更新</button></div>
  <p class="small">誤答ノートは自分で消すまで保存されます。学習記録・正答率・模試履歴は端末内およびクラウド同期に保存します。既存の学科問題IDと途中セッションの参照形式は維持しています。仮免の範囲外4問は誤答ノートからも出題されません。新たに追加した本免技能27問は従来16問の後ろに追加し、合計43問です。</p>
 </section>
-
-<section class="panel" id="coverage-audit">
- <div class="eyebrow">OFFICIAL SCOPE MAP / 35 FINE ITEMS</div>
- <h2>公式35細目・問題カバレッジ監査</h2>
- <p>これは暗記用の章ではなく、<strong>教材の品質を点検するためのカバレッジ監査</strong>です。普通免許の公式出題基準にある35細目に問題IDを対応付け、問題が不足している分野や分類の偏りを見つけます。表の「仮免を解く」「本免を解く」から、その細目の問題へ直接進めます。</p>
- <div class="fine-purpose-grid"><div><span>目的 01</span><strong>出題範囲の抜けを検出</strong><small>35細目のどこに問題がないかを見つける。</small></div><div><span>目的 02</span><strong>問題の偏りを確認</strong><small>内部の最低問題数に届かない細目を可視化する。</small></div><div><span>目的 03</span><strong>不足分野をすぐ演習</strong><small>細目別に最大20問のドリルへ移動できる。</small></div></div>
- <p class="fine-purpose-note">この画面は受験者が暗記するページではなく、DLSの教材管理・品質監査ページです。35細目ごとに問題IDを割り当て、空白・偏り・仮免の出題範囲外を見つけ、右端のボタンから不足分野を直接演習します。「6問以上」はDLS独自の内部目標で、公式が細目ごとに指定した問題数ではありません。問題数を満たしても全論点の完全網羅を証明するものではありません。</p>
- <div id="coverageStats" class="grid"><div class="card">問題バンクを集計しています。</div></div>
- <div id="dlsFineLearningMap" class="dls-fine-learning-map" aria-live="polite"><div class="dls-map-loading">細目別の学習状況を集計しています。</div></div>
- <div class="alert"><strong>内部品質基準：</strong>本免は35細目すべて6問以上、仮免は警察庁の出題対象である細目を6問以上とする。6問は教材側で設定した最低ラインであり、警察庁が細目ごとに指定している問題数ではない。6問以上あっても、全論点・例外・法令解釈を網羅した証明にはならない。</div>
- <div class="alert"><strong>仮免の出題範囲：</strong>第4章第3〜5節、第5章第8節、第6章第3節のうち「灯火」、第6章第4・5節は仮免の出題区分から除外される。第7・8・10・11章も仮免対象外。夜間のうち灯火以外の走行上の心得は対象に含める。</div>
- <h3>公式細目ごとの問題数</h3>
- <div class="tablewrap"><table id="fineCoverageTable"><thead><tr><th>細目</th><th>仮免</th><th>本免</th><th>内部目標</th><th>監査結果</th><th>細目別演習</th></tr></thead><tbody><tr><td colspan="6">集計中</td></tr></tbody></table></div>
- <h3>旧・未分類問題の再整理結果</h3>
- <p id="reclassSummary" class="small">集計中</p>
- <h3>章別問題バンクと本番配分</h3>
- <div class="tablewrap"><table id="chapterCoverageTable"><thead><tr><th>章</th><th>仮免バンク</th><th>仮免本番配分</th><th>本免バンク</th><th>本免本番配分</th></tr></thead><tbody><tr><td colspan="5">集計中</td></tr></tbody></table></div>
- <p class="small">本免の模試は文章問題90問に危険予測5問を加える。DLS独自の危険予測図解16場面とRMS教材40場面は、通常演習では別々に扱う。全問の条文単位監査、全漢字への振り仮名、色彩標識画像の網羅は別途残る品質課題。</p>
- <div class="alert"><strong>分類方法：</strong>以前の未分類問題は設問文と解説を読み、教則の章・節に合わせてfineIdを付与した。誤った章に置かれていた踏切・坂道・カーブの一部は第6章へ修正。既存IDは維持しているため、学習履歴の参照を壊さない。</div>
+<section class="panel dls-phase-subsection" id="study">
+ <h2>試験形式と学習の進め方</h2>
+ <p>公式の出題範囲は警察庁「交通の方法に関する教則」と学科試験出題基準です。このファイルの問題は同教則・出題基準をもとに作成した<strong>オリジナル練習問題</strong>で、実際の非公開試験問題・過去問の転載ではありません。</p>
+ <div class="tablewrap"><table><thead><tr><th>試験</th><th>問題構成</th><th>時間</th><th>公式合格基準</th><th>この教材のGO目標</th></tr></thead><tbody>
+ <tr><td>仮免学科</td><td>正誤式50問</td><td>30分</td><td>45点以上／50点</td><td>47点以上を3回連続</td></tr>
+ <tr><td>本免学科</td><td>文章90問＋イラスト5問（各2点）</td><td>50分</td><td>90点以上／100点</td><td>95点以上を3回連続</td></tr>
+ </tbody></table></div>
+ <div class="alert red"><strong>2026年9月1日施行の速度ルール変更：</strong>標識等で速度指定がない一般道路では、中央線・車両通行帯がなく、構造や柵等による往復方向の分離もない一般道路は原則30km/h。これらの条件に該当しない一般道路等は原則60km/h。標識等の指定があれば指定速度に従う。旧知識の「一般道は一律60km/h」を使わない。</div>
+ <div class="grid">
+  <div class="card"><h3>間違いの分類</h3><p>数字、例外、優先関係、主語のすり替え、条件の読み落としの5分類で誤答理由をメモする。</p></div>
+  <div class="card"><h3>学習順</h3><p>信号・標識 → 歩行者保護 → 交差点 → 速度・車間距離 → 駐停車 → 危険予測 → 車両・高速道路。</p></div>
+  <div class="card"><h3>受験判定</h3><p>一度の高得点では受験を決めず、別セットで連続して基準を超える。誤答は必ず解説まで読む。</p></div>
+ </div>
 </section>
-
-<section class="panel" id="knowledge-master">
+<section class="panel dls-phase-subsection" id="knowledge-master">
  <div class="eyebrow">OFFICIAL SYLLABUS / KEY RULES</div>
  <h2>学科要点マスター</h2>
  <p>各章の要点を読み、対応する分野別演習で理解を確認する。数字だけでなく、適用条件・例外・優先関係まで説明できる状態を目指す。</p>
@@ -1868,133 +1887,34 @@ th,td { padding:8px 10px; }
  </details>
  <div class="alert"><strong>数値・条件の混同を防ぐ：</strong>右左折の合図は約30m前／進路変更は約3秒前／2026年9月1日から一部生活道路等の法定速度30km/h／自転車側方通過の1m・20〜30km/hは警察庁の安全上の目安であって一律の法定数値ではない。</div>
 </section>
-
-<section class="panel" id="study">
- <h2>学科の学習戦略</h2>
- <p>公式の出題範囲は警察庁「交通の方法に関する教則」と学科試験出題基準です。このファイルの問題は同教則・出題基準をもとに作成した<strong>オリジナル練習問題</strong>で、実際の非公開試験問題・過去問の転載ではありません。</p>
- <div class="tablewrap"><table><thead><tr><th>試験</th><th>問題構成</th><th>時間</th><th>公式合格基準</th><th>この教材のGO目標</th></tr></thead><tbody>
- <tr><td>仮免学科</td><td>正誤式50問</td><td>30分</td><td>45点以上／50点</td><td>47点以上を3回連続</td></tr>
- <tr><td>本免学科</td><td>文章90問＋イラスト5問（各2点）</td><td>50分</td><td>90点以上／100点</td><td>95点以上を3回連続</td></tr>
- </tbody></table></div>
- <div class="alert red"><strong>2026年9月1日施行の速度ルール変更：</strong>標識等で速度指定がない一般道路では、中央線・車両通行帯がなく、構造や柵等による往復方向の分離もない一般道路は原則30km/h。これらの条件に該当しない一般道路等は原則60km/h。標識等の指定があれば指定速度に従う。旧知識の「一般道は一律60km/h」を使わない。</div>
- <div class="grid">
-  <div class="card"><h3>間違いの分類</h3><p>数字、例外、優先関係、主語のすり替え、条件の読み落としの5分類で誤答理由をメモする。</p></div>
-  <div class="card"><h3>学習順</h3><p>信号・標識 → 歩行者保護 → 交差点 → 速度・車間距離 → 駐停車 → 危険予測 → 車両・高速道路。</p></div>
-  <div class="card"><h3>受験判定</h3><p>一度の高得点では受験を決めず、別セットで連続して基準を超える。誤答は必ず解説まで読む。</p></div>
- </div>
-</section>
-
-<section class="panel" id="pquiz">
+<section class="panel dls-phase-subsection" id="pquiz">
  <h2>仮免学科ドリル</h2>
  <p>本番形式50問・30分。警察庁の出題基準どおり、第1章12問、第4章4問、第5章33問、第6章1問で出題します。各分野の問題バンクから毎回ランダム抽出します。</p>
  <div class="round-card" id="pRoundCard"><div><strong>5周回マスター</strong><span id="pRoundStatus">0 / 5 周回完了</span><small>仮免の出題対象293問を全問演習。全問回答した回だけ周回完了として成績を保存します。</small><div class="round-progress-track"><span id="pRoundBar" style="width:0%"></span></div></div><button class="btn round-btn" onclick="startQuiz('p-round')" id="pRoundBtn">第1周を開始</button></div><div class="row"><button class="btn" onclick="startQuiz('p-mock')">仮免 本番模試50問を開始</button><button class="btn secondary" onclick="startQuiz('p-practice')">仮免 20問演習</button></div><div class="learning-grade-panel" id="pLearningGrades" aria-live="polite"></div>
  <p class="small">選択直後に正誤と解説を表示します。模試・演習の成績は全問回答した場合だけ保存されます。途中終了は成績に加算せず、「中断して保存」した場合は続きから再開できます。</p>
 </section>
-
-<section class="panel" id="mquiz">
- <h2>本免学科ドリル</h2>
- <p>本番形式95問・50分。文章90問は各1点、危険予測5場面は各3つの正誤判断が全て正解で2点です。文章問題90問は警察庁の公式出題基準どおりの章別配分で抽出します。危険予測はDLS独自の図解16場面から5場面を抽出します。RMS教材の別40場面はRMS教材センターから全問演習できます。</p>
- <div class="round-card" id="mRoundCard"><div><strong>5周回マスター</strong><span id="mRoundStatus">0 / 5 周回完了</span><small>本免の文章問題551問を全問演習。全問回答した回だけ周回完了として成績を保存します。</small><div class="round-progress-track"><span id="mRoundBar" style="width:0%"></span></div></div><button class="btn round-btn" onclick="startQuiz('m-round')" id="mRoundBtn">第1周を開始</button></div><div class="row"><button class="btn" onclick="startQuiz('m-mock')">本免 本番模試95問を開始</button><button class="btn secondary" onclick="startQuiz('m-practice')">本免 20問演習</button><button class="btn secondary" onclick="startQuiz('m-hazard')">危険予測・図解16場面</button><button class="btn secondary" onclick="startQuiz('wrong')">誤答だけ復習</button></div><div class="learning-grade-panel" id="mLearningGrades" aria-live="polite"></div>
- <p class="small">模試は図解16場面から5場面を抽出します。3つの判断が全て正しい場合のみ2点です。模試・演習の成績履歴は全問回答した回のみ保存し、途中終了は記録しません。</p>
-</section>
-
-<section class="panel hidden" id="quiz-panel">
- <div class="qhead"><span id="qmode">模擬試験</span><span>残り時間：<strong class="timer" id="qtime">--:--</strong></span></div>
- <div class="progress"><span id="qprogress"></span></div>
- <div class="qhead"><span id="qcounter">1 / 50</span><span id="qscoretype">1点</span></div>
- <div id="qcontent"></div>
- <div class="quiz-actions" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn secondary" id="qprev" onclick="moveQuiz(-1)">← 前の問題</button><div class="row"><button class="btn secondary" id="qcheck" onclick="checkCurrent()">この問題を採点</button><button class="btn secondary" id="qpause" onclick="pauseQuiz()">中断して保存</button><button class="btn" id="qnext" onclick="moveQuiz(1)">次の問題 →</button><button class="btn red" id="qfinish" onclick="finishQuiz(false)">終了して採点</button></div></div><p class="small save-hint" id="quizSaveHint" aria-live="polite">解答するたびにこの端末へ保存します。クラウドログイン中は別端末にも同期します。</p>
- <div id="qfeedback"></div>
-</section>
-<section class="panel hidden" id="result-panel"><h2>採点結果</h2><div id="result-content"></div><div class="row"><button class="btn secondary" onclick="startQuiz(lastKind)">同じ形式でもう一度</button><button class="btn secondary" onclick="startQuiz('wrong')">誤答を復習</button><button class="btn" onclick="closeQuiz()">閉じる</button></div></section>
-
-<section class="panel" id="rms-study">
- <nav class="section-nav dls-section-tab" aria-label="メインメニュー：教材・分析"><a href="#rms-study" data-nav="materials"><b>04</b> 教材・分析</a></nav>
- <div class="rms-section-head"><div><div class="rms-kicker">RMS EXTERNAL MATERIALS / IN-APP STUDY</div><h2>RMS教材センター</h2><p class="lead">問題を読み、○×で答え、解説を確認して次へ進む。PDFを別画面で開いたり、得点を手入力したりする必要はありません。</p>
- <div class="alert red" style="margin-top:12px"><strong>2026年9月1日の法定速度改正に関する注意：</strong>RMS旧教材の本免2問（自動車専用道路と一般道路の速度関係、一般道路の普通貨物・大型自動車の一律60km/h）は、現行法の道路条件との照合が完了するまで通常の採点演習から一時除外しています。原本の問題・正答記録は変更せず保存しています。また、旧教材にある60km/hの上限表現は、すべての一般道路の実際の法定速度が60km/hという意味ではありません。</div></div><span class="pill green">仮免優先・鴻巣対策</span></div>
- <div id="rms-home">
-  <div class="dls-rms-guide" aria-label="RMS教材の使い方">
-   <div class="dls-rms-guide-heading"><span class="dls-kicker">HOW TO USE RMS MATERIALS</span><strong>教材を選ぶ順番</strong></div>
-   <div class="dls-rms-guide-grid"><div><span>01</span><strong>仮免セット</strong><small>まずは出題範囲を一巡</small></div><div><span>02</span><strong>誤答・迷い</strong><small>理由を確認して再挑戦</small></div><div><span>03</span><strong>標識・危険予測</strong><small>図版問題で判断力を補う</small></div></div>
-  </div>
-  <div class="rms-dashboard">
-   <div class="rms-today"><div class="rms-kicker">RECOMMENDED PRACTICE</div><h3>今日の10問</h3><p>仮免7問＋標識3問を基本に、復習期限や誤答を優先して出題します。1回5〜10分を目安に進められます。</p><button class="btn" type="button" onclick="rmsStartDaily()">10問を始める <span aria-hidden="true">→</span></button></div>
-   <div class="rms-metrics">
-    <div class="rms-metric"><strong id="rms-metric-attempted">0</strong><span>学習記録のある単位</span></div>
-    <div class="rms-metric"><strong id="rms-metric-wrong">0</strong><span>間違えた単位</span></div>
-    <div class="rms-metric"><strong id="rms-metric-due">0</strong><span>復習期限</span></div>
-    <div class="rms-metric"><strong id="rms-metric-mastered">0</strong><span>定着済み</span></div>
-   </div>
-  </div>
-  <div class="rms-tabs" role="tablist" aria-label="教材の種類">
-   <button class="rms-tab active" id="rms-tab-p" type="button" onclick="rmsSetTab('p')">仮免 12セット</button>
-   <button class="rms-tab" id="rms-tab-m" type="button" onclick="rmsSetTab('m')">本免 8セット</button>
-   <button class="rms-tab" id="rms-tab-s" type="button" onclick="rmsSetTab('s')">標識・標示 52問</button>
-  </div>
-  <div class="rms-study-panel">
-   <div class="rms-section-head"><div><h3 id="rms-category-title">仮免学科</h3><p class="rms-subtle" id="rms-category-note">仮免：全12セット。各50問の正誤問題に加え、環状交差点の追加10問を別メニューで練習できます。</p></div><span class="rms-subtle" id="rms-category-count">600の採点可能な出題単位</span></div>
-   <div class="rms-round-panel"><div><strong>5周回マスター</strong><span id="rms-round-status">仮免：0 / 5 周回完了</span><small>選択中カテゴリの採点対象問題をすべて出題。各問の正誤と解説を確認しながら繰り返します。</small></div><button class="btn" id="rms-round-btn" type="button" onclick="rmsStartFiveRound()">第1周を開始</button></div><div class="rms-controls" style="margin-top:13px">
-    <label>1回の出題数<select id="rms-count-select" aria-label="1回の出題数"><option value="10">10問・短時間</option><option value="20" selected>20問・標準</option><option value="all">セット全問</option></select></label>
-    <span class="rms-subtle">下のセットカードを押すと、その教材からすぐに出題します。</span>
-   </div>
-   <div class="rms-set-list" id="rms-set-list" aria-label="教材セット一覧"></div>
-   <div class="rms-actions">
-    <button class="btn secondary" type="button" onclick="rmsStartWeak()" id="rms-weak-btn">弱点から復習</button>
-    <button class="btn secondary" type="button" onclick="rmsStartHazardAll()">本免・危険予測40場面（120判断）を通し演習</button>
-    <button class="btn secondary" type="button" onclick="rmsStartRoundabout()">仮免・環状交差点10問</button>
-    <button class="btn secondary" type="button" onclick="rmsStartReference()">本免・環状交差点の参考問題</button>
-   </div>
-   <div class="rms-status-line"><span class="rms-status-dot"></span><span id="rms-learning-state">未着手。まずは仮免の10問から始められます。</span><span id="rms-weak-sub">間違い・迷った・復習期限の問題を優先</span></div>
-   <div class="rms-inline-note">原本PDFの文章・正答・訂正内容・教習項目番号・図版を設問単位で抽出しました。元PDFの誤記や表記は勝手に修正せず、原文を保持しています。採点可能な設問と解答キーのない参考問題は分離しています。</div>
-  </div>
-  <div class="rms-resume" id="rms-resume" hidden><div><strong id="rms-resume-title">保存した演習</strong><span id="rms-resume-sub">途中から再開できます。</span></div><button class="btn" type="button" onclick="rmsResume()">続きから再開</button></div>
- </div>
- <div class="rms-player" id="rms-player" hidden>
-  <div class="rms-player-top"><div><strong id="rms-player-title">RMS教材演習</strong><span>回答は自動保存されます</span></div><div style="display:flex;align-items:center;gap:10px"><strong id="rms-player-count">1 / 10</strong><button class="rms-small-btn" type="button" onclick="rmsExit()">中断して保存</button></div></div>
-  <div class="rms-player-progress"><i id="rms-player-bar"></i></div>
-  <div class="rms-player-body" id="rms-player-body"></div>
- </div>
- <p class="rms-disclaimer">学習用の外部教材記録です。RMS原本に訂正文・解説がない問題は、アプリ独自のテーマ別理解補助を表示します。これはRMS公式解説ではありません。問題文・正答・図版の第三者への公開・再配布は、権利者の書面許諾と利用条件を別途確認してください。法令・試験実施基準は最新の警察庁・埼玉県警の案内を優先してください。</p>
-</section>
-
-<section class="panel lesson-guidance-panel" id="lesson-guidance">
- <div class="lesson-hero"><div class="lesson-hero-copy"><span class="lesson-kicker">KOUNOSU / SKILL LESSON & LICENSE DELIVERY</span><h2>技能試験対策講習・特定教習ガイド</h2><p>学科はDLSで独学。実車は必要な課題だけを鴻巣で練習。そして特定教習を先に終えておけば、技能合格後の免許交付を同日に進められる可能性があります。</p><div class="lesson-hero-tags"><span>普通一種 AT</span><span>鴻巣直接受験</span><span>必要な講習だけを選ぶ</span></div></div><div class="lesson-hero-side"><small>IMPORTANT ROUTE</small><strong>特定教習は<br>本免技能より前に</strong><span>証明書の有効期間と提出方法を事前確認</span></div></div>
- <nav class="section-nav lesson-local-nav" aria-label="技能講習ガイド"><a href="#lesson-delivery">免許交付ルート</a><a href="#lesson-special">特定教習</a><a href="#lesson-skill">技能対策講習</a><a href="#lesson-check">申込チェック</a></nav>
- <section class="lesson-subsection" id="lesson-delivery"><div class="lesson-section-heading"><span>01 / LICENSE DELIVERY</span><h3>免許交付までの2つのルート</h3><p>分岐点は「免許申請時点で、必要な講習を修了した証明が確認できるか」です。</p></div><div class="lesson-route-grid">
-  <article class="lesson-route-card lesson-route-fast"><div class="lesson-route-head"><span>ROUTE A</span><b>事前に特定教習を修了</b><em>合格日交付を目指す</em></div><ol class="lesson-flow"><li><b>仮免許を取得</b><small>有効な仮免許・受講条件を確認</small></li><li><b>本免学科に合格・技能試験を予約</b><small>学科合格後、技能試験日を指定</small></li><li><b>特定教習を修了</b><small>本免技能試験より前に普通一種の指定課程を終え、証明書を受領</small></li><li class="lesson-flow-result"><b>本免技能に合格・免許交付手続き</b><small>証明書・適性・申請条件などが確認でき、窓口処理が完了すれば合格日交付が可能</small></li></ol><div class="lesson-route-note">特定教習の修了証明書は、免許申請時に修了日から1年を経過していないものを提出する必要があります。</div></article>
-  <article class="lesson-route-card lesson-route-standard"><div class="lesson-route-head"><span>ROUTE B</span><b>事前に特定教習を受けない</b><em>合格後に取得時講習</em></div><ol class="lesson-flow"><li><b>仮免許を取得</b><small>路上練習などの受験条件を満たす</small></li><li><b>本免学科に合格・技能試験に合格</b><small>特定教習を事前に修了していない場合</small></li><li><b>取得時講習を受講</b><small>普通車講習・応急救護処置講習など、該当する講習を修了</small></li><li class="lesson-flow-result"><b>講習完了の確認後に交付</b><small>埼玉県警の事務要領では、必要な講習が未了の場合、受講した旨の通知後に交付</small></li></ol><div class="lesson-route-note">埼玉県警の掲載額：普通車講習12,200円＋応急救護処置講習5,550円。免除の有無は個別に確認してください。</div></article>
- </div><div class="lesson-important-note"><strong>即日交付について：</strong>埼玉県警の事務要領では、免許証は原則として試験合格日に交付。ただし、法定講習を受けていない人は講習受講通知後の交付です。したがって、事前特定教習は合格日交付を目指すための準備であり、即日交付を保証するものではありません。</div><div class="lesson-cost-comparison"><div class="lesson-cost-compare-head"><span>FEE COMPARISON / PUBLISHED AMOUNTS</span><b>公開額の単純比較</b></div><div class="lesson-cost-compare-grid"><div><small>事前の特定教習</small><strong>18,600円</strong><em>太陽グループ掲載額</em></div><div><small>合格後の通常講習</small><strong>17,750円</strong><em>普通車12,200円＋応急救護5,550円</em></div><div class="lesson-cost-difference"><small>差額</small><strong>＋850円</strong><em>特定教習の公開額が高い</em></div></div><p>これは公開されている講習料金だけの比較です。応急救護の免除、個別の受講義務、別途必要な技能練習費などで総額は変わります。事前特定教習の主な価値は、料金の安さではなく、本免技能合格後に別日で講習を受ける工程を減らし、合格日交付を目指せることです。</p></div></section>
- <section class="lesson-subsection" id="lesson-special"><div class="lesson-section-heading"><span>02 / SPECIAL TRAINING</span><h3>特定教習だけを先に受ける選択肢</h3><p>通常の技能対策レッスンとは別の法定講習です。技能講習パックを契約せず、特定教習のみ受講できるかは申込先へ確認します。</p></div><div class="lesson-special-grid"><div class="lesson-fee-card"><span class="lesson-kicker">TAIYO GROUP / PUBLISHED FEE</span><strong class="lesson-fee">18,600<span>円</span></strong><div class="lesson-fee-sub">普通一種 / 1日・8時限</div><div class="lesson-fee-alt">応急救護の免除対象者：13,500円（教習所掲載額。該当条件を要確認）</div><a href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">教習所の特定教習案内 ↗</a></div><div class="lesson-special-detail"><h4>掲載されているカリキュラム</h4><div class="lesson-module-grid"><div><b>応急救護</b><small>救護の学科・実技、AED等</small></div><div><b>危険予測</b><small>実車による危険予測教習</small></div><div><b>観察・討議</b><small>観察学習と危険予測ディスカッション</small></div><div><b>高速道路</b><small>高速道路教習・まとめ</small></div></div><p>太陽グループは埼玉県公安委員会から普通一種を含む特定教習の指定を受けていると案内しています。修了時の証明書の正式名称・内訳・提出方法は予約時に確認してください。</p></div></div><div class="lesson-independent-note"><b>「特定教習のみ」で受講するという選択肢</b><p>ご提示のAI-RA・普通一種ページでは、技能講習とは別に特定教習のみで受講する形態が案内されています。技能練習は必要な分だけ別途行い、法定講習だけを単独で受ける組み合わせも検討できます。ただし、AI-RAの受講条件・料金・現在の受付状況、および鴻巣の教習所での単独申込可否はそれぞれ直接確認してください。</p><a href="https://www.ai-ra.net/training_plan/normal_specific/" target="_blank" rel="noopener">AI-RA：普通一種・特定教習の案内 ↗</a></div><div class="lesson-caution-grid"><div><b>受講タイミング</b><p>同校は、本免学科・技能の受験中または合格後でも受講できると案内。合格日交付を目指すなら、証明書を技能試験合格前に用意する必要があるため、予約時に順序を確認してください。</p></div><div><b>有効期間</b><p>警察庁通知では、講習終了証明書は免許申請時に修了日から1年を経過していないものを添付するとされています。</p></div><div><b>二重受講を避ける</b><p>事前特定教習と合格後の取得時講習を二重に申し込まないよう、対象講習・免除範囲・証明書を先に確認してください。</p></div></div></section>
- <section class="lesson-subsection" id="lesson-skill"><div class="lesson-section-heading"><span>03 / SKILL TEST PREPARATION</span><h3>技能試験対策講習をどう使うか</h3><p>講習は「合格するまで何時間も通う」前提ではなく、最初の診断で弱点を特定し、必要な課題だけを練習する使い方を推奨します。</p></div>
-  <div class="lesson-provider-card"><div class="lesson-provider-head"><div><span class="lesson-kicker">KOUNOSU / LOCAL PRACTICE OPTION</span><h4>太陽グループ・運転教育センター</h4><p>〒365-0032 埼玉県鴻巣市中央1-31 ／ TEL <a href="tel:0485433500">048-543-3500</a><br>運転免許センター近く。個別指導、トータル教習、ポイント教習を案内。</p></div><div class="lesson-provider-actions"><a class="btn" href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">教習内容 ↗</a><a class="btn secondary" href="https://www.taiyo-group.co.jp/konosu/access/" target="_blank" rel="noopener">アクセス ↗</a></div></div><div class="lesson-provider-facts"><div><b>鴻巣市内の路上</b><small>本試験が行われるエリアでの路上教習を案内</small></div><div><b>場内課題コース</b><small>本試験課題を再現した専用コースと試験車両での練習を案内</small></div><div><b>必要な時限だけ</b><small>2時限単位の教習やポイント教習を案内</small></div></div><div class="lesson-price-heading"><h4>普通一種の公開料金（税込）</h4><a href="https://www.taiyo-group.co.jp/konosu/price/" target="_blank" rel="noopener">公式料金表 ↗</a></div><div class="lesson-price-grid"><div><small>入所金</small><strong>11,000円</strong></div><div><small>2時限教習</small><strong>13,200円</strong></div><div><small>8時限パック</small><strong>51,000円</strong></div><div><small>30時限AT安心パック</small><strong>177,200円</strong></div></div><p class="lesson-price-foot">料金表では入所金と教習料が別項目で掲載されています。初回の支払総額、パックの適用条件、追加料金、予約変更・キャンセル条件は申込前に必ず確認してください。掲載上、予約変更・キャンセルは2日前の14時まで、前日は教習料の50%、当日は100%のキャンセル料とされています。</p></div>
-  <div class="lesson-skill-playbook"><article><span class="lesson-step">A / PROVISIONAL</span><h4>仮免・場内技能の講習で確認すること</h4><ul><li>発進・停止、周囲確認、合図、進路変更の順序</li><li>交差点の寄せ・曲がり方・優先判断・安全確認</li><li>坂道、踏切、S字・クランク等、現行試験で対象となる場内課題</li><li>課題直前だけでなく、課題へ入る前の速度・車体位置・目線</li></ul><p class="lesson-small-note">試験コースの詳細・課題配置は受験時の案内が優先。東京の鮫洲・府中の固有コース情報を鴻巣の配置として流用しません。</p></article><article><span class="lesson-step">B / MAIN ROAD</span><h4>本免・路上＋場内講習で確認すること</h4><ul><li>信号・一時停止・優先道路の読み取りと早めの判断</li><li>左折前の左寄せ、右折時の位置取り、合図と目視確認</li><li>駐車車両・自転車・歩行者・横断歩道への対応</li><li>路端停車・発進、車線変更、障害物回避</li><li>場内の方向変換または縦列駐車など、指定される課題</li></ul><p class="lesson-small-note">山手DSの一般的な指導論点を参考に整理。掲載されている鮫洲・府中の試験場固有のコース・速度・配置は鴻巣へ転用しません。</p></article></div><div class="lesson-training-principle"><b>おすすめの受講順</b><span>①最初に技能診断 → ②苦手課題をポイント教習 → ③最後に通し練習 → ④指導者の評価を見て必要分だけ追加</span></div>
- </section>
- <section class="lesson-subsection" id="lesson-check"><div class="lesson-section-heading"><span>04 / BEFORE YOU BOOK</span><h3>予約・支払い前のチェックリスト</h3><p>料金だけでなく、普通一種AT・直接受験・鴻巣の条件に合っているか確認します。</p></div><div class="lesson-check-grid">
-  <label><input type="checkbox" data-konosu-check="lessonSkillAssessment"><span><b>技能診断を先に受ける</b><small>いきなり長時間パックを申し込まず、場内・路上・後退課題の弱点を確認する。</small></span></label>
-  <label><input type="checkbox" data-konosu-check="lessonKounosuRoad"><span><b>鴻巣市内の路上教習を確認</b><small>対象エリア、集合場所、教習可能時間、ルートの扱いを聞く。</small></span></label>
-  <label><input type="checkbox" data-konosu-check="lessonATVehicle"><span><b>普通一種ATの教習車を確認</b><small>試験車と同一車種・操作系か、利用可能なAT車の仕様を聞く。</small></span></label>
-  <label><input type="checkbox" data-konosu-check="lessonCurrentTasks"><span><b>現行試験課題に対応しているか確認</b><small>普通ATの最新課題、方向変換・縦列などの実施範囲を聞く。</small></span></label>
-  <label><input type="checkbox" data-konosu-check="lessonRoadLog"><span><b>路上練習申告書との関係を確認</b><small>教習が法定の5日以上の路上練習に算入できるかは、同乗者資格・仮免・標識・記録等の条件込みで県警と教習所に確認。</small></span></label>
-  <label><input type="checkbox" data-konosu-check="lessonPriceCancel"><span><b>税込総額・キャンセル規定を確認</b><small>入所金・車両費・追加料金・キャンセル料まで見積もる。</small></span></label>
-  <label><input type="checkbox" data-konosu-check="specialCourseOnly"><span><b>特定教習のみの申込可否を確認</b><small>通常技能レッスンの契約なしで特定教習単独を受けられるか確認。</small></span></label>
-  <label><input type="checkbox" data-konosu-check="specialCertificate"><span><b>修了証明書の正式名称・有効期限を確認</b><small>普通一種ATの申請に使える証明書一式か、発行日・提出先を確認。</small></span></label>
- </div><div class="lesson-contact-card"><div><b>問い合わせテンプレート</b><p>普通一種ATの直接受験であること、鴻巣の場内・路上練習、特定教習のみの受講可否、証明書、料金総額を一度に確認できる文章です。</p></div><button type="button" class="btn" onclick="navigator.clipboard?.writeText('普通一種ATの直接受験を予定しています。仮免の場内技能と、本免前の鴻巣市内路上・場内課題について、最初に技能診断を受けて必要な時限だけ申し込みたいです。試験車と同じ車両か、現行普通ATの課題に対応する内容、入所金を含む税込総額、予約変更・キャンセル規定を教えてください。あわせて、通常の技能教習を申し込まず特定教習のみを単独受講できるか、受講条件・日程・普通一種ATに使える修了証明書の正式名称と発行後の有効期間、免許申請時の提出方法も確認したいです。')">問い合わせ文をコピー</button></div></section>
- <details class="lesson-sources-details"><summary>参照元・適用範囲・確認日</summary><ul>
-  <li><a href="https://www.police.pref.saitama.lg.jp/f0130/menkyo/siteiigai-hutu.html" target="_blank" rel="noopener">埼玉県警：普通免許試験（指定教習所を卒業されていない方）</a>（2026年6月22日更新。受験条件、受講義務、書類、手数料の一次資料）</li>
-  <li><a href="https://www.police.pref.saitama.lg.jp/documents/152/t_kt_16_737_menkyo_jimusyori.pdf" target="_blank" rel="noopener">埼玉県警：運転免許関係事務処理要領</a>（原則合格日交付、必要講習が未了の場合の交付処理）</li>
-  <li><a href="https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20250829_516.pdf" target="_blank" rel="noopener">警察庁：講習終了証明書の取扱い（2025年8月29日通知）</a>（免許申請時に修了日から1年を経過しない証明書を添付）</li>
-  <li><a href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">太陽グループ：教習案内・特定教習</a> / <a href="https://www.taiyo-group.co.jp/konosu/price/" target="_blank" rel="noopener">料金案内</a>（技能講習、特定教習、公開料金。事業者自身の案内）</li>
-  <li><a href="https://yamate-ds.com/exam-point/" target="_blank" rel="noopener">山手ドライビングスクール：技能試験合格のポイント</a>（鮫洲・府中の固有情報は除外し、コース把握・先読み・法規走行の一般論のみ参考）</li>
-  <li><a href="https://www.cls.jp/2022/02/21/ippatsushiken-nagare/" target="_blank" rel="noopener">CLS：一発試験で普通免許を取得する流れ</a>（2022年公開・大阪向け。一般的な取得フローの参考のみ）</li>
-  <li><a href="https://www.ai-ra.net/training_plan/normal_specific/" target="_blank" rel="noopener">AI-RA：普通一種・特定教習案内</a>（ユーザー提供の参考リンク。ページ本文・料金条件をこの環境では十分に取得できていないため、金額や受講条件はDLSに転記していません）</li>
-  <li><a href="https://www.ai-ra.net/training_plan/normal_two/" target="_blank" rel="noopener">AI-RA：普通二種の講習案内</a>（二種向け。普通一種ATの受験条件・料金としては使用しません）</li>
- </ul><p class="lesson-sources-note">更新・確認日：2026年12月20日。民間教習所の料金・予約枠・特定教習の受付条件は変更されます。申込・受験の直前に必ず掲載元へ再確認してください。鴻巣の現行試験コース配置や走行順路を、民間の東京・大阪向け資料から推定していません。</p></details>
-</section>
-
-<section class="panel skill-core-panel" id="skill-core">
- <nav class="section-nav dls-section-tab" aria-label="メインメニュー：技能"><a href="#skill-core" data-nav="skills"><b>05</b> 技能</a></nav>
+<section class="panel dls-phase-subsection" id="coverage-audit">
+ <div class="eyebrow">OFFICIAL SCOPE MAP / 35 FINE ITEMS</div>
+ <details class="dls-audit-details"><summary>教材の出題範囲を点検する（公式35細目）<span>問題数・分類・本番配分の不足を確認</span></summary><div class="dls-audit-body"><h3>35細目のカバレッジ</h3>
+ <p>これは暗記用の章ではなく、<strong>教材の品質を点検するためのカバレッジ監査</strong>です。普通免許の公式出題基準にある35細目に問題IDを対応付け、問題が不足している分野や分類の偏りを見つけます。表の「仮免を解く」「本免を解く」から、その細目の問題へ直接進めます。</p>
+ <div class="fine-purpose-grid"><div><span>目的 01</span><strong>出題範囲の抜けを検出</strong><small>35細目のどこに問題がないかを見つける。</small></div><div><span>目的 02</span><strong>問題の偏りを確認</strong><small>内部の最低問題数に届かない細目を可視化する。</small></div><div><span>目的 03</span><strong>不足分野をすぐ演習</strong><small>細目別に最大20問のドリルへ移動できる。</small></div></div>
+ <p class="fine-purpose-note">この画面は受験者が暗記するページではなく、DLSの教材管理・品質監査ページです。35細目ごとに問題IDを割り当て、空白・偏り・仮免の出題範囲外を見つけ、右端のボタンから不足分野を直接演習します。「6問以上」はDLS独自の内部目標で、公式が細目ごとに指定した問題数ではありません。問題数を満たしても全論点の完全網羅を証明するものではありません。</p>
+ <div id="coverageStats" class="grid"><div class="card">問題バンクを集計しています。</div></div>
+ <div id="dlsFineLearningMap" class="dls-fine-learning-map" aria-live="polite"><div class="dls-map-loading">細目別の学習状況を集計しています。</div></div>
+ <div class="alert"><strong>内部品質基準：</strong>本免は35細目すべて6問以上、仮免は警察庁の出題対象である細目を6問以上とする。6問は教材側で設定した最低ラインであり、警察庁が細目ごとに指定している問題数ではない。6問以上あっても、全論点・例外・法令解釈を網羅した証明にはならない。</div>
+ <div class="alert"><strong>仮免の出題範囲：</strong>第4章第3〜5節、第5章第8節、第6章第3節のうち「灯火」、第6章第4・5節は仮免の出題区分から除外される。第7・8・10・11章も仮免対象外。夜間のうち灯火以外の走行上の心得は対象に含める。</div>
+ <h3>公式細目ごとの問題数</h3>
+ <div class="tablewrap"><table id="fineCoverageTable"><thead><tr><th>細目</th><th>仮免</th><th>本免</th><th>内部目標</th><th>監査結果</th><th>細目別演習</th></tr></thead><tbody><tr><td colspan="6">集計中</td></tr></tbody></table></div>
+ <h3>旧・未分類問題の再整理結果</h3>
+ <p id="reclassSummary" class="small">集計中</p>
+ <h3>章別問題バンクと本番配分</h3>
+ <div class="tablewrap"><table id="chapterCoverageTable"><thead><tr><th>章</th><th>仮免バンク</th><th>仮免本番配分</th><th>本免バンク</th><th>本免本番配分</th></tr></thead><tbody><tr><td colspan="5">集計中</td></tr></tbody></table></div>
+ <p class="small">本免の模試は文章問題90問に危険予測5問を加える。DLS独自の危険予測図解16場面とRMS教材40場面は、通常演習では別々に扱う。全問の条文単位監査、全漢字への振り仮名、色彩標識画像の網羅は別途残る品質課題。</p>
+ <div class="alert"><strong>分類方法：</strong>以前の未分類問題は設問文と解説を読み、教則の章・節に合わせてfineIdを付与した。誤った章に置かれていた踏切・坂道・カーブの一部は第6章へ修正。既存IDは維持しているため、学習履歴の参照を壊さない。</div>
+</div></details></section>
+<section class="panel skill-core-panel dls-phase-subsection" id="skill-core">
  <div class="eyebrow">PRACTICAL SKILL / TWO EXAM STAGES</div>
- <h2>技能試験センター</h2>
+ <h2>技能対策の全体像</h2>
  <p class="lead">仮免の場内技能から、本免の路上・場内技能までを一つの流れで管理します。ここでは「試験で求められる課題」と「合格に向けた練習方法」を分けて整理します。</p>
  <nav class="section-nav skill-local-nav dls-primary-steps" aria-label="技能の準備順"><a href="#skill-plan"><b>01</b> 練習計画・診断</a><a href="#pskill"><b>02</b> 仮免・場内</a><a href="#road"><b>03</b> 路上5日ログ</a><a href="#mskill"><b>04</b> 本免・路上</a></nav>
  <details class="dls-secondary-links"><summary>講習・特定教習の情報を開く</summary><div><a href="#lesson-guidance">技能講習・特定教習ガイド</a></div></details>
@@ -2017,7 +1937,7 @@ th,td { padding:8px 10px; }
  </div>
  <p class="small">技能の合格点・課題設定・試験中止基準は警察庁の現行技能試験実施基準を参照。鴻巣の当日のコース、順路、試験車、運用は埼玉県警と試験官の案内が優先されます。</p>
 </section>
-<section class="panel skill-plan-panel" id="skill-plan">
+<section class="panel skill-plan-panel dls-phase-subsection" id="skill-plan">
  <div class="eyebrow">PRACTICE PLAN / EFFICIENCY FIRST</div>
  <h2>技能の短期合格プラン</h2>
  <p class="lead">練習時間を先に大量購入するのではなく、最初に技能診断を受け、弱点だけを補習してから通し練習へ進みます。以下はDLSの推奨計画であり、警察庁・埼玉県警の法定受験条件や合格保証ではありません。</p>
@@ -2059,7 +1979,7 @@ th,td { padding:8px 10px; }
  </tbody></table></div>
  <div class="alert info"><strong>路上練習の法定条件：</strong>本免路上試験の前3か月以内に5日以上。仮免許証を携帯し、法定資格を満たす同乗指導者と練習標識が必要です。高速道路・自動車専用道路・交通の頻繁な道路は練習できません。</div>
 </section>
-<section class="panel" id="pskill">
+<section class="panel dls-phase-subsection" id="pskill">
  <h2>仮免技能・場内対策</h2>
  <p>仮免技能は場内コース。普通仮免の試験課題には、指定速度、周回カーブ、一時停止、右左折、信号、横断歩道、踏切、曲線コース、屈折コース、坂道、障害物通過などが含まれます。コースや当日の課題は試験場の案内を優先してください。</p>
  <div class="alert"><strong>普通仮免・ATの合格基準：</strong>警察庁の新試験方法では、普通仮免のAT項目は70点以上、MT項目は60点以上です。ここではAT限定ルートを主に扱います。危険行為や試験官補助等は試験中止となります。<span class="small">この基準は2025年4月1日施行の普通免許・普通仮免の新試験方法に基づきます。</span></div>
@@ -2105,8 +2025,41 @@ th,td { padding:8px 10px; }
  </div>
  <div class="row"><button class="btn secondary" onclick="startQuiz('skill-p')">仮免技能 場面判断ドリル</button></div>
 </section>
+</section>
 
-<section class="panel" id="mskill">
+<section class="panel" id="road">
+ <h2>仮免取得後の路上練習</h2>
+ <div class="alert red"><strong>法定要件：</strong>埼玉県警の案内では、本免技能試験の受験日から過去3か月以内に5日以上の路上練習が必要です。県警がこの案内ページで1日あたりの法定練習時間を数値指定しているわけではありません。5日は最低要件であり、未経験者は指導者の評価で追加練習してください。</div>
+ <div class="grid">
+  <div class="card"><h3>同乗者</h3><p>練習車を運転できる免許を受けており、その免許の保有期間が通算3年以上の人、または対象車種の第二種免許を受けている人等、法定要件を満たす人を助手席に同乗させる。</p></div>
+  <div class="card"><h3>練習車・標識</h3><p>受験する普通車で練習し、車両の前面・後面の見やすい位置に所定の「仮免許練習中」標識を表示。仮免許証を携帯する。</p></div>
+  <div class="card"><h3>道路・記録</h3><p>高速道路・自動車専用道路・交通の頻繁な道路では練習できません。仮免許証を携帯し、資格のある指導者を助手席に同乗させ、車両前後に「仮免許練習中」標識を表示します。練習日ごとに路上練習申告書へ記録してください。</p></div>
+ </div>
+ <h3 style="margin-top:14px">5日分の練習ログ（ブラウザに保存）</h3>
+ <div class="dls-road-log-summary" id="dlsRoadLogSummary"><strong>路上練習の記録</strong><span>実施日をチェックすると、5日分の進捗がここに表示されます。</span><div class="dls-road-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="tablewrap"><table><thead><tr><th>日</th><th>日付</th><th>練習テーマ</th><th>実施チェック</th></tr></thead><tbody id="roadlog"></tbody></table></div>
+ <h3>5日間の練習テーマ案</h3>
+ <p class="small">以下は技能を段階的に確認するためのDLS推奨プランです。法定の5日要件と、1日ごとの推奨練習量は別です。5日を消化すること自体を目的にせず、指導者の評価で足りない項目は追加練習してください。</p>
+ <div class="road-five-plan">
+  <article><b>Day 1｜基本操作</b><p>発進・停止・速度維持・左折・右折。操作の滑らかさとミラー・目視確認を記録。</p></article>
+  <article><b>Day 2｜交差点と優先</b><p>信号、一時停止、優先道路、見通しの悪い交差点。停止位置と進行判断を重点評価。</p></article>
+  <article><b>Day 3｜進路変更と障害物</b><p>合図、後方確認、死角、対向車、側方間隔。安全な間隔がなければ待つ練習。</p></article>
+  <article><b>Day 4｜歩行者・自転車</b><p>横断歩道、停止車両の陰、左折時の巻き込み、バス停・学校周辺。歩行者保護を最優先。</p></article>
+  <article><b>Day 5｜試験形式の総合走行</b><p>指導者は必要以上に助言せず、試験に近い指示で走行。終了後、重大ミスと減点リスクを一覧化。</p></article>
+ </div>
+ <div class="alert">練習日ごとに路上練習申告書へ正確に記録。仮免許証を携帯し、法定要件を満たす指導者を同乗させ、車両前後の指定位置に「仮免許練習中」標識を表示。高速道路・自動車専用道路・交通の頻繁な道路では練習できません。</div>
+</section>
+<div class="kon-note"><strong>標識の注意：</strong>埼玉県警が示す標識図に従い、車両前後の見やすい位置（地上0.4〜1.2m）に表示します。仮免許は練習以外の目的で使用しないでください。指導者なしの運転、禁止道路での練習、標識不掲示は違反となり、事故・違反時には仮免許取消しの可能性があります。</div>
+
+<section class="panel dls-phase-suite" id="main-phase">
+ <header class="dls-phase-head"><span class="dls-section-kicker">STAGE 5–7 / ORDINARY LICENSE</span><h2>本免取得・免許交付</h2><p>本免学科、普通AT技能、必要な講習を経て免許交付へ進みます。</p><div class="dls-phase-sequence"><span>本免学科</span><i>→</i><span>本免技能</span><i>→</i><span>講習・交付</span></div></header>
+<section class="panel dls-phase-subsection" id="mquiz">
+ <h2>本免学科ドリル</h2>
+ <p>本番形式95問・50分。文章90問は各1点、危険予測5場面は各3つの正誤判断が全て正解で2点です。文章問題90問は警察庁の公式出題基準どおりの章別配分で抽出します。危険予測はDLS独自の図解16場面から5場面を抽出します。RMS教材の別40場面はRMS教材センターから全問演習できます。</p>
+ <div class="round-card" id="mRoundCard"><div><strong>5周回マスター</strong><span id="mRoundStatus">0 / 5 周回完了</span><small>本免の文章問題551問を全問演習。全問回答した回だけ周回完了として成績を保存します。</small><div class="round-progress-track"><span id="mRoundBar" style="width:0%"></span></div></div><button class="btn round-btn" onclick="startQuiz('m-round')" id="mRoundBtn">第1周を開始</button></div><div class="row"><button class="btn" onclick="startQuiz('m-mock')">本免 本番模試95問を開始</button><button class="btn secondary" onclick="startQuiz('m-practice')">本免 20問演習</button><button class="btn secondary" onclick="startQuiz('m-hazard')">危険予測・図解16場面</button><button class="btn secondary" onclick="startQuiz('wrong')">誤答だけ復習</button></div><div class="learning-grade-panel" id="mLearningGrades" aria-live="polite"></div>
+ <p class="small">模試は図解16場面から5場面を抽出します。3つの判断が全て正しい場合のみ2点です。模試・演習の成績履歴は全問回答した回のみ保存し、途中終了は記録しません。</p>
+</section>
+<section class="panel dls-phase-subsection" id="mskill">
  <div class="eyebrow">ORDINARY AT FIRST-CLASS / NATIONAL STANDARD R7</div>
  <h2>本免技能・普通AT第一種</h2>
  <p>ここは普通AT第一種の現行新試験方法を基準にした専用ページです。仮免の場内課題、MTの新試験項目、旧試験方法、二種免許の課題を混ぜません。技能試験は路上試験と場内課題で構成され、普通免許の場内コースは路上コースの後に実施する基準です。受験当日の具体的なコース・順路・指示は試験場の案内が優先されます。</p>
@@ -2166,32 +2119,135 @@ th,td { padding:8px 10px; }
  <div class="row"><button class="btn secondary" onclick="startQuiz('skill-m')">本免AT技能 判断・採点ドリル43問</button></div>
  <div class="alert"><strong>限界：</strong>このページは試験基準・判断手順・自己評価を整理する教材です。ハンドル・ブレーキ・車幅感覚、実際の安全確認のタイミングを画面だけで習得・判定することはできません。仮免取得後は法定要件を満たす路上練習と、経験ある指導者による実車評価が必要です。</div>
 </section>
-
-<section class="panel" id="road">
- <h2>仮免取得後の路上練習</h2>
- <div class="alert red"><strong>法定要件：</strong>埼玉県警の案内では、本免技能試験の受験日から過去3か月以内に5日以上の路上練習が必要です。県警がこの案内ページで1日あたりの法定練習時間を数値指定しているわけではありません。5日は最低要件であり、未経験者は指導者の評価で追加練習してください。</div>
- <div class="grid">
-  <div class="card"><h3>同乗者</h3><p>練習車を運転できる免許を受けており、その免許の保有期間が通算3年以上の人、または対象車種の第二種免許を受けている人等、法定要件を満たす人を助手席に同乗させる。</p></div>
-  <div class="card"><h3>練習車・標識</h3><p>受験する普通車で練習し、車両の前面・後面の見やすい位置に所定の「仮免許練習中」標識を表示。仮免許証を携帯する。</p></div>
-  <div class="card"><h3>道路・記録</h3><p>高速道路・自動車専用道路・交通の頻繁な道路では練習できません。仮免許証を携帯し、資格のある指導者を助手席に同乗させ、車両前後に「仮免許練習中」標識を表示します。練習日ごとに路上練習申告書へ記録してください。</p></div>
+<section class="panel lesson-guidance-panel dls-phase-subsection" id="lesson-guidance">
+ <div class="lesson-hero"><div class="lesson-hero-copy"><span class="lesson-kicker">KOUNOSU / SKILL LESSON & LICENSE DELIVERY</span><h2>技能試験対策講習・特定教習ガイド</h2><p>学科はDLSで独学。実車は必要な課題だけを鴻巣で練習。そして特定教習を先に終えておけば、技能合格後の免許交付を同日に進められる可能性があります。</p><div class="lesson-hero-tags"><span>普通一種 AT</span><span>鴻巣直接受験</span><span>必要な講習だけを選ぶ</span></div></div><div class="lesson-hero-side"><small>IMPORTANT ROUTE</small><strong>特定教習は<br>本免技能より前に</strong><span>証明書の有効期間と提出方法を事前確認</span></div></div>
+ <nav class="section-nav lesson-local-nav" aria-label="技能講習ガイド"><a href="#lesson-delivery">免許交付ルート</a><a href="#lesson-special">特定教習</a><a href="#lesson-skill">技能対策講習</a><a href="#lesson-check">申込チェック</a></nav>
+ <section class="lesson-subsection" id="lesson-delivery"><div class="lesson-section-heading"><span>01 / LICENSE DELIVERY</span><h3>免許交付までの2つのルート</h3><p>分岐点は「免許申請時点で、必要な講習を修了した証明が確認できるか」です。</p></div><div class="lesson-route-grid">
+  <article class="lesson-route-card lesson-route-fast"><div class="lesson-route-head"><span>ROUTE A</span><b>事前に特定教習を修了</b><em>合格日交付を目指す</em></div><ol class="lesson-flow"><li><b>仮免許を取得</b><small>有効な仮免許・受講条件を確認</small></li><li><b>本免学科に合格・技能試験を予約</b><small>学科合格後、技能試験日を指定</small></li><li><b>特定教習を修了</b><small>本免技能試験より前に普通一種の指定課程を終え、証明書を受領</small></li><li class="lesson-flow-result"><b>本免技能に合格・免許交付手続き</b><small>証明書・適性・申請条件などが確認でき、窓口処理が完了すれば合格日交付が可能</small></li></ol><div class="lesson-route-note">特定教習の修了証明書は、免許申請時に修了日から1年を経過していないものを提出する必要があります。</div></article>
+  <article class="lesson-route-card lesson-route-standard"><div class="lesson-route-head"><span>ROUTE B</span><b>事前に特定教習を受けない</b><em>合格後に取得時講習</em></div><ol class="lesson-flow"><li><b>仮免許を取得</b><small>路上練習などの受験条件を満たす</small></li><li><b>本免学科に合格・技能試験に合格</b><small>特定教習を事前に修了していない場合</small></li><li><b>取得時講習を受講</b><small>普通車講習・応急救護処置講習など、該当する講習を修了</small></li><li class="lesson-flow-result"><b>講習完了の確認後に交付</b><small>埼玉県警の事務要領では、必要な講習が未了の場合、受講した旨の通知後に交付</small></li></ol><div class="lesson-route-note">埼玉県警の掲載額：普通車講習12,200円＋応急救護処置講習5,550円。免除の有無は個別に確認してください。</div></article>
+ </div><div class="lesson-important-note"><strong>即日交付について：</strong>埼玉県警の事務要領では、免許証は原則として試験合格日に交付。ただし、法定講習を受けていない人は講習受講通知後の交付です。したがって、事前特定教習は合格日交付を目指すための準備であり、即日交付を保証するものではありません。</div><div class="lesson-cost-comparison"><div class="lesson-cost-compare-head"><span>FEE COMPARISON / PUBLISHED AMOUNTS</span><b>公開額の単純比較</b></div><div class="lesson-cost-compare-grid"><div><small>事前の特定教習</small><strong>18,600円</strong><em>太陽グループ掲載額</em></div><div><small>合格後の通常講習</small><strong>17,750円</strong><em>普通車12,200円＋応急救護5,550円</em></div><div class="lesson-cost-difference"><small>差額</small><strong>＋850円</strong><em>特定教習の公開額が高い</em></div></div><p>これは公開されている講習料金だけの比較です。応急救護の免除、個別の受講義務、別途必要な技能練習費などで総額は変わります。事前特定教習の主な価値は、料金の安さではなく、本免技能合格後に別日で講習を受ける工程を減らし、合格日交付を目指せることです。</p></div></section>
+ <section class="lesson-subsection" id="lesson-special"><div class="lesson-section-heading"><span>02 / SPECIAL TRAINING</span><h3>特定教習だけを先に受ける選択肢</h3><p>通常の技能対策レッスンとは別の法定講習です。技能講習パックを契約せず、特定教習のみ受講できるかは申込先へ確認します。</p></div><div class="lesson-special-grid"><div class="lesson-fee-card"><span class="lesson-kicker">TAIYO GROUP / PUBLISHED FEE</span><strong class="lesson-fee">18,600<span>円</span></strong><div class="lesson-fee-sub">普通一種 / 1日・8時限</div><div class="lesson-fee-alt">応急救護の免除対象者：13,500円（教習所掲載額。該当条件を要確認）</div><a href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">教習所の特定教習案内 ↗</a></div><div class="lesson-special-detail"><h4>掲載されているカリキュラム</h4><div class="lesson-module-grid"><div><b>応急救護</b><small>救護の学科・実技、AED等</small></div><div><b>危険予測</b><small>実車による危険予測教習</small></div><div><b>観察・討議</b><small>観察学習と危険予測ディスカッション</small></div><div><b>高速道路</b><small>高速道路教習・まとめ</small></div></div><p>太陽グループは埼玉県公安委員会から普通一種を含む特定教習の指定を受けていると案内しています。修了時の証明書の正式名称・内訳・提出方法は予約時に確認してください。</p></div></div><div class="lesson-independent-note"><b>「特定教習のみ」で受講するという選択肢</b><p>ご提示のAI-RA・普通一種ページでは、技能講習とは別に特定教習のみで受講する形態が案内されています。技能練習は必要な分だけ別途行い、法定講習だけを単独で受ける組み合わせも検討できます。ただし、AI-RAの受講条件・料金・現在の受付状況、および鴻巣の教習所での単独申込可否はそれぞれ直接確認してください。</p><a href="https://www.ai-ra.net/training_plan/normal_specific/" target="_blank" rel="noopener">AI-RA：普通一種・特定教習の案内 ↗</a></div><div class="lesson-caution-grid"><div><b>受講タイミング</b><p>同校は、本免学科・技能の受験中または合格後でも受講できると案内。合格日交付を目指すなら、証明書を技能試験合格前に用意する必要があるため、予約時に順序を確認してください。</p></div><div><b>有効期間</b><p>警察庁通知では、講習終了証明書は免許申請時に修了日から1年を経過していないものを添付するとされています。</p></div><div><b>二重受講を避ける</b><p>事前特定教習と合格後の取得時講習を二重に申し込まないよう、対象講習・免除範囲・証明書を先に確認してください。</p></div></div></section>
+ <section class="lesson-subsection" id="lesson-skill"><div class="lesson-section-heading"><span>03 / SKILL TEST PREPARATION</span><h3>技能試験対策講習をどう使うか</h3><p>講習は「合格するまで何時間も通う」前提ではなく、最初の診断で弱点を特定し、必要な課題だけを練習する使い方を推奨します。</p></div>
+  <div class="lesson-provider-card"><div class="lesson-provider-head"><div><span class="lesson-kicker">KOUNOSU / LOCAL PRACTICE OPTION</span><h4>太陽グループ・運転教育センター</h4><p>〒365-0032 埼玉県鴻巣市中央1-31 ／ TEL <a href="tel:0485433500">048-543-3500</a><br>運転免許センター近く。個別指導、トータル教習、ポイント教習を案内。</p></div><div class="lesson-provider-actions"><a class="btn" href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">教習内容 ↗</a><a class="btn secondary" href="https://www.taiyo-group.co.jp/konosu/access/" target="_blank" rel="noopener">アクセス ↗</a></div></div><div class="lesson-provider-facts"><div><b>鴻巣市内の路上</b><small>本試験が行われるエリアでの路上教習を案内</small></div><div><b>場内課題コース</b><small>本試験課題を再現した専用コースと試験車両での練習を案内</small></div><div><b>必要な時限だけ</b><small>2時限単位の教習やポイント教習を案内</small></div></div><div class="lesson-price-heading"><h4>普通一種の公開料金（税込）</h4><a href="https://www.taiyo-group.co.jp/konosu/price/" target="_blank" rel="noopener">公式料金表 ↗</a></div><div class="lesson-price-grid"><div><small>入所金</small><strong>11,000円</strong></div><div><small>2時限教習</small><strong>13,200円</strong></div><div><small>8時限パック</small><strong>51,000円</strong></div><div><small>30時限AT安心パック</small><strong>177,200円</strong></div></div><p class="lesson-price-foot">料金表では入所金と教習料が別項目で掲載されています。初回の支払総額、パックの適用条件、追加料金、予約変更・キャンセル条件は申込前に必ず確認してください。掲載上、予約変更・キャンセルは2日前の14時まで、前日は教習料の50%、当日は100%のキャンセル料とされています。</p></div>
+  <div class="lesson-skill-playbook"><article><span class="lesson-step">A / PROVISIONAL</span><h4>仮免・場内技能の講習で確認すること</h4><ul><li>発進・停止、周囲確認、合図、進路変更の順序</li><li>交差点の寄せ・曲がり方・優先判断・安全確認</li><li>坂道、踏切、S字・クランク等、現行試験で対象となる場内課題</li><li>課題直前だけでなく、課題へ入る前の速度・車体位置・目線</li></ul><p class="lesson-small-note">試験コースの詳細・課題配置は受験時の案内が優先。東京の鮫洲・府中の固有コース情報を鴻巣の配置として流用しません。</p></article><article><span class="lesson-step">B / MAIN ROAD</span><h4>本免・路上＋場内講習で確認すること</h4><ul><li>信号・一時停止・優先道路の読み取りと早めの判断</li><li>左折前の左寄せ、右折時の位置取り、合図と目視確認</li><li>駐車車両・自転車・歩行者・横断歩道への対応</li><li>路端停車・発進、車線変更、障害物回避</li><li>場内の方向変換または縦列駐車など、指定される課題</li></ul><p class="lesson-small-note">山手DSの一般的な指導論点を参考に整理。掲載されている鮫洲・府中の試験場固有のコース・速度・配置は鴻巣へ転用しません。</p></article></div><div class="lesson-training-principle"><b>おすすめの受講順</b><span>①最初に技能診断 → ②苦手課題をポイント教習 → ③最後に通し練習 → ④指導者の評価を見て必要分だけ追加</span></div>
+ </section>
+ <section class="lesson-subsection" id="lesson-check"><div class="lesson-section-heading"><span>04 / BEFORE YOU BOOK</span><h3>予約・支払い前のチェックリスト</h3><p>料金だけでなく、普通一種AT・直接受験・鴻巣の条件に合っているか確認します。</p></div><div class="lesson-check-grid">
+  <label><input type="checkbox" data-konosu-check="lessonSkillAssessment"><span><b>技能診断を先に受ける</b><small>いきなり長時間パックを申し込まず、場内・路上・後退課題の弱点を確認する。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonKounosuRoad"><span><b>鴻巣市内の路上教習を確認</b><small>対象エリア、集合場所、教習可能時間、ルートの扱いを聞く。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonATVehicle"><span><b>普通一種ATの教習車を確認</b><small>試験車と同一車種・操作系か、利用可能なAT車の仕様を聞く。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonCurrentTasks"><span><b>現行試験課題に対応しているか確認</b><small>普通ATの最新課題、方向変換・縦列などの実施範囲を聞く。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonRoadLog"><span><b>路上練習申告書との関係を確認</b><small>教習が法定の5日以上の路上練習に算入できるかは、同乗者資格・仮免・標識・記録等の条件込みで県警と教習所に確認。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="lessonPriceCancel"><span><b>税込総額・キャンセル規定を確認</b><small>入所金・車両費・追加料金・キャンセル料まで見積もる。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="specialCourseOnly"><span><b>特定教習のみの申込可否を確認</b><small>通常技能レッスンの契約なしで特定教習単独を受けられるか確認。</small></span></label>
+  <label><input type="checkbox" data-konosu-check="specialCertificate"><span><b>修了証明書の正式名称・有効期限を確認</b><small>普通一種ATの申請に使える証明書一式か、発行日・提出先を確認。</small></span></label>
+ </div><div class="lesson-contact-card"><div><b>問い合わせテンプレート</b><p>普通一種ATの直接受験であること、鴻巣の場内・路上練習、特定教習のみの受講可否、証明書、料金総額を一度に確認できる文章です。</p></div><button type="button" class="btn" onclick="navigator.clipboard?.writeText('普通一種ATの直接受験を予定しています。仮免の場内技能と、本免前の鴻巣市内路上・場内課題について、最初に技能診断を受けて必要な時限だけ申し込みたいです。試験車と同じ車両か、現行普通ATの課題に対応する内容、入所金を含む税込総額、予約変更・キャンセル規定を教えてください。あわせて、通常の技能教習を申し込まず特定教習のみを単独受講できるか、受講条件・日程・普通一種ATに使える修了証明書の正式名称と発行後の有効期間、免許申請時の提出方法も確認したいです。')">問い合わせ文をコピー</button></div></section>
+ <details class="lesson-sources-details"><summary>参照元・適用範囲・確認日</summary><ul>
+  <li><a href="https://www.police.pref.saitama.lg.jp/f0130/menkyo/siteiigai-hutu.html" target="_blank" rel="noopener">埼玉県警：普通免許試験（指定教習所を卒業されていない方）</a>（2026年6月22日更新。受験条件、受講義務、書類、手数料の一次資料）</li>
+  <li><a href="https://www.police.pref.saitama.lg.jp/documents/152/t_kt_16_737_menkyo_jimusyori.pdf" target="_blank" rel="noopener">埼玉県警：運転免許関係事務処理要領</a>（原則合格日交付、必要講習が未了の場合の交付処理）</li>
+  <li><a href="https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20250829_516.pdf" target="_blank" rel="noopener">警察庁：講習終了証明書の取扱い（2025年8月29日通知）</a>（免許申請時に修了日から1年を経過しない証明書を添付）</li>
+  <li><a href="https://www.taiyo-group.co.jp/konosu/guide/" target="_blank" rel="noopener">太陽グループ：教習案内・特定教習</a> / <a href="https://www.taiyo-group.co.jp/konosu/price/" target="_blank" rel="noopener">料金案内</a>（技能講習、特定教習、公開料金。事業者自身の案内）</li>
+  <li><a href="https://yamate-ds.com/exam-point/" target="_blank" rel="noopener">山手ドライビングスクール：技能試験合格のポイント</a>（鮫洲・府中の固有情報は除外し、コース把握・先読み・法規走行の一般論のみ参考）</li>
+  <li><a href="https://www.cls.jp/2022/02/21/ippatsushiken-nagare/" target="_blank" rel="noopener">CLS：一発試験で普通免許を取得する流れ</a>（2022年公開・大阪向け。一般的な取得フローの参考のみ）</li>
+  <li><a href="https://www.ai-ra.net/training_plan/normal_specific/" target="_blank" rel="noopener">AI-RA：普通一種・特定教習案内</a>（ユーザー提供の参考リンク。ページ本文・料金条件をこの環境では十分に取得できていないため、金額や受講条件はDLSに転記していません）</li>
+  <li><a href="https://www.ai-ra.net/training_plan/normal_two/" target="_blank" rel="noopener">AI-RA：普通二種の講習案内</a>（二種向け。普通一種ATの受験条件・料金としては使用しません）</li>
+ </ul><p class="lesson-sources-note">更新・確認日：2026年12月20日。民間教習所の料金・予約枠・特定教習の受付条件は変更されます。申込・受験の直前に必ず掲載元へ再確認してください。鴻巣の現行試験コース配置や走行順路を、民間の東京・大阪向け資料から推定していません。</p></details>
+</section>
+<section class="panel dls-phase-subsection" id="rms-study">
+ <div class="rms-section-head"><div><div class="rms-kicker">RMS EXTERNAL MATERIALS / IN-APP STUDY</div><h2>RMS教材センター</h2><p class="lead">問題を読み、○×で答え、解説を確認して次へ進む。PDFを別画面で開いたり、得点を手入力したりする必要はありません。</p>
+ <div class="alert red" style="margin-top:12px"><strong>2026年9月1日の法定速度改正に関する注意：</strong>RMS旧教材の本免2問（自動車専用道路と一般道路の速度関係、一般道路の普通貨物・大型自動車の一律60km/h）は、現行法の道路条件との照合が完了するまで通常の採点演習から一時除外しています。原本の問題・正答記録は変更せず保存しています。また、旧教材にある60km/hの上限表現は、すべての一般道路の実際の法定速度が60km/hという意味ではありません。</div></div><span class="pill green">仮免優先・鴻巣対策</span></div>
+ <div id="rms-home">
+  <div class="dls-rms-guide" aria-label="RMS教材の使い方">
+   <div class="dls-rms-guide-heading"><span class="dls-kicker">HOW TO USE RMS MATERIALS</span><strong>教材を選ぶ順番</strong></div>
+   <div class="dls-rms-guide-grid"><div><span>01</span><strong>仮免セット</strong><small>まずは出題範囲を一巡</small></div><div><span>02</span><strong>誤答・迷い</strong><small>理由を確認して再挑戦</small></div><div><span>03</span><strong>標識・危険予測</strong><small>図版問題で判断力を補う</small></div></div>
+  </div>
+  <div class="rms-dashboard">
+   <div class="rms-today"><div class="rms-kicker">RECOMMENDED PRACTICE</div><h3>今日の10問</h3><p>仮免7問＋標識3問を基本に、復習期限や誤答を優先して出題します。1回5〜10分を目安に進められます。</p><button class="btn" type="button" onclick="rmsStartDaily()">10問を始める <span aria-hidden="true">→</span></button></div>
+   <div class="rms-metrics">
+    <div class="rms-metric"><strong id="rms-metric-attempted">0</strong><span>学習記録のある単位</span></div>
+    <div class="rms-metric"><strong id="rms-metric-wrong">0</strong><span>間違えた単位</span></div>
+    <div class="rms-metric"><strong id="rms-metric-due">0</strong><span>復習期限</span></div>
+    <div class="rms-metric"><strong id="rms-metric-mastered">0</strong><span>定着済み</span></div>
+   </div>
+  </div>
+  <div class="rms-tabs" role="tablist" aria-label="教材の種類">
+   <button class="rms-tab active" id="rms-tab-p" type="button" onclick="rmsSetTab('p')">仮免 12セット</button>
+   <button class="rms-tab" id="rms-tab-m" type="button" onclick="rmsSetTab('m')">本免 8セット</button>
+   <button class="rms-tab" id="rms-tab-s" type="button" onclick="rmsSetTab('s')">標識・標示 52問</button>
+  </div>
+  <div class="rms-study-panel">
+   <div class="rms-section-head"><div><h3 id="rms-category-title">仮免学科</h3><p class="rms-subtle" id="rms-category-note">仮免：全12セット。各50問の正誤問題に加え、環状交差点の追加10問を別メニューで練習できます。</p></div><span class="rms-subtle" id="rms-category-count">600の採点可能な出題単位</span></div>
+   <div class="rms-round-panel"><div><strong>5周回マスター</strong><span id="rms-round-status">仮免：0 / 5 周回完了</span><small>選択中カテゴリの採点対象問題をすべて出題。各問の正誤と解説を確認しながら繰り返します。</small></div><button class="btn" id="rms-round-btn" type="button" onclick="rmsStartFiveRound()">第1周を開始</button></div><div class="rms-controls" style="margin-top:13px">
+    <label>1回の出題数<select id="rms-count-select" aria-label="1回の出題数"><option value="10">10問・短時間</option><option value="20" selected>20問・標準</option><option value="all">セット全問</option></select></label>
+    <span class="rms-subtle">下のセットカードを押すと、その教材からすぐに出題します。</span>
+   </div>
+   <div class="rms-set-list" id="rms-set-list" aria-label="教材セット一覧"></div>
+   <div class="rms-actions">
+    <button class="btn secondary" type="button" onclick="rmsStartWeak()" id="rms-weak-btn">弱点から復習</button>
+    <button class="btn secondary" type="button" onclick="rmsStartHazardAll()">本免・危険予測40場面（120判断）を通し演習</button>
+    <button class="btn secondary" type="button" onclick="rmsStartRoundabout()">仮免・環状交差点10問</button>
+    <button class="btn secondary" type="button" onclick="rmsStartReference()">本免・環状交差点の参考問題</button>
+   </div>
+   <div class="rms-status-line"><span class="rms-status-dot"></span><span id="rms-learning-state">未着手。まずは仮免の10問から始められます。</span><span id="rms-weak-sub">間違い・迷った・復習期限の問題を優先</span></div>
+   <div class="rms-inline-note">原本PDFの文章・正答・訂正内容・教習項目番号・図版を設問単位で抽出しました。元PDFの誤記や表記は勝手に修正せず、原文を保持しています。採点可能な設問と解答キーのない参考問題は分離しています。</div>
+  </div>
+  <div class="rms-resume" id="rms-resume" hidden><div><strong id="rms-resume-title">保存した演習</strong><span id="rms-resume-sub">途中から再開できます。</span></div><button class="btn" type="button" onclick="rmsResume()">続きから再開</button></div>
  </div>
- <h3 style="margin-top:14px">5日分の練習ログ（ブラウザに保存）</h3>
- <div class="dls-road-log-summary" id="dlsRoadLogSummary"><strong>路上練習の記録</strong><span>実施日をチェックすると、5日分の進捗がここに表示されます。</span><div class="dls-road-dots"><i></i><i></i><i></i><i></i><i></i></div></div>
- <div class="tablewrap"><table><thead><tr><th>日</th><th>日付</th><th>練習テーマ</th><th>実施チェック</th></tr></thead><tbody id="roadlog"></tbody></table></div>
- <h3>5日間の練習テーマ案</h3>
- <p class="small">以下は技能を段階的に確認するためのDLS推奨プランです。法定の5日要件と、1日ごとの推奨練習量は別です。5日を消化すること自体を目的にせず、指導者の評価で足りない項目は追加練習してください。</p>
- <div class="road-five-plan">
-  <article><b>Day 1｜基本操作</b><p>発進・停止・速度維持・左折・右折。操作の滑らかさとミラー・目視確認を記録。</p></article>
-  <article><b>Day 2｜交差点と優先</b><p>信号、一時停止、優先道路、見通しの悪い交差点。停止位置と進行判断を重点評価。</p></article>
-  <article><b>Day 3｜進路変更と障害物</b><p>合図、後方確認、死角、対向車、側方間隔。安全な間隔がなければ待つ練習。</p></article>
-  <article><b>Day 4｜歩行者・自転車</b><p>横断歩道、停止車両の陰、左折時の巻き込み、バス停・学校周辺。歩行者保護を最優先。</p></article>
-  <article><b>Day 5｜試験形式の総合走行</b><p>指導者は必要以上に助言せず、試験に近い指示で走行。終了後、重大ミスと減点リスクを一覧化。</p></article>
+ <div class="rms-player" id="rms-player" hidden>
+  <div class="rms-player-top"><div><strong id="rms-player-title">RMS教材演習</strong><span>回答は自動保存されます</span></div><div style="display:flex;align-items:center;gap:10px"><strong id="rms-player-count">1 / 10</strong><button class="rms-small-btn" type="button" onclick="rmsExit()">中断して保存</button></div></div>
+  <div class="rms-player-progress"><i id="rms-player-bar"></i></div>
+  <div class="rms-player-body" id="rms-player-body"></div>
  </div>
- <div class="alert">練習日ごとに路上練習申告書へ正確に記録。仮免許証を携帯し、法定要件を満たす指導者を同乗させ、車両前後の指定位置に「仮免許練習中」標識を表示。高速道路・自動車専用道路・交通の頻繁な道路では練習できません。</div>
+ <p class="rms-disclaimer">学習用の外部教材記録です。RMS原本に訂正文・解説がない問題は、アプリ独自のテーマ別理解補助を表示します。これはRMS公式解説ではありません。問題文・正答・図版の第三者への公開・再配布は、権利者の書面許諾と利用条件を別途確認してください。法令・試験実施基準は最新の警察庁・埼玉県警の案内を優先してください。</p>
+</section>
 </section>
 
+<section class="panel hidden dls-session-panel" id="quiz-panel">
+ <div class="qhead"><span id="qmode">模擬試験</span><span>残り時間：<strong class="timer" id="qtime">--:--</strong></span></div>
+ <div class="progress"><span id="qprogress"></span></div>
+ <div class="qhead"><span id="qcounter">1 / 50</span><span id="qscoretype">1点</span></div>
+ <div id="qcontent"></div>
+ <div class="quiz-actions" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn secondary" id="qprev" onclick="moveQuiz(-1)">← 前の問題</button><div class="row"><button class="btn secondary" id="qcheck" onclick="checkCurrent()">この問題を採点</button><button class="btn secondary" id="qpause" onclick="pauseQuiz()">中断して保存</button><button class="btn" id="qnext" onclick="moveQuiz(1)">次の問題 →</button><button class="btn red" id="qfinish" onclick="finishQuiz(false)">終了して採点</button></div></div><p class="small save-hint" id="quizSaveHint" aria-live="polite">解答するたびにこの端末へ保存します。クラウドログイン中は別端末にも同期します。</p>
+ <div id="qfeedback"></div>
+</section>
+<section class="panel hidden dls-session-panel" id="result-panel"><h2>採点結果</h2><div id="result-content"></div><div class="row"><button class="btn secondary" onclick="startQuiz(lastKind)">同じ形式でもう一度</button><button class="btn secondary" onclick="startQuiz('wrong')">誤答を復習</button><button class="btn" onclick="closeQuiz()">閉じる</button></div></section>
 
-<div class="kon-note"><strong>標識の注意：</strong>埼玉県警が示す標識図に従い、車両前後の見やすい位置（地上0.4〜1.2m）に表示します。仮免許は練習以外の目的で使用しないでください。指導者なしの運転、禁止道路での練習、標識不掲示は違反となり、事故・違反時には仮免許取消しの可能性があります。</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2199,7 +2255,6 @@ th,td { padding:8px 10px; }
 
 
 <section class="panel settings-panel" id="settings">
- <nav class="section-nav dls-section-tab" aria-label="メインメニュー：設定"><a href="#settings" data-nav="settings"><b>06</b> 設定</a></nav>
  <div class="eyebrow">DEVICE / SYNC / CONTROLLER</div>
  <h2>設定と端末管理</h2>
  <p>学習記録はこの端末に自動保存されます。複数端末で同じ進捗を使う場合だけクラウド同期を設定してください。コントローラーは接続確認後に操作できます。</p>
@@ -2300,14 +2355,14 @@ th,td { padding:8px 10px; }
 </main>
 
 <footer class="foot">学習教材として利用してください。v6.6.1 埼玉・鴻巣専用版。途中セッションは端末内に自動保存し、同一アカウントのクラウド同期で別端末から再開できます。学科問題はオリジナル練習問題であり、実際の試験問題・過去問そのものではありません。出題配分は警察庁の学科試験出題基準に準拠します。試験の実施・採点・法令は受験先の公安委員会と最新の公式案内が優先します。チェック状態、誤答記録、分野別成績、模試履歴、練習ログはこのブラウザ内に保存され、ログイン後にクラウド同期されます。</footer>
-<nav class="mobile-dock" aria-label="メインメニュー">
- <a href="#home-dashboard" data-nav="home"><span class="dock-glyph">⌂</span><span>ホーム</span></a>
- <a href="#overview" data-nav="prep"><span class="dock-glyph">⌁</span><span>受験準備</span></a>
- <a href="#academic-core" data-nav="study"><span class="dock-glyph">▤</span><span>学科</span></a>
- <a href="#rms-study" data-nav="materials"><span class="dock-glyph">▣</span><span>教材</span></a>
- <a href="#skill-core" data-nav="skills"><span class="dock-glyph">◉</span><span>技能</span></a>
- <a href="#settings" data-nav="settings"><span class="dock-glyph">⚙</span><span>設定</span></a>
- <button id="dockResume" type="button" tabindex="-1" aria-hidden="true" hidden disabled onclick="dlsResumeLatest()">続きから</button>
+<nav class="mobile-dock" aria-label="免許取得の進行メニュー">
+  <a href="#overview" data-nav="route" aria-label="受験ルート"><span class="dock-glyph">⌂</span><span>受験ルート</span></a>
+  <a href="#konosu-roadmap" data-nav="roadmap" aria-label="ロードマップ"><span class="dock-glyph">⇢</span><span>ロードマップ</span></a>
+  <a href="#admin" data-nav="documents" aria-label="手続き・持参物"><span class="dock-glyph">▤</span><span>手続き</span></a>
+  <a href="#provisional-phase" data-nav="provisional" aria-label="仮免取得"><span class="dock-glyph">◎</span><span>仮免</span></a>
+  <a href="#road" data-nav="road" aria-label="路上練習"><span class="dock-glyph">◇</span><span>路上</span></a>
+  <a href="#main-phase" data-nav="main" aria-label="本免取得・免許交付"><span class="dock-glyph">★</span><span>本免・交付</span></a>
+  <button id="dockResume" type="button" tabindex="-1" aria-hidden="true" hidden disabled onclick="dlsResumeLatest()">続きから</button>
 </nav>
 </div>
 <script>
@@ -3162,20 +3217,20 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 (function(){
  'use strict';
  const groups={
-  home:['home-dashboard'],
-  prep:['overview','konosu-roadmap','admin'],
-  study:['academic-core','coverage-audit','knowledge-master','study','pquiz','mquiz','quiz-panel','result-panel'],
-  materials:['rms-study'],
-  skills:['skill-core','skill-plan','pskill','mskill','road'],
-  settings:['settings','sources']
+  route:['overview'],
+  roadmap:['konosu-roadmap'],
+  documents:['admin'],
+  provisional:['provisional-phase','academic-core','study','knowledge-master','pquiz','coverage-audit','skill-core','skill-plan','pskill'],
+  road:['road'],
+  main:['main-phase','mquiz','mskill','lesson-guidance','rms-study','settings','sources','quiz-panel','result-panel']
  };
- const all=[...document.querySelectorAll('.primary-nav a[data-nav],.mobile-dock a[data-nav],.dls-section-tab a[data-nav]')];
+ const all=[...document.querySelectorAll('.primary-nav a[data-nav],.mobile-dock a[data-nav]')];
  const idGroup={};Object.entries(groups).forEach(([key,ids])=>ids.forEach(id=>idGroup[id]=key));
  let raf=0;
  function activeGroup(){
   const y=window.scrollY+Math.max(125,Math.round(window.innerHeight*.19));
   const sections=[...document.querySelectorAll('.wrap section[id]')].filter(el=>!el.classList.contains('hidden'));
-  let current='home';
+  let current='route';
   for(const el of sections){if(el.offsetTop<=y)current=idGroup[el.id]||current;else break;}
   return current;
  }
@@ -3218,10 +3273,10 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   trigger.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(body.hidden);}});
   sec.dataset.foldReady='1';set(saved[sec.id]!==true,false);sec._dlsFold={set,body,trigger};
  }
- document.querySelectorAll('.wrap section[id]').forEach(init);
+ document.querySelectorAll('.wrap section[id]:not(.dls-phase-suite):not(.dls-phase-subsection)').forEach(init);
  const quiz=document.getElementById('quiz-panel'),result=document.getElementById('result-panel');
  [quiz,result].forEach(sec=>{if(!sec)return;new MutationObserver(()=>{if(!sec.classList.contains('hidden')&&sec._dlsFold)sec._dlsFold.set(true,true);}).observe(sec,{attributes:true,attributeFilter:['class']});});
- document.querySelector('.section-fold-tools')?.addEventListener('click',e=>{const b=e.target.closest('[data-fold-all]');if(!b)return;const open=b.dataset.foldAll==='expand';document.querySelectorAll('.wrap section[id]').forEach(sec=>{if(sec._dlsFold)sec._dlsFold.set(open,true);});});
+ document.querySelector('.section-fold-tools')?.addEventListener('click',e=>{const b=e.target.closest('[data-fold-all]');if(!b)return;const open=b.dataset.foldAll==='expand';document.querySelectorAll('.wrap section[id]:not(.dls-phase-suite):not(.dls-phase-subsection)').forEach(sec=>{if(sec._dlsFold)sec._dlsFold.set(open,true);});});
  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id)return;const target=document.getElementById(id);if(!target)return;let sec=target.closest('section[id]');while(sec){if(sec._dlsFold&&sec._dlsFold.body.hidden)sec._dlsFold.set(true,true);sec=sec.parentElement?.closest('section[id]')||null;}},true);
  dlsApplyEmphasis(document.querySelector('.wrap'));
  // Re-apply only to newly rendered blocks (quiz, RMS study results, progress panels).
