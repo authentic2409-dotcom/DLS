@@ -1502,6 +1502,96 @@ th,td { padding:8px 10px; }
  .dls-learning-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
+<style id="dls-v6.6.1-horizontal-roadmap-deadline">
+/* DLS roadmap & procedure layouts: consistent left-to-right timelines. */
+.dls-deadline-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,230px) auto;align-items:center;gap:14px;margin:14px 0 10px;padding:15px 17px;border:1px solid #756a4f;border-radius:13px;background:linear-gradient(110deg,#28382f,#252f32);color:#edf2ed}
+.dls-deadline-copy>span{display:block;color:#ddc58f;font-size:10px;font-weight:850;letter-spacing:.12em}
+.dls-deadline-copy>strong{display:block;margin:4px 0;color:#fff8e9;font-size:20px;line-height:1.3}
+.dls-deadline-copy>small{display:block;color:#c2ccc5;font-size:11px;line-height:1.5}
+.dls-deadline-input{display:flex;flex-direction:column;gap:5px;color:#e6eadd;font-size:11px;font-weight:750}
+.dls-deadline-input input,.dls-plan-range input{min-height:42px;padding:8px 10px;border:1px solid #596b61;border-radius:8px;background:#172126;color:#f1f4f1;font:inherit;font-size:14px}
+.dls-deadline-count{padding:9px 12px;border:1px solid #86734d;border-radius:9px;background:#403a2a;color:#f2dba7;font-size:13px;font-weight:850;white-space:nowrap}
+.dls-plan-range{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:9px 0 15px;padding:10px 12px;border:1px solid #425249;border-radius:10px;background:#202d29;color:#e4ece6}
+.dls-plan-range label{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:750}
+.dls-plan-range input{min-height:36px;font-size:12px}
+.dls-plan-range>span{color:#d2b879;font-weight:900}
+.dls-plan-range>strong{color:#f0d79e;font-size:12px}
+.dls-plan-range>small{color:#b6c2bb;font-size:10px;line-height:1.4}
+.dls-home-deadline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px;padding:8px 10px;border:1px solid #756744;border-radius:9px;background:#333328}
+.dls-home-deadline span{color:#d3c18e;font-size:10px;font-weight:750}
+.dls-home-deadline strong{color:#f5efdf;font-size:13px}
+.dls-home-deadline em{color:#f0d6a0;font-size:11px;font-style:normal;font-weight:800}
+.dls-home-deadline a{margin-left:auto;color:#e2c98e!important;font-size:10px;font-weight:750;text-decoration:none}
+.kon-gantt{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(275px,calc((100% - 36px)/4))!important;grid-template-columns:none!important;gap:12px!important;margin:16px 0 12px!important;padding:18px 3px 13px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:3px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#8d8064 #303a3d}
+.kon-stage{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr auto!important;align-items:stretch!important;gap:9px!important;min-width:0;min-height:100%;padding:14px!important;border:1px solid #495a5f!important;border-radius:12px!important;background:#263238!important;color:#edf2ef!important;scroll-snap-align:start}
+.kon-stage:not(:last-child)::after{content:"→";position:absolute;z-index:2;top:15px;right:-10px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#89774f;color:#fff8e9;font-size:12px;font-weight:900;box-shadow:0 0 0 3px #20292e}
+.kon-stage-num{display:inline-flex;align-items:center;justify-self:start;min-height:25px;padding:4px 9px;border:1px solid #6e745d;border-radius:7px;background:#303b33;color:#e5ca91!important;font-size:10px!important;letter-spacing:.1em}
+.kon-stage h3{font-size:15px!important;line-height:1.4!important}
+.kon-stage p{font-size:11px!important;line-height:1.5!important}
+.kon-stage-body{font-size:11px!important;line-height:1.55!important}
+.kon-stage-body ul{margin:6px 0 8px 16px!important}
+.kon-stage-body li{margin:4px 0!important}
+.kon-stage .kon-check{font-size:11px!important;line-height:1.45!important;margin:6px 0!important;padding:7px 8px!important}
+.kon-stage .kon-duration{align-self:end;justify-self:stretch!important;margin-top:8px;padding:9px 10px;border-top:1px solid #4a5a5f;border-radius:0 0 8px 8px;background:#202b30;color:#e3cf9f!important;text-align:left!important;font-size:11px!important;line-height:1.5}
+.kon-stage .kon-date{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:6px;color:#c7d0c9!important;font-size:10px!important}
+.kon-stage .kon-date input{min-height:34px!important;max-width:145px;padding:5px 7px!important;font-size:12px!important}
+.kon-stage .dls-road-window label{display:flex;flex-direction:column;gap:4px}
+.kon-gantt:focus-visible{outline:3px solid #d9b96f;outline-offset:3px}
+#overview>.kon-stage-summary{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(220px,1fr)!important;grid-template-columns:none!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 12px!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#8d8064 #303a3d}
+#overview>.kon-stage-summary>.card{min-width:0;min-height:132px;scroll-snap-align:start}
+.skill-fast-track{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(245px,calc((100% - 24px)/3))!important;grid-template-columns:none!important;gap:10px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 13px!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#8d8064 #303a3d}
+.skill-fast-track article{min-width:0;min-height:170px;scroll-snap-align:start}
+.skill-fast-track article>span{font-size:11px}
+.lesson-flow{display:grid!important;grid-auto-flow:column!important;grid-auto-columns:190px!important;grid-template-columns:none!important;gap:10px!important;margin:0!important;padding:15px 14px 13px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#8d8064 #aaa69a}
+.lesson-flow li{position:relative!important;min-width:0;min-height:132px;margin:0!important;padding:42px 10px 11px!important;border:1px solid #59665c!important;border-radius:10px;background:#27343b;color:#e7eee9;scroll-snap-align:start}
+.lesson-flow li:last-child{border-left:1px solid #59665c!important;padding-bottom:11px}
+.lesson-flow li:before{top:9px!important;left:10px!important;width:25px!important;height:25px!important}
+.lesson-flow li:not(:last-child):after{content:"→";position:absolute;z-index:2;top:52px;right:-15px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#89774f;color:#fff8e9;font-size:11px;font-weight:900}
+.lesson-flow li b{display:block;color:#f1f3ed;font-size:11px;line-height:1.4}
+.lesson-flow li small{display:block;margin-top:5px;color:#c0ccc4;font-size:10px;line-height:1.5}
+.lesson-route-note{margin:0 12px 12px;font-size:11px;line-height:1.55}
+.km-path-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.km-path-step{min-width:0}
+.dls-cycle-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(min-width:1450px){
+ .kon-gantt{grid-auto-columns:minmax(290px,calc((100% - 48px)/5))!important}
+ #overview>.kon-stage-summary{grid-auto-columns:minmax(220px,calc((100% - 45px)/6))!important}
+ .skill-fast-track{grid-auto-columns:minmax(255px,calc((100% - 30px)/4))!important}
+}
+@media(min-width:821px) and (max-width:1199px){
+ .kon-gantt{grid-auto-columns:minmax(270px,calc((100% - 24px)/3))!important}
+ #overview>.kon-stage-summary{grid-auto-columns:minmax(220px,calc((100% - 18px)/3))!important}
+ .lesson-flow{grid-auto-columns:175px!important}
+ .dls-deadline-panel{grid-template-columns:minmax(0,1fr) 190px auto}
+}
+@media(min-width:720px) and (max-width:820px) and (orientation:portrait){
+ .kon-gantt{grid-auto-columns:255px!important;gap:10px!important}
+ #overview>.kon-stage-summary{grid-auto-columns:220px!important}
+ .skill-fast-track{grid-auto-columns:245px!important}
+ .lesson-flow{grid-auto-columns:165px!important}
+ .dls-deadline-panel{grid-template-columns:minmax(0,1fr) 165px;gap:9px;padding:12px}
+ .dls-deadline-count{grid-column:1/-1;justify-self:start}
+ .dls-deadline-copy>strong{font-size:17px}
+ .dls-plan-range{align-items:flex-start}
+}
+@media(max-width:719px){
+ .kon-gantt{grid-auto-columns:minmax(260px,84vw)!important}
+ #overview>.kon-stage-summary{grid-auto-columns:minmax(225px,82vw)!important}
+ .skill-fast-track{grid-auto-columns:minmax(250px,82vw)!important}
+ .lesson-flow{grid-auto-columns:175px!important}
+ .dls-deadline-panel{grid-template-columns:1fr;gap:10px;padding:12px}
+ .dls-deadline-copy>strong{font-size:18px}
+ .dls-deadline-count{justify-self:start}
+ .dls-plan-range{align-items:flex-start;gap:8px}
+ .dls-plan-range label{flex-direction:column;align-items:flex-start}
+ .dls-plan-range>small{flex-basis:100%}
+ .dls-home-deadline{gap:6px}
+ .dls-home-deadline a{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .kon-gantt,.lesson-flow,.skill-fast-track{scroll-behavior:auto;scroll-snap-type:x proximity}
+}
+</style>
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
 <header class="hero">
@@ -1548,6 +1638,7 @@ th,td { padding:8px 10px; }
     <div class="dls-route-meter-track"><i id="dlsRouteProgress"></i></div>
    </div>
    <p class="dls-route-note">進捗は「取得ロードマップ」のチェック状況から判定します。合格・予約・講習が終わったらチェックを更新してください。</p>
+   <div class="dls-home-deadline"><span>免許取得の目標期限</span><strong id="dlsHomeDeadline">2027年3月31日</strong><em id="dlsHomeCountdown">期限まであと100日</em><a href="#konosu-roadmap">日程を確認 →</a></div>
   </section>
 
   <section class="dls-priority-card" id="dlsDailyBoard" aria-labelledby="dlsDailyTitle">
@@ -1627,7 +1718,7 @@ th,td { padding:8px 10px; }
   <div class="kon-hero"><div class="eyebrow" style="color:#9bd6e0">ONE ROUTE / ONE TARGET</div><h3>埼玉県警察運転免許センター</h3><p>仮免の学科・技能、本免の学科・技能をすべて鴻巣で直接受験。学科はこのHTMLで独学し、実車技能は鴻巣の試験車・路上ルートに近い環境で必要な分だけ練習する方針です。</p><div class="kon-pills"><span class="kon-pill">普通車 AT限定</span><span class="kon-pill">指定教習所を卒業しないルート</span><span class="kon-pill">埼玉・鴻巣一本</span></div></div>
   <div class="kon-meter"><span class="small">受験準備チェック</span><strong id="konosuOverallCount">0 / 0</strong><span class="kon-small">ロードマップの準備項目</span><div class="bar"><i id="konosuOverallBar"></i></div><span class="kon-small" id="konosuOverallText">項目をチェックすると進捗が反映されます。</span></div>
  </div>
-  <div class="grid">
+  <div class="grid kon-stage-summary">
   <div class="card"><span class="pill">STAGE 1</span><h3>仮免学科</h3><p>50問・30分・45点以上。問題バンク、要点ノート、誤答復習、本番模試で独学します。</p></div>
   <div class="card"><span class="pill">STAGE 2</span><h3>仮免技能</h3><p>鴻巣で予約。場内の車両操作・安全確認・課題走行は実車講習で評価を受けます。</p></div>
   <div class="card"><span class="pill">STAGE 3</span><h3>路上練習</h3><p>仮免許取得後、本免技能受験前3か月以内に5日以上。資格ある指導者の同乗と申告書が必要です。</p></div>
@@ -1648,18 +1739,22 @@ th,td { padding:8px 10px; }
 
 <section class="panel" id="konosu-roadmap">
  <h2>取得までのロードマップ</h2>
- <p class="lead">初学者を想定した推奨計画です。推奨学習期間は公式の所要日数ではありません。試験予約の空き・再受験・技能習熟度で全体日程は延びます。</p>
- <div class="kon-note"><strong>計画目安：</strong>学科準備2〜5週間、仮免技能・予約待ち、路上練習5日以上、本免技能の練習と予約を含め、まずは6〜10週間以上を仮置き。技能が未経験ならさらに長く見積もります。確定日程は県警の予約・受験日指定後に更新してください。</div>
- <div class="kon-date"><strong>計画開始日</strong><input type="date" data-konosu-date="planStart" aria-label="計画開始日"><span class="kon-small">各ステージの目標日も個別に入力できます。日付・チェックはこの端末とクラウドに保存されます。</span></div>
+ <p class="lead">2027年3月31日の免許取得を目標に、現在から逆算した計画です。日付は確定予約ではなく目標日です。受験枠・技能習熟度・再受験の有無に応じて調整してください。</p>
+ <div class="dls-deadline-panel" aria-label="免許取得期限">
+  <div class="dls-deadline-copy"><span>LICENSE ACQUISITION TARGET</span><strong>2027年3月31日までに免許取得</strong><small>最終試験・講習・交付までを含む目標期限。合格や予約枠を保証する日程ではありません。</small></div>
+  <label class="dls-deadline-input">取得期限<input type="date" data-konosu-date="targetDate" value="2027-03-31" aria-label="免許取得の目標期限"></label>
+  <div class="dls-deadline-count" id="konosuDeadlineStatus">期限まであと100日</div>
+ </div>
+ <div class="dls-plan-range"><label>計画開始<input type="date" data-konosu-date="planStart" value="2026-12-21" aria-label="計画開始日"></label><span aria-hidden="true">→</span><strong>取得目標 2027.03.31</strong><small>各段階の日付は進捗に合わせて変更できます。変更は既存の端末・クラウド保存に記録されます。</small></div>
  <div class="kon-gantt">
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 0</div><div><h3>申請書類・適性条件の準備</h3><p>目安 1〜3日 / 費用は書類取得実費</p><div class="kon-stage-body"><ul><li>本籍地記載・個人番号なしの住民票を準備（外国籍の場合は在留資格・在留期間等の全部記載と在留カード等の要件を確認）。</li><li>写真のサイズ・撮影時期、本人確認書類、眼鏡等の持参物を県警の最新案内と照合。</li><li>視力等の適性条件、受験歴・取消処分歴など個別条件を確認。</li></ul></div><label class="kon-check"><input type="checkbox" data-konosu-check="eligibilityConditions_v2"><span>年齢・適性条件・仮免許の有効期限など、自分に該当する受験条件を確認した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="documents"><span>本籍地記載の住民票・写真・本人確認書類など必要書類を揃えた。</span></label></div><div class="kon-duration">1〜3日（目安）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage0" aria-label="第1段階の目標日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 1</div><div><h3>仮免学科の独学</h3><p>推奨 7〜14日 / 試験手数料はSTAGE 2</p><div class="kon-stage-body"><ul><li>公式教則の仮免範囲をインプット。標識・標示・優先・交差点・歩行者保護を先に理解。</li><li>分野別演習→誤答理由の確認→未見の本番模試の順で進める。</li><li>受験GO目標は47/50以上を3回連続。これは教材独自の安全側目標。</li></ul></div><label class="kon-check"><input type="checkbox" data-konosu-check="pAcademic"><span>仮免の未見模試47点以上を3回連続で達成した。</span></label></div><div class="kon-duration">7〜14日（推奨）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage1" aria-label="第2段階の目標日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 2</div><div><h3>鴻巣で仮免学科・適性試験</h3><p class="kon-cost">手数料合計 5,800円</p><div class="kon-stage-body"><ul><li>学科はオンライン予約。希望日の3日前まで。ただし土日祝を除いて数える。現在は予約可能日が3日後から約1か月先まで表示される。</li><li>予約メールの番号を当日提示。予約は受験する本人が行い、二重予約しない。</li><li>受付は平日8:30〜9:15。祝日・休日・12/29〜1/3を除く。</li><li>申請2,950円＋車両使用料1,750円＋仮免許交付1,100円。キャッシュレス決済を準備。</li></ul><strong>持参：</strong>予約番号、住民票（本籍記載・個人番号なし・コピー不可）、申請写真3枚（6か月以内・3×2.4cm）、本人確認書類、在留カード等（該当者）、眼鏡等、黒色ボールペン。</div><label class="kon-check"><input type="checkbox" data-konosu-check="pBooking"><span>仮免学科を本人名義でオンライン予約し、予約番号を受信した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="pPass"><span>仮免学科に合格した。</span></label></div><div class="kon-duration">試験日 1日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage2" aria-label="第3段階の受験日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 3</div><div><h3>鴻巣で仮免技能</h3><p>日程は技能試験予約の空き次第 / 場内実技</p><div class="kon-stage-body"><ul><li>学科合格後、技能試験は別途受験日指定・予約が必要。技能試験係へ平日9:00〜11:00または13:00〜15:00に電話・対面で確認。</li><li>AT試験車の有無・当日の集合場所・持参物・再試験費用は予約時に確認。</li><li>安全確認、発進停止、交差点、進路変更、狭路・方向変換等は試験実施要領に従う。旧来の教習所課題を本免ATの標準課題と混同しない。</li></ul><strong>持参：</strong>受験票・本人確認書類等、県警から指定された書類、眼鏡等、黒色ボールペン。学科受験時の提出物や必要書類は予約時にも再確認。</div><label class="kon-check"><input type="checkbox" data-konosu-check="pSkillBooking"><span>仮免技能の日程を指定してもらった。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="pSkillPass"><span>仮免技能に合格し、有効な仮免許証を受け取った。</span></label></div><div class="kon-duration">予約待ち＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage3" aria-label="第4段階の受験日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 4</div><div><h3>仮免取得後の路上練習</h3><p>法定最低 5日以上 / 本免技能試験の前3か月以内</p><div class="kon-stage-body"><ul><li>仮免許証を携帯し、練習車の前後に「仮免許練習中」標識を見やすく表示。</li><li>同乗指導者は、練習車を運転できる第一種免許を通算3年以上（免許停止期間を除く）保有する人、または当該車種の第二種免許を受けた人など法定資格を満たす必要がある。</li><li>高速道路・自動車専用道路・交通の頻繁な道路では練習不可。練習以外の目的で運転しない。</li><li>各練習日を路上練習申告書に記録。法令上の最低日数は5日。1日あたりの時間は県警ページで数値指定されていないため、教材推奨時間を法定条件と誤認しない。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="road5"><span>路上練習5日以上を行い、申告書を記入した。</span></label></div></div><div class="kon-duration">5日以上・1〜3週目安<div class="kon-date">開始日 <input type="date" data-konosu-date="stage4" aria-label="第5段階の開始日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 5</div><div><h3>本免学科の独学</h3><p>推奨 10〜21日 / 路上練習と並行可能</p><div class="kon-stage-body"><ul><li>文章問題90問と危険予測イラスト5場面の形式で練習。</li><li>採点上、イラスト問題は各場面3つの判断すべて正解で2点。部分点はない。</li><li>交通状況判断・標識・数字・例外規定を重点的に復習。</li><li>受験GO目標は未見模試95/100以上を3回連続（教材独自基準）。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="mAcademic"><span>本免の未見模試95点以上を3回連続で達成した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mTheoryBooking_v1"><span>本免学科試験を予約し、受験日を確認した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mTheoryPass_v1"><span>本免学科試験に合格した。</span></label></div></div><div class="kon-duration">10〜21日（推奨）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage5" aria-label="第6段階の目標日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 6</div><div><h3>本免AT技能の実車対策・受験日指定</h3><p>推奨 2〜6時限以上から診断で調整 / 予約待ちは変動</p><div class="kon-stage-body"><ul><li>路上：信号・一時停止、右左折、横断歩道、路端停車・発進、車線変更、障害物回避、歩行者・自転車への対応。</li><li>場内：現行の普通AT試験で指定される方向変換または縦列駐車等。課題は受験時の県警案内を優先。</li><li>指導者に試験官役を依頼し、合図の時期・確認順・停止位置・進路選択・危険行為の有無を評価してもらう。最初に診断を受け、弱点だけのポイント教習から始める。</li><li><strong>合格日交付を目指す場合：</strong>本免技能試験の前に特定教習を予約・修了し、普通一種に使える終了証明書の正式名称・有効期限・提出方法を確認しておく（詳細は「技能講習・特定教習ガイド」）。</li><li>技能試験予約は技能試験係へ電話・対面。平日9:00〜11:00、13:00〜15:00。</li></ul><strong>持参：</strong>有効な仮免許証、路上練習申告書、本人確認書類、写真2枚（6か月以内・3×2.4cm）、住民票関係書類、眼鏡等、黒色ボールペン。取消処分歴等に該当する場合は追加書類。</div><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillReady"><span>指導者が路上・場内の両方で本免技能の受験水準と評価した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillBooking"><span>本免技能の受験日を指定してもらった。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillPass_v1"><span>本免技能試験に合格した。</span></label></div><div class="kon-duration">練習＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage6" aria-label="第7段階の受験日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 7</div><div><h3>本免技能合格後の講習確認・免許交付</h3><p class="kon-cost">事前特定教習：18,600円（太陽グループ公開額）</p><div class="kon-stage-body"><ul><li>通常ルート：技能合格後、対象者は普通車講習12,200円＋応急救護処置講習5,550円を修了。埼玉県警は、必要な講習を受けていない場合は講習受講の通知後に免許証を交付すると案内。</li><li>事前ルート：特定教習は原則として本免技能試験前に修了し、指定教習課程の終了証明書を免許申請時に提出できれば、合格日交付を目指せる。証明書は講習修了から1年以内のものが必要。受講順序は教習所と県警へ事前確認。</li><li>太陽グループは普通一種特定教習を1日8時限・18,600円（応急救護免除者13,500円）と掲載。受講条件・受講時期・証明書一式の正式名称は予約時に確認。</li><li>事前教習を受ければ即日交付が保証されるわけではない。受験資格、適性、必要書類、証明書の確認、交付事務・窓口処理など全条件が整った場合の目標ルート。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="courseDone"><span>取得時講習または有効な特定教習を修了し、証明書を保管した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="licenseIssued"><span>免許証／マイナ免許証の交付を受けた。</span></label></div></div><div class="kon-duration">事前教習1日または合格後講習<div class="kon-date">予定日 <input type="date" data-konosu-date="stage7" aria-label="第8段階の予定日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 0</div><div><h3>申請書類・適性条件の準備</h3><p>目安 1〜3日 / 費用は書類取得実費</p><div class="kon-stage-body"><ul><li>本籍地記載・個人番号なしの住民票を準備（外国籍の場合は在留資格・在留期間等の全部記載と在留カード等の要件を確認）。</li><li>写真のサイズ・撮影時期、本人確認書類、眼鏡等の持参物を県警の最新案内と照合。</li><li>視力等の適性条件、受験歴・取消処分歴など個別条件を確認。</li></ul></div><label class="kon-check"><input type="checkbox" data-konosu-check="eligibilityConditions_v2"><span>年齢・適性条件・仮免許の有効期限など、自分に該当する受験条件を確認した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="documents"><span>本籍地記載の住民票・写真・本人確認書類など必要書類を揃えた。</span></label></div><div class="kon-duration">1〜3日（目安）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage0" value="2026-12-27" aria-label="第1段階の目標日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 1</div><div><h3>仮免学科の独学</h3><p>推奨 7〜14日 / 試験手数料はSTAGE 2</p><div class="kon-stage-body"><ul><li>公式教則の仮免範囲をインプット。標識・標示・優先・交差点・歩行者保護を先に理解。</li><li>分野別演習→誤答理由の確認→未見の本番模試の順で進める。</li><li>受験GO目標は47/50以上を3回連続。これは教材独自の安全側目標。</li></ul></div><label class="kon-check"><input type="checkbox" data-konosu-check="pAcademic"><span>仮免の未見模試47点以上を3回連続で達成した。</span></label></div><div class="kon-duration">7〜14日（推奨）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage1" value="2027-01-10" aria-label="第2段階の目標日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 2</div><div><h3>鴻巣で仮免学科・適性試験</h3><p class="kon-cost">手数料合計 5,800円</p><div class="kon-stage-body"><ul><li>学科はオンライン予約。希望日の3日前まで。ただし土日祝を除いて数える。現在は予約可能日が3日後から約1か月先まで表示される。</li><li>予約メールの番号を当日提示。予約は受験する本人が行い、二重予約しない。</li><li>受付は平日8:30〜9:15。祝日・休日・12/29〜1/3を除く。</li><li>申請2,950円＋車両使用料1,750円＋仮免許交付1,100円。キャッシュレス決済を準備。</li></ul><strong>持参：</strong>予約番号、住民票（本籍記載・個人番号なし・コピー不可）、申請写真3枚（6か月以内・3×2.4cm）、本人確認書類、在留カード等（該当者）、眼鏡等、黒色ボールペン。</div><label class="kon-check"><input type="checkbox" data-konosu-check="pBooking"><span>仮免学科を本人名義でオンライン予約し、予約番号を受信した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="pPass"><span>仮免学科に合格した。</span></label></div><div class="kon-duration">試験日 1日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage2" value="2027-01-15" aria-label="第3段階の受験日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 3</div><div><h3>鴻巣で仮免技能</h3><p>日程は技能試験予約の空き次第 / 場内実技</p><div class="kon-stage-body"><ul><li>学科合格後、技能試験は別途受験日指定・予約が必要。技能試験係へ平日9:00〜11:00または13:00〜15:00に電話・対面で確認。</li><li>AT試験車の有無・当日の集合場所・持参物・再試験費用は予約時に確認。</li><li>安全確認、発進停止、交差点、進路変更、狭路・方向変換等は試験実施要領に従う。旧来の教習所課題を本免ATの標準課題と混同しない。</li></ul><strong>持参：</strong>受験票・本人確認書類等、県警から指定された書類、眼鏡等、黒色ボールペン。学科受験時の提出物や必要書類は予約時にも再確認。</div><label class="kon-check"><input type="checkbox" data-konosu-check="pSkillBooking"><span>仮免技能の日程を指定してもらった。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="pSkillPass"><span>仮免技能に合格し、有効な仮免許証を受け取った。</span></label></div><div class="kon-duration">予約待ち＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage3" value="2027-01-31" aria-label="第4段階の受験日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 4</div><div><h3>仮免取得後の路上練習</h3><p>法定最低 5日以上 / 本免技能試験の前3か月以内</p><div class="kon-stage-body"><ul><li>仮免許証を携帯し、練習車の前後に「仮免許練習中」標識を見やすく表示。</li><li>同乗指導者は、練習車を運転できる第一種免許を通算3年以上（免許停止期間を除く）保有する人、または当該車種の第二種免許を受けた人など法定資格を満たす必要がある。</li><li>高速道路・自動車専用道路・交通の頻繁な道路では練習不可。練習以外の目的で運転しない。</li><li>各練習日を路上練習申告書に記録。法令上の最低日数は5日。1日あたりの時間は県警ページで数値指定されていないため、教材推奨時間を法定条件と誤認しない。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="road5"><span>路上練習5日以上を行い、申告書を記入した。</span></label></div></div><div class="kon-duration">2/1開始・2/15までに5日完了目標<div class="kon-date dls-road-window"><label>練習開始日<input type="date" data-konosu-date="stage4" value="2027-02-01" aria-label="路上練習の開始目標日"></label><label>5日完了目標<input type="date" data-konosu-date="stage4End" value="2027-02-15" aria-label="路上練習5日目の完了目標日"></label></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 5</div><div><h3>本免学科の独学</h3><p>推奨 10〜21日 / 路上練習と並行して進める</p><div class="kon-stage-body"><ul><li>文章問題90問と危険予測イラスト5場面の形式で練習。</li><li>採点上、イラスト問題は各場面3つの判断すべて正解で2点。部分点はない。</li><li>交通状況判断・標識・数字・例外規定を重点的に復習。</li><li><strong>並行計画：</strong>路上練習5日を進める期間中に本免学科も学習し、2月末までの合格を目標にする。</li><li>受験GO目標は未見模試95/100以上を3回連続（教材独自基準）。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="mAcademic"><span>本免の未見模試95点以上を3回連続で達成した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mTheoryBooking_v1"><span>本免学科試験を予約し、受験日を確認した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mTheoryPass_v1"><span>本免学科試験に合格した。</span></label></div></div><div class="kon-duration">10〜21日（推奨）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage5" value="2027-02-28" aria-label="第6段階の目標日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 6</div><div><h3>本免AT技能の実車対策・受験日指定</h3><p>推奨 2〜6時限以上から診断で調整 / 予約待ちは変動</p><div class="kon-stage-body"><ul><li>路上：信号・一時停止、右左折、横断歩道、路端停車・発進、車線変更、障害物回避、歩行者・自転車への対応。</li><li>場内：現行の普通AT試験で指定される方向変換または縦列駐車等。課題は受験時の県警案内を優先。</li><li>指導者に試験官役を依頼し、合図の時期・確認順・停止位置・進路選択・危険行為の有無を評価してもらう。最初に診断を受け、弱点だけのポイント教習から始める。</li><li><strong>合格日交付を目指す場合：</strong>本免技能試験の前に特定教習を予約・修了し、普通一種に使える終了証明書の正式名称・有効期限・提出方法を確認しておく（詳細は「技能講習・特定教習ガイド」）。</li><li>技能試験予約は技能試験係へ電話・対面。平日9:00〜11:00、13:00〜15:00。</li></ul><strong>持参：</strong>有効な仮免許証、路上練習申告書、本人確認書類、写真2枚（6か月以内・3×2.4cm）、住民票関係書類、眼鏡等、黒色ボールペン。取消処分歴等に該当する場合は追加書類。</div><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillReady"><span>指導者が路上・場内の両方で本免技能の受験水準と評価した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillBooking"><span>本免技能の受験日を指定してもらった。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillPass_v1"><span>本免技能試験に合格した。</span></label></div><div class="kon-duration">3/20までに本免技能合格目標<div class="kon-date">受験日 <input type="date" data-konosu-date="stage6" value="2027-03-20" aria-label="第7段階の受験日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 7</div><div><h3>本免技能合格後の講習確認・免許交付</h3><p class="kon-cost">事前特定教習：18,600円（太陽グループ公開額）</p><div class="kon-stage-body"><ul><li>通常ルート：技能合格後、対象者は普通車講習12,200円＋応急救護処置講習5,550円を修了。埼玉県警は、必要な講習を受けていない場合は講習受講の通知後に免許証を交付すると案内。</li><li>事前ルート：特定教習は原則として本免技能試験前に修了し、指定教習課程の終了証明書を免許申請時に提出できれば、合格日交付を目指せる。証明書は講習修了から1年以内のものが必要。受講順序は教習所と県警へ事前確認。</li><li>太陽グループは普通一種特定教習を1日8時限・18,600円（応急救護免除者13,500円）と掲載。受講条件・受講時期・証明書一式の正式名称は予約時に確認。</li><li>事前教習を受ければ即日交付が保証されるわけではない。受験資格、適性、必要書類、証明書の確認、交付事務・窓口処理など全条件が整った場合の目標ルート。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="courseDone"><span>取得時講習または有効な特定教習を修了し、証明書を保管した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="licenseIssued"><span>免許証／マイナ免許証の交付を受けた。</span></label></div></div><div class="kon-duration">3/31 免許取得目標<div class="kon-date">予定日 <input type="date" data-konosu-date="stage7" value="2027-03-31" aria-label="第8段階の予定日"></div></div></article>
  </div>
  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="kon-button" type="button" onclick="konosuPlanExport()">ロードマップを書き出す</button><button class="kon-button secondary" type="button" onclick="konosuPlanPrint()">印刷・PDF保存</button><span class="kon-small">進捗・目標日は同じSupabaseアカウントで他端末に同期されます。</span></div>
 </section>
@@ -2986,6 +3081,25 @@ window.addEventListener('online',()=>{if(licenseCloudUser)licensePullAndMerge().
   if(typeof saveStore==='function')saveStore();
   refresh();
  }
+ function refreshDeadline(){
+  const target=document.querySelector('[data-konosu-date="targetDate"]');
+  const raw=target&&target.value?target.value:'2027-03-31';
+  const match=/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(raw);
+  const status=document.getElementById('konosuDeadlineStatus');
+  const homeDate=document.getElementById('dlsHomeDeadline');
+  const homeCountdown=document.getElementById('dlsHomeCountdown');
+  if(!match){if(status)status.textContent='取得期限を設定してください';if(homeDate)homeDate.textContent='未設定';if(homeCountdown)homeCountdown.textContent='';return;}
+  const y=Number(match[1]),m=Number(match[2]),d=Number(match[3]),dueUtc=Date.UTC(y,m-1,d);
+  const checkDate=new Date(dueUtc),valid=checkDate.getUTCFullYear()===y&&checkDate.getUTCMonth()===m-1&&checkDate.getUTCDate()===d;
+  if(!valid){if(status)status.textContent='日付を確認してください';if(homeDate)homeDate.textContent='日付を確認';if(homeCountdown)homeCountdown.textContent='';return;}
+  const now=new Date(),todayUtc=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+  const days=Math.round((dueUtc-todayUtc)/86400000);
+  const dateText=y+'年'+m+'月'+d+'日';
+  const countdown=days>0?'期限まであと'+days+'日':days===0?'本日が取得目標日です':'目標日を'+Math.abs(days)+'日経過しています';
+  if(status)status.textContent=countdown;
+  if(homeDate)homeDate.textContent=dateText;
+  if(homeCountdown)homeCountdown.textContent=countdown;
+ }
  function refresh(){
   checks.forEach(el=>{el.checked=!!(store.konosuPlanChecks||{})[el.dataset.konosuCheck]});
   dates.forEach(el=>{const saved=(store.konosuPlanDates||{})[el.dataset.konosuDate];if(saved&&el.value!==saved)el.value=saved});
@@ -2994,12 +3108,13 @@ window.addEventListener('online',()=>{if(licenseCloudUser)licensePullAndMerge().
   if(count)count.textContent=done+' / '+total;
   if(bar)bar.style.width=(total?Math.round(done/total*100):0)+'%';
   if(textEl)textEl.textContent=total?(done===total?'ロードマップの準備項目がすべて完了しています。':'残り '+(total-done)+' 項目です。'):'ロードマップ項目を読み込めません。';
+  refreshDeadline();
  }
  checks.forEach(el=>el.addEventListener('change',()=>put('konosuPlanChecks',el.dataset.konosuCheck,el.checked)));
  dates.forEach(el=>el.addEventListener('change',()=>put('konosuPlanDates',el.dataset.konosuDate,el.value)));
  window.konosuPlanRefresh=refresh;
  window.konosuPlanExport=function(){
-  const payload={version:'6.6.1',exportedAt:new Date().toISOString(),checks:store.konosuPlanChecks||{},dates:store.konosuPlanDates||{},roadDates:store.roadDates||{},roadDone:store.roadDone||{}};
+  const plannedDates={...(store.konosuPlanDates||{})};dates.forEach(el=>{if(el.value)plannedDates[el.dataset.konosuDate]=el.value});const payload={version:'6.6.1',exportedAt:new Date().toISOString(),checks:store.konosuPlanChecks||{},dates:plannedDates,roadDates:store.roadDates||{},roadDone:store.roadDone||{}};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='konosu-roadmap-progress.json';a.click();URL.revokeObjectURL(url);
  };
  window.konosuPlanPrint=function(){window.print()};
