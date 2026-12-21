@@ -203,7 +203,7 @@ body.license-auth-focused .nav{position:sticky!important;backdrop-filter:none!im
 #road>.dls-fold-head h2:before{background:#d08731}
 #overview .saitama-route-status{margin-top:18px}
 #admin>details.kon-details{background:#f7f9fa;border-color:#d5dfe4}
-@media(max-width:900px){.mobile-dock{grid-template-columns:repeat(6,minmax(0,1fr))}.mobile-dock a{font-size:9px;gap:0}.dock-glyph{font-size:16px}}
+@media(max-width:900px){.mobile-dock{grid-template-columns:repeat(7,minmax(0,1fr))}.mobile-dock a{font-size:9px;gap:0}.dock-glyph{font-size:16px}}
 @media(max-width:650px){.section-fold-tools{justify-content:center;flex-wrap:wrap}.section-fold-tools>span{width:100%;text-align:center}.dls-fold-head{align-items:flex-start}.dls-fold-toggle{min-height:36px;padding:7px 9px;font-size:11px}.skill-route-grid,.skill-note-grid,.skill-practice-grid{grid-template-columns:1fr}.skill-route-card{min-height:0}.skill-standard-table td,.skill-standard-table th{padding:8px;font-size:12px}.skill-fast-track article{gap:10px;padding:11px}.mobile-dock a{min-height:52px;font-size:8.5px}.dock-glyph{font-size:15px}}
 
 /* DLS v6.3.1: navigation consistency, section control, clear learning tracks and skill plan */
@@ -1535,7 +1535,7 @@ th,td { padding:8px 10px; }
  .dls-phase-sequence span{padding:4px 7px}
  .dls-settings-shortcut{font-size:11px;margin-left:0}
  .section-fold-tools{gap:7px;flex-wrap:wrap}
- .mobile-dock a{font-size:9px!important;line-height:1.12!important;white-space:normal}
+ .mobile-dock a{font-size:8.5px!important;line-height:1.08!important;white-space:normal;overflow-wrap:anywhere;min-height:56px}
 }
 
 .dls-academic-subsection{margin:22px 0 0;padding:22px 2px 0;border-top:1px solid #e5e0d5}
@@ -1566,7 +1566,8 @@ th,td { padding:8px 10px; }
   <a href="#admin" data-nav="documents">手続き・持参物</a>
   <a href="#provisional-phase" data-nav="provisional">仮免取得</a>
   <a href="#road" data-nav="road">路上練習</a>
-  <a href="#main-phase" data-nav="main">本免・免許交付</a>
+  <a href="#mquiz" data-nav="main-theory">本免学科</a>
+  <a href="#mskill" data-nav="main-skill">本免技能</a>
 </nav>
 <div class="section-fold-tools" role="group" aria-label="セクション表示設定">
  <span>ページ表示</span>
@@ -2376,7 +2377,8 @@ th,td { padding:8px 10px; }
   <a href="#admin" data-nav="documents" aria-label="手続き・持参物"><span class="dock-glyph">▤</span><span>手続き</span></a>
   <a href="#provisional-phase" data-nav="provisional" aria-label="仮免取得"><span class="dock-glyph">◎</span><span>仮免</span></a>
   <a href="#road" data-nav="road" aria-label="路上練習"><span class="dock-glyph">◇</span><span>路上</span></a>
-  <a href="#main-phase" data-nav="main" aria-label="本免取得・免許交付"><span class="dock-glyph">★</span><span>本免・交付</span></a>
+  <a href="#mquiz" data-nav="main-theory" aria-label="本免学科"><span class="dock-glyph">▤</span><span>本免学科</span></a>
+  <a href="#mskill" data-nav="main-skill" aria-label="本免技能"><span class="dock-glyph">★</span><span>本免技能</span></a>
   <button id="dockResume" type="button" tabindex="-1" aria-hidden="true" hidden disabled onclick="dlsResumeLatest()">続きから</button>
 </nav>
 </div>
@@ -3237,7 +3239,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   documents:['admin'],
   provisional:['provisional-phase','academic-core','skill-core','skill-plan','pskill'],
   road:['road'],
-  main:['main-phase','mquiz','mskill','lesson-guidance','settings','sources','quiz-panel','result-panel']
+  main-theory:['main-phase','mquiz'],
+  main-skill:['mskill','lesson-guidance','settings','sources','quiz-panel','result-panel']
  };
  const all=[...document.querySelectorAll('.primary-nav a[data-nav],.mobile-dock a[data-nav]')];
  const idGroup={};Object.entries(groups).forEach(([key,ids])=>ids.forEach(id=>idGroup[id]=key));
