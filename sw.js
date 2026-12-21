@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v6.6.1-fixed-stages-glossary';
+const CACHE_NAME = 'license-study-shell-v6.6.1-section-tabs';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
