@@ -1346,6 +1346,162 @@ th,td { padding:8px 10px; }
   input,select,textarea { min-height:44px !important; font-size:16px !important; }
 }
 </style>
+<style id="dls-v6.6.1-study-path-architecture">
+/* DLS Study Path: guided information hierarchy, not a flat feature wall. */
+.dls-path-home{display:block!important;padding:18px clamp(16px,1.8vw,28px)!important;margin:12px 0 18px!important;border:1px solid #45564e!important;border-radius:17px!important;background:#1b272d!important;box-shadow:0 8px 24px rgba(0,0,0,.18)!important;color:#edf2ef!important}
+.dls-path-heading{padding:1px 0 14px;border-bottom:1px solid #3c4a4e}
+.dls-path-eyebrow,.dls-section-kicker{display:block;color:#d8bd82!important;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.dls-path-heading h2{margin:5px 0 4px!important;color:#f1f4f1!important;font-size:clamp(21px,2vw,27px)!important;line-height:1.3!important;letter-spacing:-.025em}
+.dls-path-heading p{margin:0;color:#bdcac3!important;font-size:13px!important;line-height:1.55!important}
+.dls-path-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:11px;margin-top:13px}
+.dls-current-card,.dls-priority-card{min-width:0;border:1px solid #43524f;border-radius:13px;padding:14px 16px;background:#25333a;color:#edf2ef}
+.dls-current-card{background:linear-gradient(140deg,#203b2f,#243238 85%);border-color:#4e6957}
+.dls-current-top,.dls-priority-top,.dls-route-meter-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dls-current-top span,.dls-priority-top>span{color:#d4c08e;font-size:10px;font-weight:800;letter-spacing:.1em}
+.dls-current-top span:last-child{color:#b9c8c0;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.dls-current-card h3{margin:8px 0 4px!important;color:#f4f6f3!important;font-size:21px!important;line-height:1.32!important}
+.dls-current-card>p{margin:0;color:#c5d1ca!important;font-size:12px!important;line-height:1.55!important}
+.dls-route-meter{margin-top:13px}
+.dls-route-meter-top strong{color:#dce5df;font-size:11px}
+.dls-route-meter-top span{color:#c8d5cd;font-size:11px;font-variant-numeric:tabular-nums}
+.dls-route-meter-track{height:6px;margin-top:6px;overflow:hidden;border-radius:99px;background:#3c4a4e}
+.dls-route-meter-track i{display:block;width:0;height:100%;border-radius:99px;background:#8db494;transition:width .25s ease}
+.dls-route-note{margin-top:8px!important;color:#aebbb4!important;font-size:10.5px!important;line-height:1.5!important}
+.dls-priority-card{display:flex;flex-direction:column;gap:8px;background:#2b3028;border-color:#756544}
+.dls-priority-top b{padding:4px 8px;border:1px solid #806e4a;border-radius:6px;background:#403926;color:#f0d8a4;font-size:10px}
+.dls-priority-copy{flex:1;min-width:0}
+.dls-priority-copy h3{margin:5px 0 5px!important;color:#f4f3ed!important;font-size:18px!important;line-height:1.4!important}
+.dls-priority-copy p{margin:0;color:#d0d0c6!important;font-size:12px!important;line-height:1.6!important}
+.dls-priority-meta{margin-top:8px;color:#e1c98f;font-size:11px;font-weight:750}
+.dls-priority-button{align-self:flex-start;min-height:44px!important;padding:9px 15px!important;background:#8a7449!important;border:1px solid #ae9460!important;color:#fff8e9!important;font-size:13px!important;box-shadow:none!important}
+.dls-priority-button:hover{background:#9b8354!important}
+.dls-priority-foot{color:#b9b9ad;font-size:10px;line-height:1.45}
+.dls-journey-section,.dls-study-cycle{margin-top:17px}
+.dls-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:9px}
+.dls-section-heading h3{margin:3px 0 0!important;color:#edf2ef!important;font-size:16px!important;line-height:1.35!important}
+.dls-section-heading>a{flex:none;color:#d6c18f!important;font-size:11px;font-weight:700;text-decoration:none}
+.dls-journey-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.dls-journey-step{position:relative;display:flex;min-width:0;min-height:116px;flex-direction:column;gap:4px;padding:10px;border:1px solid #445158;border-radius:10px;background:#222e34;color:#e7ede9!important;text-decoration:none;transition:border-color .15s ease,background .15s ease}
+.dls-journey-step:hover{border-color:#829d8a;background:#293a3e}
+.dls-journey-no{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#35434a;color:#d3c18f;font-size:10px;font-weight:850}
+.dls-journey-name{color:#edf2ef;font-size:12px;font-weight:800;line-height:1.4}
+.dls-journey-step small{color:#aebbb4;font-size:10px;line-height:1.4}
+.dls-journey-step em{margin-top:auto;color:#929f99;font-size:10px;font-style:normal;font-weight:750}
+.dls-journey-step.is-current{border-color:#b99a5c;background:#353326;box-shadow:inset 0 0 0 1px rgba(201,170,105,.18)}
+.dls-journey-step.is-current .dls-journey-no{background:#8a7449;color:#fff8e9}
+.dls-journey-step.is-current em{color:#f0d7a0}
+.dls-journey-step.is-done{border-color:#4e735b;background:#20362a}
+.dls-journey-step.is-done .dls-journey-no{background:#3c6849;color:#edf7ee}
+.dls-journey-step.is-done em{color:#9dd4a8}
+.dls-journey-step.is-parallel{border-color:#796a49;background:#302e25}.dls-journey-step.is-parallel .dls-journey-no{background:#78643e;color:#fff6e4}.dls-journey-step.is-parallel em{color:#ead29b}
+.dls-cycle-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.dls-cycle-grid>div{display:grid;grid-template-columns:25px 1fr;align-items:center;column-gap:8px;row-gap:2px;padding:9px 10px;border:1px solid #414f55;border-radius:9px;background:#202c32}
+.dls-cycle-grid>div>span{grid-row:span 2;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#33463b;color:#d7c48f;font-size:10px;font-weight:800}
+.dls-cycle-grid strong{color:#e6ede8;font-size:11.5px}
+.dls-cycle-grid small{color:#aebbb4;font-size:10px;line-height:1.4}
+.dls-main-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.dls-main-area{display:flex;min-width:0;flex-direction:column;gap:4px;padding:12px;border:1px solid #435159;border-radius:10px;background:#27343a;color:#edf2ef!important;text-decoration:none}
+.dls-main-area:hover{border-color:#82958c;background:#2c3b40}
+.dls-main-area-no{color:#d7c18b;font-size:9px;font-weight:850;letter-spacing:.1em}
+.dls-main-area strong{color:#eef3ef;font-size:13px}
+.dls-main-area small{color:#b6c2bc;font-size:10.5px;line-height:1.5}
+.dls-main-area b{margin-top:4px;color:#d4bf8c;font-size:10.5px}
+.dls-support-tools{margin-top:13px;border:1px solid #3d4b51;border-radius:10px;background:#202b31}
+.dls-support-tools>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;color:#e3eae5;cursor:pointer;list-style:none}
+.dls-support-tools>summary::-webkit-details-marker,.dls-secondary-links>summary::-webkit-details-marker{display:none}
+.dls-support-tools>summary:after{content:"＋";color:#d3bf8e;font-weight:800}
+.dls-support-tools[open]>summary:after{content:"−"}
+.dls-support-tools>summary span{font-size:12px;font-weight:800}
+.dls-support-tools>summary small{color:#aebbb4;font-size:10px}
+.dls-support-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0 10px 10px}
+.dls-support-grid a{display:flex;min-width:0;flex-direction:column;gap:3px;padding:9px;border:1px solid #3e4d53;border-radius:8px;background:#253239;text-decoration:none}
+.dls-support-grid strong{color:#e3ebe5;font-size:11px}
+.dls-support-grid small{color:#aebbb4;font-size:10px;line-height:1.4}
+.dls-resume-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:10px 12px;border-top:1px solid #3d4b50;border-bottom:1px solid #3d4b50}
+.dls-resume-copy{min-width:0;flex:1}
+.dls-resume-copy>strong{display:block;margin-top:3px;color:#e6ede8;font-size:12px}
+.dls-resume-copy>p{margin:3px 0 0;color:#aebbb4;font-size:10.5px;line-height:1.45}
+.dls-resume-button{flex:none;min-height:40px!important;padding:7px 11px!important;font-size:11px!important}
+.dls-resume-button:disabled{opacity:.48}
+.dls-learning-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.dls-learning-stats>div{display:flex;align-items:baseline;gap:5px;min-width:0;padding:7px 9px;border:1px solid #3c4a4f;border-radius:8px;background:#202b31}
+.dls-learning-stats span{color:#aebbb4;font-size:10px}
+.dls-learning-stats strong{color:#e8eee9;font-size:16px;font-variant-numeric:tabular-nums}
+.dls-learning-stats small{color:#9eaaa3;font-size:9px}
+.dls-primary-steps{display:flex;gap:6px;flex-wrap:wrap}
+.dls-primary-steps a{display:inline-flex;align-items:center;gap:5px}
+.dls-primary-steps a b{color:#c9ad75;font-size:10px}
+.dls-secondary-links{margin:7px 0 13px;border:1px solid #46545a;border-radius:9px;background:#202b31}
+.dls-secondary-links>summary{padding:8px 11px;color:#d4dfd8;font-size:11px;font-weight:750;cursor:pointer}
+.dls-secondary-links>div{display:flex;flex-wrap:wrap;gap:7px;padding:0 10px 10px}
+.dls-secondary-links a{padding:6px 9px;border:1px solid #46545a;border-radius:7px;background:#27343a;color:#cbd8d0!important;font-size:10px;text-decoration:none}
+.dls-section-lead{margin:8px 0 10px;color:#d4dfd8!important;font-size:13px;line-height:1.6}
+.dls-section-sequence{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0 13px;padding:9px 11px;border:1px solid #45544e;border-radius:9px;background:#202e29}
+.dls-section-sequence span{color:#dce8df;font-size:11px;font-weight:750}
+.dls-section-sequence i{color:#b99d62;font-size:11px;font-style:normal}
+@media(min-width:1450px){
+ .dls-path-home{padding:22px 26px!important}
+ .dls-path-top{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+ .dls-journey-step{min-height:122px;padding:12px}
+ .dls-journey-name{font-size:13px}
+}
+@media(min-width:901px) and (max-width:1199px){
+ .dls-path-top{grid-template-columns:1fr 1fr}
+ .dls-journey-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dls-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .dls-path-top{grid-template-columns:1fr}
+ .dls-journey-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dls-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dls-cycle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:720px) and (max-width:820px) and (orientation:portrait){
+ .dls-path-home{padding:13px!important}
+ .dls-path-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .dls-current-card,.dls-priority-card{padding:11px}
+ .dls-current-card h3{font-size:18px!important}
+ .dls-priority-copy h3{font-size:15px!important}
+ .dls-priority-copy p{font-size:11px!important}
+ .dls-priority-button{width:100%;font-size:11px!important}
+ .dls-journey-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dls-journey-step{min-height:104px;padding:8px}
+ .dls-journey-name{font-size:11px}
+ .dls-journey-step small{font-size:9px}
+ .dls-cycle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dls-main-areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dls-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dls-resume-panel{align-items:flex-start}
+ .dls-resume-button{max-width:160px;white-space:normal}
+ .dls-learning-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dls-learning-stats>div{flex-wrap:wrap;gap:2px 4px}
+}
+@media(min-width:980px) and (max-width:1220px) and (orientation:landscape){
+ .dls-path-home{padding:14px 17px!important}
+ .dls-path-top{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px}
+ .dls-current-card,.dls-priority-card{padding:11px 13px}
+ .dls-journey-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .dls-journey-step{min-height:108px;padding:8px}
+ .dls-journey-name{font-size:11px}
+ .dls-journey-step small{font-size:9px}
+ .dls-support-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .dls-main-areas{gap:7px}
+}
+@media(max-width:600px){
+ .dls-path-home{padding:13px!important}
+ .dls-path-heading h2{font-size:20px!important}
+ .dls-path-top{grid-template-columns:1fr}
+ .dls-current-card,.dls-priority-card{padding:12px}
+ .dls-journey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dls-cycle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dls-main-areas{grid-template-columns:1fr}
+ .dls-support-tools>summary{align-items:flex-start;flex-direction:column;gap:3px}
+ .dls-support-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dls-resume-panel{align-items:stretch;flex-direction:column}
+ .dls-resume-button{width:100%;max-width:none}
+ .dls-learning-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
 <header class="hero">
@@ -1360,9 +1516,9 @@ th,td { padding:8px 10px; }
 
 <nav class="nav primary-nav" aria-label="メインメニュー">
  <a href="#home-dashboard" data-nav="home">ホーム</a>
- <a href="#overview" data-nav="prep">受験準備</a>
+ <a href="#overview" data-nav="prep">取得ルート</a>
  <a href="#academic-core" data-nav="study">学科</a>
- <a href="#rms-study" data-nav="materials">教材</a>
+ <a href="#rms-study" data-nav="materials">教材・分析</a>
  <a href="#skill-core" data-nav="skills">技能</a>
  <a href="#settings" data-nav="settings">設定</a>
 </nav>
@@ -1375,46 +1531,89 @@ th,td { padding:8px 10px; }
 
 
 <main id="main-content" tabindex="-1">
-<section class="home-dashboard v6-home" id="home-dashboard" aria-labelledby="homeTitle">
- <div class="home-heading-v6">
-  <div class="eyebrow">YOUR STUDY DESK / DLS 6.6.1</div>
-  <h2 id="homeTitle">今日の学習を、ここから始める。</h2>
-  <p>迷わず学習を始め、間違いを理解し、次の課題につなげるためのホームです。</p>
- </div>
- <div class="home-main-v6">
-  <div class="home-next-v6">
-   <div class="home-next-copy">
-    <span class="home-kicker">CONTINUE YOUR STUDY</span>
-    <strong>前回の続きから再開</strong>
-    <span id="homeResumeStatus" class="resume-line" aria-live="polite">保存された途中学習はありません。</span>
+<section class="home-dashboard v6-home dls-path-home" id="home-dashboard" aria-labelledby="homeTitle">
+ <header class="dls-path-heading">
+  <div class="dls-path-eyebrow">DLS STUDY PATH / HOME</div>
+  <h2 id="homeTitle">合格までの道筋と、今日の一歩。</h2>
+  <p>最初に現在地を確認し、今日やることを一つ決めます。教材を探し回る必要はありません。</p>
+ </header>
+
+ <div class="dls-path-top">
+  <section class="dls-current-card" aria-labelledby="dlsCurrentStageTitle">
+   <div class="dls-current-top"><span>YOUR CURRENT STAGE</span><span id="dlsCurrentStageNumber">STAGE 01 / 06</span></div>
+   <h3 id="dlsCurrentStageTitle">仮免学科</h3>
+   <p id="dlsCurrentStageDescription">要点を理解し、問題演習と模試で仮免学科の合格水準を目指します。</p>
+   <div class="dls-route-meter" aria-label="免許取得ルートの進捗">
+    <div class="dls-route-meter-top"><strong>取得ルートの進捗</strong><span id="dlsRouteProgressLabel">0 / 6 段階完了</span></div>
+    <div class="dls-route-meter-track"><i id="dlsRouteProgress"></i></div>
    </div>
-   <button class="btn home-primary" id="homeResumeBtn" onclick="dlsResumeLatest()" disabled>続きから再開 <span aria-hidden="true">→</span></button>
-   <div class="home-other-resume" id="homeOtherResume" hidden><span>もう一方の保存済み学習</span><button type="button" class="btn secondary" id="homeResumeOtherBtn" onclick="dlsResumeOther()">別の学習を再開</button></div>
-   <span class="small home-session-note">解答位置・回答内容は端末内に自動保存されます。クラウド同期は設定から有効にできます。</span>
+   <p class="dls-route-note">進捗は「取得ロードマップ」のチェック状況から判定します。合格・予約・講習が終わったらチェックを更新してください。</p>
+  </section>
+
+  <section class="dls-priority-card" id="dlsDailyBoard" aria-labelledby="dlsDailyTitle">
+   <div class="dls-priority-top"><span>TODAY'S PRIORITY</span><b>最優先の一つ</b></div>
+   <div class="dls-priority-copy">
+    <h3 id="dlsDailyTitle">仮免学科の第1周を始める</h3>
+    <p id="dlsDailyReason">全293問を解き、正誤だけでなく解説まで確認します。</p>
+    <div class="dls-priority-meta" id="dlsDailyMeta">0 / 5 周完了</div>
+   </div>
+   <button class="btn dls-priority-button" id="dlsDailyCta" type="button" onclick="dlsStartRecommended()">この学習を始める →</button>
+   <span class="dls-priority-foot">学習履歴とロードマップの進捗に応じて、次の行動が切り替わります。</span>
+  </section>
+ </div>
+
+ <section class="dls-journey-section" aria-labelledby="dlsJourneyTitle">
+  <div class="dls-section-heading">
+   <div><span class="dls-section-kicker">THE ROAD TO LICENSE</span><h3 id="dlsJourneyTitle">免許取得までの6段階</h3></div>
+   <a href="#konosu-roadmap">詳細ロードマップを見る →</a>
   </div>
-  <div class="home-stats-v6" aria-label="学習実績">
-   <div class="home-stat"><span>累計受験・演習</span><strong id="homeAttempts">0</strong><small>回</small></div>
-   <div class="home-stat"><span>累計解答</span><strong id="homeAnswered">0</strong><small>問</small></div>
-   <div class="home-stat"><span>全体正答率</span><strong id="homeAccuracy">--</strong><small>%</small></div>
-   <div class="home-stat"><span>誤答ノート</span><strong id="homeWrongCount">0</strong><small>問</small></div>
+  <div class="dls-journey-grid" id="dlsJourney" aria-label="免許取得の進行状況">
+   <a class="dls-journey-step is-current" href="#academic-core"><span class="dls-journey-no">01</span><span class="dls-journey-name">仮免学科</span><small>理解・演習・模試</small><em>今ここ</em></a>
+   <a class="dls-journey-step" href="#skill-core"><span class="dls-journey-no">02</span><span class="dls-journey-name">仮免技能</span><small>場内課題・実車評価</small><em>これから</em></a>
+   <a class="dls-journey-step" href="#road"><span class="dls-journey-no">03</span><span class="dls-journey-name">路上練習</span><small>法定5日以上</small><em>これから</em></a>
+   <a class="dls-journey-step" href="#academic-core"><span class="dls-journey-no">04</span><span class="dls-journey-name">本免学科</span><small>全範囲・危険予測</small><em>これから</em></a>
+   <a class="dls-journey-step" href="#skill-core"><span class="dls-journey-no">05</span><span class="dls-journey-name">本免技能</span><small>路上・場内課題</small><em>これから</em></a>
+   <a class="dls-journey-step" href="#lesson-guidance"><span class="dls-journey-no">06</span><span class="dls-journey-name">講習・免許交付</span><small>証明書・交付手続き</small><em>これから</em></a>
   </div>
- </div>
- <div class="dls-daily-board" id="dlsDailyBoard" aria-live="polite">
-  <div class="dls-daily-board-copy"><span class="dls-kicker">YOUR NEXT BEST STEP</span><strong id="dlsDailyTitle">今日のおすすめ学習</strong><p id="dlsDailyReason">学習履歴に合わせて、次に取り組む内容を表示します。</p><div class="dls-daily-meta" id="dlsDailyMeta">仮免・本免の進捗を確認中</div></div>
-  <button class="btn dls-daily-cta" id="dlsDailyCta" type="button" onclick="dlsStartRecommended()">おすすめを始める →</button>
- </div>
- <div class="home-shortcuts-v6" aria-label="学習メニュー">
-  <a class="home-shortcut" href="#pquiz"><span class="shortcut-icon">01</span><span><strong>仮免学科</strong><small>50問・30分の模試と分野別演習</small></span><span class="shortcut-arrow">→</span></a>
-  <a class="home-shortcut" href="#mquiz"><span class="shortcut-icon">02</span><span><strong>本免学科</strong><small>95問・50分の模試と危険予測</small></span><span class="shortcut-arrow">→</span></a>
-  <a class="home-shortcut" href="#rms-study"><span class="shortcut-icon">03</span><span><strong>教材センター</strong><small>RMS問題・標識・標示を解く</small></span><span class="shortcut-arrow">→</span></a>
-  <a class="home-shortcut" href="#coverage-audit"><span class="shortcut-icon">04</span><span><strong>学習診断</strong><small>35細目のカバレッジと弱点を確認</small></span><span class="shortcut-arrow">→</span></a>
-  <a class="home-shortcut" href="#skill-plan"><span class="shortcut-icon">05</span><span><strong>技能合格プラン</strong><small>仮免・本免技能の練習順と受験GO基準</small></span><span class="shortcut-arrow">→</span></a>
- </div>
- <div class="home-bottom home-bottom-v6">
-  <div class="home-focus"><span class="focus-number">01</span><div><strong>理解する</strong><small>要点ノートでルール・例外を整理</small></div></div>
-  <div class="home-focus"><span class="focus-number">02</span><div><strong>解いて定着</strong><small>分野別・細目別・誤答を反復</small></div></div>
-  <div class="home-focus"><span class="focus-number">03</span><div><strong>本番で確認</strong><small>時間制限付き模試で合格水準を確認</small></div></div>
- </div>
+ </section>
+
+ <section class="dls-study-cycle" aria-label="学科学習の基本サイクル">
+  <div class="dls-section-heading"><div><span class="dls-section-kicker">HOW TO STUDY</span><h3>学科は、この順番で進める</h3></div></div>
+  <div class="dls-cycle-grid">
+   <div><span>01</span><strong>理解する</strong><small>要点ノートでルール・例外をつかむ</small></div>
+   <div><span>02</span><strong>解いて定着</strong><small>分野別演習・5周回で反復する</small></div>
+   <div><span>03</span><strong>弱点を直す</strong><small>誤答理由と苦手細目を確認する</small></div>
+   <div><span>04</span><strong>本番で測る</strong><small>未見問題・模試で合格水準を確認する</small></div>
+  </div>
+ </section>
+
+ <section class="dls-main-areas" aria-label="主要な学習エリア">
+  <a href="#academic-core" class="dls-main-area"><span class="dls-main-area-no">01 / LEARN</span><strong>学科を進める</strong><small>要点・仮免・本免・弱点復習を一つの流れで学ぶ</small><b>学科エリアへ →</b></a>
+  <a href="#skill-core" class="dls-main-area"><span class="dls-main-area-no">02 / PRACTICE</span><strong>技能を進める</strong><small>仮免の場内、本免の路上・場内、実車練習を確認する</small><b>技能エリアへ →</b></a>
+  <a href="#admin" class="dls-main-area"><span class="dls-main-area-no">03 / PREPARE</span><strong>受験を準備する</strong><small>予約・費用・持参物・試験当日の確認をまとめる</small><b>受験準備へ →</b></a>
+ </section>
+
+ <details class="dls-support-tools">
+  <summary><span>分析・補助教材を開く</span><small>RMS教材、35細目診断、学習戦略、成績・履歴など</small></summary>
+  <div class="dls-support-grid">
+   <a href="#rms-study"><strong>RMS教材センター</strong><small>標識・標示・危険予測などの補助演習</small></a>
+   <a href="#coverage-audit"><strong>35細目診断</strong><small>出題範囲の網羅性と分野別の定着度</small></a>
+   <a href="#study"><strong>学習戦略・成績</strong><small>演習履歴と弱点を振り返る</small></a>
+   <a href="#sources"><strong>公式出典・更新履歴</strong><small>教材の根拠と更新内容を確認する</small></a>
+  </div>
+ </details>
+
+ <section class="dls-resume-panel" aria-label="途中学習の再開">
+  <div class="dls-resume-copy"><span class="dls-section-kicker">SAVED SESSION</span><strong>途中の学習を再開する</strong><p id="homeResumeStatus" aria-live="polite">保存された途中学習はありません。</p><div class="home-other-resume" id="homeOtherResume" hidden><span>もう一方の保存済み学習</span><button type="button" class="btn secondary" id="homeResumeOtherBtn" onclick="dlsResumeOther()">別の学習を再開</button></div></div>
+  <button class="btn secondary dls-resume-button" id="homeResumeBtn" onclick="dlsResumeLatest()" disabled>途中学習はありません</button>
+ </section>
+
+ <section class="dls-learning-stats" aria-label="学習記録">
+  <div><span>完了した演習</span><strong id="homeAttempts">0</strong><small>回</small></div>
+  <div><span>累計解答</span><strong id="homeAnswered">0</strong><small>問</small></div>
+  <div><span>全体正答率</span><strong id="homeAccuracy">--</strong><small>%</small></div>
+  <div><span>誤答ノート</span><strong id="homeWrongCount">0</strong><small>問</small></div>
+ </section>
 </section>
 
 <section class="panel" id="overview">
@@ -1458,8 +1657,8 @@ th,td { padding:8px 10px; }
   <article class="kon-stage"><div class="kon-stage-num">STAGE 2</div><div><h3>鴻巣で仮免学科・適性試験</h3><p class="kon-cost">手数料合計 5,800円</p><div class="kon-stage-body"><ul><li>学科はオンライン予約。希望日の3日前まで。ただし土日祝を除いて数える。現在は予約可能日が3日後から約1か月先まで表示される。</li><li>予約メールの番号を当日提示。予約は受験する本人が行い、二重予約しない。</li><li>受付は平日8:30〜9:15。祝日・休日・12/29〜1/3を除く。</li><li>申請2,950円＋車両使用料1,750円＋仮免許交付1,100円。キャッシュレス決済を準備。</li></ul><strong>持参：</strong>予約番号、住民票（本籍記載・個人番号なし・コピー不可）、申請写真3枚（6か月以内・3×2.4cm）、本人確認書類、在留カード等（該当者）、眼鏡等、黒色ボールペン。</div><label class="kon-check"><input type="checkbox" data-konosu-check="pBooking"><span>仮免学科を本人名義でオンライン予約し、予約番号を受信した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="pPass"><span>仮免学科に合格した。</span></label></div><div class="kon-duration">試験日 1日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage2" aria-label="第3段階の受験日"></div></div></article>
   <article class="kon-stage"><div class="kon-stage-num">STAGE 3</div><div><h3>鴻巣で仮免技能</h3><p>日程は技能試験予約の空き次第 / 場内実技</p><div class="kon-stage-body"><ul><li>学科合格後、技能試験は別途受験日指定・予約が必要。技能試験係へ平日9:00〜11:00または13:00〜15:00に電話・対面で確認。</li><li>AT試験車の有無・当日の集合場所・持参物・再試験費用は予約時に確認。</li><li>安全確認、発進停止、交差点、進路変更、狭路・方向変換等は試験実施要領に従う。旧来の教習所課題を本免ATの標準課題と混同しない。</li></ul><strong>持参：</strong>受験票・本人確認書類等、県警から指定された書類、眼鏡等、黒色ボールペン。学科受験時の提出物や必要書類は予約時にも再確認。</div><label class="kon-check"><input type="checkbox" data-konosu-check="pSkillBooking"><span>仮免技能の日程を指定してもらった。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="pSkillPass"><span>仮免技能に合格し、有効な仮免許証を受け取った。</span></label></div><div class="kon-duration">予約待ち＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage3" aria-label="第4段階の受験日"></div></div></article>
   <article class="kon-stage"><div class="kon-stage-num">STAGE 4</div><div><h3>仮免取得後の路上練習</h3><p>法定最低 5日以上 / 本免技能試験の前3か月以内</p><div class="kon-stage-body"><ul><li>仮免許証を携帯し、練習車の前後に「仮免許練習中」標識を見やすく表示。</li><li>同乗指導者は、練習車を運転できる第一種免許を通算3年以上（免許停止期間を除く）保有する人、または当該車種の第二種免許を受けた人など法定資格を満たす必要がある。</li><li>高速道路・自動車専用道路・交通の頻繁な道路では練習不可。練習以外の目的で運転しない。</li><li>各練習日を路上練習申告書に記録。法令上の最低日数は5日。1日あたりの時間は県警ページで数値指定されていないため、教材推奨時間を法定条件と誤認しない。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="road5"><span>路上練習5日以上を行い、申告書を記入した。</span></label></div></div><div class="kon-duration">5日以上・1〜3週目安<div class="kon-date">開始日 <input type="date" data-konosu-date="stage4" aria-label="第5段階の開始日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 5</div><div><h3>本免学科の独学</h3><p>推奨 10〜21日 / 路上練習と並行可能</p><div class="kon-stage-body"><ul><li>文章問題90問と危険予測イラスト5場面の形式で練習。</li><li>採点上、イラスト問題は各場面3つの判断すべて正解で2点。部分点はない。</li><li>交通状況判断・標識・数字・例外規定を重点的に復習。</li><li>受験GO目標は未見模試95/100以上を3回連続（教材独自基準）。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="mAcademic"><span>本免の未見模試95点以上を3回連続で達成した。</span></label></div></div><div class="kon-duration">10〜21日（推奨）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage5" aria-label="第6段階の目標日"></div></div></article>
-  <article class="kon-stage"><div class="kon-stage-num">STAGE 6</div><div><h3>本免AT技能の実車対策・受験日指定</h3><p>推奨 2〜6時限以上から診断で調整 / 予約待ちは変動</p><div class="kon-stage-body"><ul><li>路上：信号・一時停止、右左折、横断歩道、路端停車・発進、車線変更、障害物回避、歩行者・自転車への対応。</li><li>場内：現行の普通AT試験で指定される方向変換または縦列駐車等。課題は受験時の県警案内を優先。</li><li>指導者に試験官役を依頼し、合図の時期・確認順・停止位置・進路選択・危険行為の有無を評価してもらう。最初に診断を受け、弱点だけのポイント教習から始める。</li><li><strong>合格日交付を目指す場合：</strong>本免技能試験の前に特定教習を予約・修了し、普通一種に使える終了証明書の正式名称・有効期限・提出方法を確認しておく（詳細は「技能講習・特定教習ガイド」）。</li><li>技能試験予約は技能試験係へ電話・対面。平日9:00〜11:00、13:00〜15:00。</li></ul><strong>持参：</strong>有効な仮免許証、路上練習申告書、本人確認書類、写真2枚（6か月以内・3×2.4cm）、住民票関係書類、眼鏡等、黒色ボールペン。取消処分歴等に該当する場合は追加書類。</div><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillReady"><span>指導者が路上・場内の両方で本免技能の受験水準と評価した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillBooking"><span>本免技能の受験日を指定してもらった。</span></label></div><div class="kon-duration">練習＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage6" aria-label="第7段階の受験日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 5</div><div><h3>本免学科の独学</h3><p>推奨 10〜21日 / 路上練習と並行可能</p><div class="kon-stage-body"><ul><li>文章問題90問と危険予測イラスト5場面の形式で練習。</li><li>採点上、イラスト問題は各場面3つの判断すべて正解で2点。部分点はない。</li><li>交通状況判断・標識・数字・例外規定を重点的に復習。</li><li>受験GO目標は未見模試95/100以上を3回連続（教材独自基準）。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="mAcademic"><span>本免の未見模試95点以上を3回連続で達成した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mTheoryBooking_v1"><span>本免学科試験を予約し、受験日を確認した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mTheoryPass_v1"><span>本免学科試験に合格した。</span></label></div></div><div class="kon-duration">10〜21日（推奨）<div class="kon-date">目標日 <input type="date" data-konosu-date="stage5" aria-label="第6段階の目標日"></div></div></article>
+  <article class="kon-stage"><div class="kon-stage-num">STAGE 6</div><div><h3>本免AT技能の実車対策・受験日指定</h3><p>推奨 2〜6時限以上から診断で調整 / 予約待ちは変動</p><div class="kon-stage-body"><ul><li>路上：信号・一時停止、右左折、横断歩道、路端停車・発進、車線変更、障害物回避、歩行者・自転車への対応。</li><li>場内：現行の普通AT試験で指定される方向変換または縦列駐車等。課題は受験時の県警案内を優先。</li><li>指導者に試験官役を依頼し、合図の時期・確認順・停止位置・進路選択・危険行為の有無を評価してもらう。最初に診断を受け、弱点だけのポイント教習から始める。</li><li><strong>合格日交付を目指す場合：</strong>本免技能試験の前に特定教習を予約・修了し、普通一種に使える終了証明書の正式名称・有効期限・提出方法を確認しておく（詳細は「技能講習・特定教習ガイド」）。</li><li>技能試験予約は技能試験係へ電話・対面。平日9:00〜11:00、13:00〜15:00。</li></ul><strong>持参：</strong>有効な仮免許証、路上練習申告書、本人確認書類、写真2枚（6か月以内・3×2.4cm）、住民票関係書類、眼鏡等、黒色ボールペン。取消処分歴等に該当する場合は追加書類。</div><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillReady"><span>指導者が路上・場内の両方で本免技能の受験水準と評価した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillBooking"><span>本免技能の受験日を指定してもらった。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="mSkillPass_v1"><span>本免技能試験に合格した。</span></label></div><div class="kon-duration">練習＋試験日<div class="kon-date">受験日 <input type="date" data-konosu-date="stage6" aria-label="第7段階の受験日"></div></div></article>
   <article class="kon-stage"><div class="kon-stage-num">STAGE 7</div><div><h3>本免技能合格後の講習確認・免許交付</h3><p class="kon-cost">事前特定教習：18,600円（太陽グループ公開額）</p><div class="kon-stage-body"><ul><li>通常ルート：技能合格後、対象者は普通車講習12,200円＋応急救護処置講習5,550円を修了。埼玉県警は、必要な講習を受けていない場合は講習受講の通知後に免許証を交付すると案内。</li><li>事前ルート：特定教習は原則として本免技能試験前に修了し、指定教習課程の終了証明書を免許申請時に提出できれば、合格日交付を目指せる。証明書は講習修了から1年以内のものが必要。受講順序は教習所と県警へ事前確認。</li><li>太陽グループは普通一種特定教習を1日8時限・18,600円（応急救護免除者13,500円）と掲載。受講条件・受講時期・証明書一式の正式名称は予約時に確認。</li><li>事前教習を受ければ即日交付が保証されるわけではない。受験資格、適性、必要書類、証明書の確認、交付事務・窓口処理など全条件が整った場合の目標ルート。</li></ul><label class="kon-check"><input type="checkbox" data-konosu-check="courseDone"><span>取得時講習または有効な特定教習を修了し、証明書を保管した。</span></label><label class="kon-check"><input type="checkbox" data-konosu-check="licenseIssued"><span>免許証／マイナ免許証の交付を受けた。</span></label></div></div><div class="kon-duration">事前教習1日または合格後講習<div class="kon-date">予定日 <input type="date" data-konosu-date="stage7" aria-label="第8段階の予定日"></div></div></article>
  </div>
  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="kon-button" type="button" onclick="konosuPlanExport()">ロードマップを書き出す</button><button class="kon-button secondary" type="button" onclick="konosuPlanPrint()">印刷・PDF保存</button><span class="kon-small">進捗・目標日は同じSupabaseアカウントで他端末に同期されます。</span></div>
@@ -1511,10 +1710,13 @@ th,td { padding:8px 10px; }
 <section class="panel" id="academic-core">
  <div class="eyebrow">ACADEMIC MASTER / 2026 LAW SET</div>
  <h2>学科対策・出題範囲照合エリア</h2>
- <nav class="section-nav" aria-label="学科メニュー">
-  <a href="#coverage-audit">35細目診断</a><a href="#knowledge-master">要点ノート</a><a href="#study">学習戦略</a><a href="#pquiz">仮免学科</a><a href="#mquiz">本免学科</a>
+ <nav class="section-nav dls-primary-steps" aria-label="学科の学習順">
+  <a href="#knowledge-master"><b>01</b> 要点を理解</a><a href="#pquiz"><b>02</b> 仮免学科</a><a href="#mquiz"><b>03</b> 本免学科</a><a href="#study"><b>04</b> 弱点・成績</a>
  </nav>
- <p>学科を最優先にするため、問題演習だけでなく、出題基準・重要ルール・分野別演習・誤答の定着を一体化しました。模試の章別配分は警察庁の学科試験出題基準に合わせています。問題は教材用のオリジナル設問で、実際の非公開試験問題ではありません。細目別に問題IDを割り当て、分類根拠を記録しています。警察庁の問題作成上の留意事項では、作成問題の漢字すべてに振り仮名を付ける取扱いです。本教材は全漢字へのルビ付けは引き続き未完了です。</p>
+ <details class="dls-secondary-links"><summary>診断・補助ツールを開く</summary><div><a href="#coverage-audit">35細目診断</a></div></details>
+ <p class="dls-section-lead">初めて学ぶときは、まず要点を理解し、仮免学科の演習へ進みます。仮免合格後は本免全範囲へ。模試と誤答復習は、理解度を確かめるために使います。</p>
+ <div class="dls-section-sequence"><span>理解</span><i>→</i><span>仮免演習</span><i>→</i><span>本免演習</span><i>→</i><span>弱点・模試</span></div>
+ <div class="alert info"><strong>教材上の注意：</strong>問題は公式出題基準に沿ったオリジナル練習問題です。実際の非公開試験問題ではありません。全漢字への振り仮名付けは未完了です。</div>
  <div class="dls-academic-hub" id="dlsAcademicHub">
   <div class="dls-hub-heading"><span class="dls-kicker">LEARNING FLOW</span><strong>理解 → 演習 → 診断 → 弱点補強</strong><small>いま必要な学習へ、ここから直接移動できます。</small></div>
   <div class="dls-hub-grid">
@@ -1783,7 +1985,8 @@ th,td { padding:8px 10px; }
  <div class="eyebrow">PRACTICAL SKILL / TWO EXAM STAGES</div>
  <h2>技能試験センター</h2>
  <p class="lead">仮免の場内技能から、本免の路上・場内技能までを一つの流れで管理します。ここでは「試験で求められる課題」と「合格に向けた練習方法」を分けて整理します。</p>
- <nav class="section-nav skill-local-nav" aria-label="技能メニュー"><a href="#lesson-guidance">技能講習・特定教習</a><a href="#skill-plan">最短合格プラン</a><a href="#pskill">仮免・場内技能</a><a href="#mskill">本免・路上＋場内技能</a><a href="#road">路上練習・5日ログ</a></nav>
+ <nav class="section-nav skill-local-nav dls-primary-steps" aria-label="技能の準備順"><a href="#skill-plan"><b>01</b> 練習計画・診断</a><a href="#pskill"><b>02</b> 仮免・場内</a><a href="#road"><b>03</b> 路上5日ログ</a><a href="#mskill"><b>04</b> 本免・路上</a></nav>
+ <details class="dls-secondary-links"><summary>講習・特定教習の情報を開く</summary><div><a href="#lesson-guidance">技能講習・特定教習ガイド</a></div></details>
  <div class="skill-route-grid">
   <a class="skill-route-card provisional" href="#pskill"><span class="skill-tag">STAGE 1 / PROVISIONAL</span><strong>仮免技能・場内</strong><span>発進停止、交差点、S字・屈折、坂道、踏切、障害物</span><b>課題と練習チェックを見る →</b></a>
   <a class="skill-route-card main" href="#mskill"><span class="skill-tag">STAGE 2 / ORDINARY AT</span><strong>本免技能・普通AT</strong><span>路上走行、右左折、横断歩道、路端停車、方向変換・縦列</span><b>路上課題と採点対策を見る →</b></a>
@@ -2796,7 +2999,7 @@ window.addEventListener('online',()=>{if(licenseCloudUser)licensePullAndMerge().
  dates.forEach(el=>el.addEventListener('change',()=>put('konosuPlanDates',el.dataset.konosuDate,el.value)));
  window.konosuPlanRefresh=refresh;
  window.konosuPlanExport=function(){
-  const payload={version:'6.5.0',exportedAt:new Date().toISOString(),checks:store.konosuPlanChecks||{},dates:store.konosuPlanDates||{},roadDates:store.roadDates||{},roadDone:store.roadDone||{}};
+  const payload={version:'6.6.1',exportedAt:new Date().toISOString(),checks:store.konosuPlanChecks||{},dates:store.konosuPlanDates||{},roadDates:store.roadDates||{},roadDone:store.roadDone||{}};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='konosu-roadmap-progress.json';a.click();URL.revokeObjectURL(url);
  };
  window.konosuPlanPrint=function(){window.print()};
@@ -2980,36 +3183,134 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
  }
 
  let recommendedMode='p-round';
+ let recommendedTarget='';
+ function routeSnapshot(){
+  const c=(store&&store.konosuPlanChecks)||{};
+  const licenseIssued=!!c.licenseIssued;
+  const courseDone=!!c.courseDone||licenseIssued;
+  const mSkillPass=!!c.mSkillPass_v1||courseDone;
+  const mSkillBooking=!!c.mSkillBooking||mSkillPass;
+  const mSkillReady=!!c.mSkillReady||mSkillBooking;
+  const mTheoryPass=!!c.mTheoryPass_v1||mSkillReady;
+  const mTheoryBooking=!!c.mTheoryBooking_v1||mTheoryPass;
+  const mAcademic=!!c.mAcademic||mTheoryBooking;
+  const road5=!!c.road5||mSkillReady;
+  const pSkillPass=!!c.pSkillPass||road5;
+  const pSkillBooking=!!c.pSkillBooking||pSkillPass;
+  const pPass=!!c.pPass||pSkillBooking;
+  const pBooking=!!c.pBooking||pPass;
+  const pAcademic=!!c.pAcademic||pBooking;
+  return {raw:c,licenseIssued,courseDone,mSkillPass,mSkillBooking,mSkillReady,mTheoryPass,mTheoryBooking,mAcademic,road5,pSkillPass,pSkillBooking,pPass,pBooking,pAcademic};
+ }
+ const routeStages=[
+  {id:'p-theory',name:'仮免学科',desc:'要点を理解し、全問演習と模試で合格水準を確認する。',href:'#academic-core'},
+  {id:'p-skill',name:'仮免技能',desc:'場内課題を理解し、実車練習と指導者評価を受ける。',href:'#skill-core'},
+  {id:'road',name:'路上練習',desc:'本免学科の準備と並行し、指導者の条件を満たして5日以上を記録する。',href:'#road'},
+  {id:'m-theory',name:'本免学科',desc:'全範囲と危険予測を学び、模試・本試験へ進む。',href:'#academic-core'},
+  {id:'m-skill',name:'本免技能',desc:'路上・場内の課題を実車で評価し、試験に備える。',href:'#skill-core'},
+  {id:'delivery',name:'講習・免許交付',desc:'必要な講習・証明書を確認し、免許交付を受ける。',href:'#lesson-guidance'}
+ ];
+ function routeStageState(s){
+  return [
+   s.pPass,
+   s.pSkillPass,
+   s.road5,
+   s.mTheoryPass,
+   s.mSkillPass,
+   s.licenseIssued
+  ];
+ }
+ function renderJourney(){
+  const s=routeSnapshot(),states=routeStageState(s),done=states.filter(Boolean).length;
+  const active=Math.max(0,states.findIndex(v=>!v));
+  const current=routeStages[active]||routeStages[5];
+  const parallelPrep=s.pSkillPass&&!s.road5&&!s.mTheoryPass;
+  const number=$('dlsCurrentStageNumber'),title=$('dlsCurrentStageTitle'),description=$('dlsCurrentStageDescription');
+  const progress=$('dlsRouteProgress'),label=$('dlsRouteProgressLabel'),journey=$('dlsJourney');
+  if(number)number.textContent=s.licenseIssued?'COMPLETE / 06':parallelPrep?'STAGE 03 + 04 / 06':'STAGE '+String(active+1).padStart(2,'0')+' / 06';
+  if(title)title.textContent=s.licenseIssued?'免許取得が完了しました':parallelPrep?'本免受験の準備':current.name;
+  if(description)description.textContent=s.licenseIssued?'取得までの6段階が完了しました。記録と証明書を保管し、必要な公式更新だけ確認してください。':parallelPrep?'路上練習5日以上の記録と、本免学科の学習・模試を並行して進めます。':current.desc;
+  if(progress)progress.style.width=Math.round(done/6*100)+'%';
+  if(label)label.textContent=done+' / 6 段階完了';
+  if(journey){
+   journey.innerHTML=routeStages.map((item,i)=>{
+    const status=states[i]?'done':parallelPrep&&i===3?'parallel':i===active?'current':'upcoming';
+    const statusText=states[i]?'完了':parallelPrep&&i===3?'並行して進める':i===active?'今ここ':'これから';
+    return '<a class="dls-journey-step is-'+status+'" href="'+item.href+'" aria-current="'+(i===active?'step':'false')+'"><span class="dls-journey-no">'+String(i+1).padStart(2,'0')+'</span><span class="dls-journey-name">'+item.name+'</span><small>'+item.desc+'</small><em>'+statusText+'</em></a>';
+   }).join('');
+  }
+ }
+ function navRecommendation(target,title,reason,meta){
+  return {mode:'navigate',target,kind:'手順確認',title,reason,meta,actionLabel:'このステップを確認する →'};
+ }
  function chooseRecommendation(){
   const state=typeof dlsValidResumeSessions==='function'?dlsValidResumeSessions():{latest:null};
   if(state.latest){
-   return {mode:state.latest,kind:state.latest==='rms'?'RMS教材':'学科演習の続き',title:state.latest==='rms'?'保存したRMS教材を再開':'保存した学科演習を再開',reason:state.latest==='rms'?'前回の続きから再開できます。回答と進捗は保存されています。':'前回の学習位置と回答を保存しています。続きから再開できます。',meta:'途中保存あり'};
+   return {mode:state.latest,kind:state.latest==='rms'?'RMS教材':'学科演習の続き',title:state.latest==='rms'?'保存したRMS教材を再開':'保存した学科演習を再開',reason:state.latest==='rms'?'前回の続きから再開できます。回答と現在位置は保存されています。':'前回の学習位置・回答・残り時間を保存しています。続きから再開できます。',meta:'途中保存あり',actionLabel:'続きから再開 →'};
   }
+  const s=routeSnapshot(),c=s.raw;
   const pRounds=typeof getRoundCount==='function'?getRoundCount('p-round'):0;
   const mRounds=typeof getRoundCount==='function'?getRoundCount('m-round'):0;
   const pMocks=modeRecords('p-mock'),mMocks=modeRecords('m-mock');
   const passRun=(arr,threshold)=>arr.slice(-3).length===3&&arr.slice(-3).every(x=>Number(x.points)>=threshold);
-  if(pRounds<5)return {mode:'p-round',kind:'仮免学科',title:'仮免の第'+(pRounds+1)+'周を進める',reason:'全293問を一巡しながら、正誤と解説を確認します。まずは仮免の知識を安定させましょう。',meta:pRounds+' / 5周 完了・残り'+(5-pRounds)+'周'};
-  if(!passRun(pMocks,45))return {mode:pMocks.length>=2?'p-weak':'p-mock',kind:'仮免学科',title:pMocks.length>=2?'仮免の苦手分野を補強':'仮免の本番模試で確認',reason:pMocks.length>=2?'5周後の模試結果から、正答が安定しない分野を優先して復習します。':'仮免の本番形式50問で、時間配分と合格水準を確認します。',meta:pMocks.length+' 回の模試記録'};
-  if(mRounds<5)return {mode:'m-round',kind:'本免学科',title:'本免の第'+(mRounds+1)+'周を始める',reason:'仮免の基礎を本免全範囲へ広げます。551問を通じて例外・応用を定着させます。',meta:mRounds+' / 5周 完了・残り'+(5-mRounds)+'周'};
-  if(!passRun(mMocks,90))return {mode:mMocks.length>=2?'m-weak':'m-mock',kind:'本免学科',title:mMocks.length>=2?'本免の弱点を重点復習':'本免の本番模試で仕上げ',reason:mMocks.length>=2?'模試の解答履歴から、正答率が低い分野に戻ります。':'文章問題と危険予測を含む95問で、合格水準を確認します。',meta:mMocks.length+' 回の模試記録'};
-  const wrong=(store.wrongs||[]).length;
-  return {mode:wrong?'wrong':'m-unseen',kind:wrong?'弱点復習':'未見問題診断',title:wrong?'誤答ノートで最後の確認':'未見問題で応用力を確認',reason:wrong?'間違えた問題を解き直し、理由まで説明できるか確認します。':'見たことのない表現でも、ルールを使って判断できるか確かめます。',meta:wrong?wrong+' 問の誤答が保存されています':'5周回と模試を完了'};
+  if(s.licenseIssued){
+   return navRecommendation('sources','免許取得が完了しました','取得記録・証明書を保管し、必要な公式情報だけ確認しましょう。','全6段階完了');
+  }
+  if(!s.pPass){
+   const ready=!!c.pAcademic||passRun(pMocks,47);
+   if(!ready){
+    if(pRounds<5)return {mode:'p-round',kind:'仮免学科',title:'仮免学科の第'+(pRounds+1)+'周を進める',reason:'全293問を一巡し、正誤だけでなく解説まで確認します。まずは出題範囲の土台を作ります。',meta:pRounds+' / 5 周完了・残り '+(5-pRounds)+' 周',actionLabel:'第'+(pRounds+1)+'周を始める →'};
+    if(!passRun(pMocks,47))return {mode:pMocks.length?'p-weak':'p-mock',kind:'仮免学科',title:pMocks.length?'仮免学科の苦手分野を補強する':'仮免学科の本番模試で確認する',reason:pMocks.length?'模試の結果から正答が安定しない分野に戻り、誤答理由を確認します。':'50問・30分の本番形式で、時間配分と合格水準を確認します。',meta:pMocks.length+' 回の模試記録',actionLabel:pMocks.length?'弱点を復習する →':'仮免模試を始める →'};
+    return navRecommendation('konosu-roadmap','仮免学科の受験準備を確認する','未見模試の基準に到達しています。ロードマップでGO基準を確認し、予約・受験日を決めましょう。','未見模試 47 / 50 以上を直近3回');
+   }
+   if(!s.pBooking)return navRecommendation('konosu-roadmap','仮免学科の予約を進める','学習の準備基準を満たしました。次は受験予約と当日の必要書類を確認します。','次の段階：仮免学科試験');
+   return navRecommendation('admin','仮免学科の受験当日準備を確認する','予約番号、受付時間、持参物、費用を確認して試験に備えます。','予約済み・合格チェック待ち');
+  }
+  if(!s.pSkillPass){
+   if(!s.pSkillBooking)return navRecommendation('skill-plan','仮免技能の実車診断と練習計画を立てる','学科合格後は場内技能へ進みます。最初に実車診断を受け、S字・屈折・発進停止などの弱点を確認します。','仮免許取得後の技能準備');
+   return navRecommendation('pskill','仮免技能の課題と試験準備を確認する','試験日が決まったら、場内課題・安全確認・当日の手順を整理します。','技能試験の予約済み');
+  }
+  if(!s.mTheoryPass){
+   const ready=!!c.mAcademic||passRun(mMocks,95);
+   if(!ready){
+    if(mRounds<5)return {mode:'m-round',kind:'本免学科',title:'本免学科の第'+(mRounds+1)+'周を進める',reason:'本免全範囲551問を通じて、例外・応用・危険予測の土台を作ります。路上練習の手配と並行して進められます。',meta:mRounds+' / 5 周完了・残り '+(5-mRounds)+' 周',actionLabel:'第'+(mRounds+1)+'周を始める →'};
+    if(!passRun(mMocks,95))return {mode:mMocks.length?'m-weak':'m-mock',kind:'本免学科',title:mMocks.length?'本免学科の弱点を重点復習する':'本免学科の本番模試で確認する',reason:mMocks.length?'直近の模試で不安定な分野を復習し、危険予測と例外規定を確認します。':'文章問題90問と危険予測を含む95問の本番形式で実力を測ります。',meta:mMocks.length+' 回の模試記録',actionLabel:mMocks.length?'弱点を復習する →':'本免模試を始める →'};
+    return navRecommendation('konosu-roadmap','本免学科の受験準備を確認する','未見模試の基準に到達しています。ロードマップでGO基準を確認し、予約・受験日を決めましょう。','未見模試 95 / 100 以上を直近3回');
+   }
+   if(!c.mTheoryBooking_v1)return navRecommendation('admin','本免学科試験の予約・受験準備を確認する','模試の準備基準を満たしました。埼玉県警の最新案内で予約方法・受付・必要書類を確認します。路上練習は本免学科の準備と並行できます。','次の段階：本免学科試験');
+   return navRecommendation('admin','本免学科の受験当日準備を確認する','予約済みです。受付時間・必要書類を最終確認します。路上練習5日分は本免技能試験までに完了させます。','予約済み・合格チェック待ち');
+  }
+  if(!s.road5)return navRecommendation('road','路上練習5日分を計画・記録する','本免学科の準備と並行して進める必須ステップです。指導者・練習車両の条件を確認し、実施日を5日以上記録します。','本免路上技能試験の前3か月以内に5日以上');
+  if(!s.mSkillPass){
+   if(!s.mSkillReady)return navRecommendation('skill-plan','本免技能の実車診断を受ける','本免学科合格後は、路上・場内の実車評価で弱点を特定します。動画や判断ドリルだけで技能評価を代替せず、指導者の評価を受けてください。','路上・場内の両方を評価');
+   if(!s.mSkillBooking)return navRecommendation('skill-core','本免技能の受験日と練習内容を確認する','指導者の評価を踏まえて、必要な補習と技能試験の予約を進めます。','実車診断済み');
+   return navRecommendation('mskill','本免技能の路上・場内課題を最終確認する','試験日が決まっています。安全確認、路上課題、方向変換・縦列などの準備内容を確認します。','技能試験の予約済み・合格チェック待ち');
+  }
+  if(!s.courseDone)return navRecommendation('lesson-guidance','取得時講習・特定教習の証明書を確認する','本免技能合格後の講習要件を確認します。事前に特定教習を修了している場合は、証明書の種類と有効期間も確認します。','次の段階：講習要件・証明書');
+  return navRecommendation('konosu-roadmap','免許交付に必要な最終確認をする','講習・証明書の準備ができました。交付窓口の案内と必要書類を確認し、免許取得を完了しましょう。','最終段階：免許交付');
  }
  function renderHomePlan(){
   const box=$('dlsDailyBoard');if(!box)return;
-  const r=chooseRecommendation();recommendedMode=r.mode;
+  const r=chooseRecommendation();recommendedMode=r.mode;recommendedTarget=r.target||'';
   const title=$('dlsDailyTitle'),reason=$('dlsDailyReason'),meta=$('dlsDailyMeta'),btn=$('dlsDailyCta');
   if(title)title.textContent=r.title;
   if(reason)reason.textContent=r.reason;
   if(meta)meta.textContent=r.meta;
-  if(btn)btn.textContent=(r.mode==='main'||r.mode==='rms')?'続きから再開 →':(r.kind+'を始める →');
+  if(btn)btn.textContent=r.actionLabel||((r.mode==='main'||r.mode==='rms')?'続きから再開 →':'学習を始める →');
+ }
+ function openRecommendationTarget(target){
+  const el=$(target);if(!el)return;
+  if(el._dlsFold&&typeof el._dlsFold.set==='function')el._dlsFold.set(true,true);
+  const details=el.closest('details');if(details)details.open=true;
+  window.location.hash=target;
+  setTimeout(()=>{if(typeof el.scrollIntoView==='function')el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});},80);
  }
  window.dlsStartRecommended=function(){
+  if(recommendedTarget){openRecommendationTarget(recommendedTarget);return;}
   if(recommendedMode==='main'||recommendedMode==='rms'){if(typeof dlsResumeKind==='function')dlsResumeKind(recommendedMode);return;}
-  if(recommendedMode==='p-weak'||recommendedMode==='m-weak'){const exam=$('topicExam');if(exam)exam.value=recommendedMode==='p-weak'?'p':'m';if(typeof startWeakDrill==='function')startWeakDrill();return;}if(typeof startQuiz==='function')startQuiz(recommendedMode);
+  if(recommendedMode==='p-weak'||recommendedMode==='m-weak'){const exam=$('topicExam');if(exam)exam.value=recommendedMode==='p-weak'?'p':'m';if(typeof startWeakDrill==='function')startWeakDrill();return;}
+  if(typeof startQuiz==='function')startQuiz(recommendedMode);
  };
-
  function fineLearningMap(){
   const box=$('dlsFineLearningMap');if(!box||typeof FINE_META==='undefined')return;
   const pBank=typeof P_EXAM==='undefined'?[]:P_EXAM,mBank=typeof M==='undefined'?[]:M;
@@ -3079,13 +3380,15 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const sum=$('dlsRoadLogSummary');
   if(sum){const dots=sum.querySelectorAll('.dls-road-dots i');dots.forEach((x,i)=>x.classList.toggle('done',!!road[i]));const label=sum.querySelector('span');if(label)label.textContent=rd>=5?'5日分の記録が完了。日付と申告書の内容を再確認してください。':'記録済み '+rd+' / 5日。法定要件を満たす練習日だけを登録してください。';}
  }
- function refreshAll(){renderHomePlan();refreshRoundCharts();fineLearningMap();renderSkillProgress();enhanceKnowledgeCards();}
+ function refreshAll(){renderJourney();renderHomePlan();refreshRoundCharts();fineLearningMap();renderSkillProgress();enhanceKnowledgeCards();}
  const oldDashboard=typeof renderStudyDashboard==='function'?renderStudyDashboard:null;
  if(oldDashboard){renderStudyDashboard=function(){oldDashboard();refreshAll();};}
  const oldCoverage=typeof renderCoverageAudit==='function'?renderCoverageAudit:null;
  if(oldCoverage){renderCoverageAudit=function(){oldCoverage();fineLearningMap();};}
  document.addEventListener('change',e=>{if(e.target.matches('input[data-key^="ps"],input[data-key^="ms"],input[data-road-done]'))requestAnimationFrame(renderSkillProgress);});
  document.addEventListener('click',e=>{if(e.target.closest('[data-fold-all]'))setTimeout(refreshAll,50);});
+ document.addEventListener('change',e=>{if(e.target.matches('[data-konosu-check]'))setTimeout(refreshAll,80);});
+ setTimeout(refreshAll,250);
  refreshAll();
  if(typeof renderStudyDashboard==='function')renderStudyDashboard();
 })();
