@@ -1114,6 +1114,107 @@ button,.btn,.kon-button,.exam-start-btn,.home-primary,.choice{ -webkit-tap-highl
 #main-content:focus{outline:none}
 @media(max-width:600px){.skip-link{top:8px;left:8px}}
 </style>
+
+<style id="dls-v6.6.1-wide-screen-layout">
+/* DLS v6.6.1: widescreen canvas, compact type scale, consistent spacing. */
+:root { --dls-ui-gap:12px; --dls-ui-radius:13px; }
+html { scroll-padding-top:84px; }
+body { font-size:14px !important; line-height:1.62 !important; }
+.wrap { width:100% !important; max-width:none !important; margin:0 !important; padding:14px clamp(18px,2.1vw,40px) 44px !important; }
+.hero { width:100%; margin:6px 0 12px !important; padding:20px clamp(18px,1.8vw,32px) !important; border-radius:16px !important; }
+.hero h1 { font-size:clamp(25px,1.9vw,32px) !important; line-height:1.25 !important; }
+.hero .lead { max-width:88ch; font-size:14px !important; line-height:1.6 !important; }
+.nav { gap:6px !important; padding-block:7px !important; }
+.nav a { min-height:40px !important; padding:7px 11px !important; font-size:12px !important; }
+.primary-nav { margin-bottom:10px; }
+.panel { width:100%; margin:12px 0 !important; padding:18px clamp(17px,1.35vw,25px) !important; border-radius:14px !important; box-shadow:0 4px 16px rgba(0,0,0,.14) !important; }
+.panel > h2 { margin:0 0 11px !important; font-size:20px !important; line-height:1.34 !important; }
+.panel h3,.card h3 { font-size:15px !important; line-height:1.42 !important; }
+.panel p,.panel li { font-size:14px; line-height:1.6; }
+.panel > p,.panel > .lead,.panel > ul,.panel > ol { max-width:100ch; }
+.panel :is(.small,small,.muted,.caption,.note,.help-text) { font-size:12px; line-height:1.5; }
+.grid { gap:10px !important; }
+.card { padding:12px !important; border-radius:11px !important; }
+.section-nav { gap:7px !important; margin:10px 0 14px !important; padding:8px !important; }
+.section-nav a { min-height:40px !important; padding:7px 11px !important; font-size:12px !important; }
+.btn,.kon-button,.exam-start-btn,.home-primary,.round-btn { min-height:44px !important; padding:9px 13px !important; font-size:13px !important; }
+input,select,textarea { min-height:42px; font-size:14px !important; }
+.home-dashboard { gap:14px !important; margin:14px 0 17px !important; padding:18px clamp(16px,1.5vw,24px) !important; border-radius:16px !important; }
+.home-heading-v6 { padding:2px 0 12px !important; }
+.home-heading-v6 h2 { font-size:22px !important; line-height:1.3 !important; }
+.home-heading-v6 p { font-size:13px !important; line-height:1.55 !important; }
+.home-main-v6 { gap:10px !important; }
+.home-next-v6 { min-height:164px !important; gap:10px !important; padding:17px !important; }
+.home-next-copy strong { font-size:17px !important; }
+.home-next-copy .resume-line { font-size:12px !important; }
+.home-stats-v6 { gap:8px !important; }
+.home-stats-v6 .home-stat { min-height:78px !important; padding:11px 12px !important; }
+.home-stat span { font-size:11px !important; }
+.home-stat strong { font-size:23px !important; line-height:1.2 !important; }
+.home-stat small { font-size:10px !important; }
+.home-shortcuts-v6 { gap:8px !important; margin-top:10px !important; }
+.home-shortcut { min-height:66px !important; gap:8px !important; padding:10px !important; }
+.home-shortcut strong { font-size:12.5px !important; }
+.home-shortcut small { font-size:10.5px !important; }
+.section-fold-tools { gap:8px !important; padding:8px 10px !important; margin:9px 0 13px !important; }
+.section-fold-tools button,.dls-fold-toggle { min-height:40px !important; padding:7px 10px !important; font-size:12px !important; }
+.qhead { font-size:12px !important; }
+.qtext { font-size:16px !important; line-height:1.58 !important; }
+.choice { min-height:50px !important; padding:10px 12px !important; font-size:14px !important; line-height:1.5 !important; }
+.qfeedback,.instant-feedback { padding:11px 12px !important; font-size:13px !important; }
+.review-body,.review-explanation-text { font-size:13px !important; line-height:1.58 !important; }
+.tablewrap { width:100%; max-width:100%; }
+table { font-size:12px; }
+th,td { padding:8px 10px; }
+.dls-fine-map-grid { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)) !important; gap:9px !important; }
+.dls-fine-cell { padding:10px !important; gap:6px !important; }
+.dls-fine-cell-top small,.dls-fine-cell-top em { font-size:10px !important; }
+.dls-fine-cell strong { font-size:12px !important; line-height:1.45 !important; min-height:0 !important; }
+.dls-fine-cell-meta { font-size:10.5px !important; line-height:1.45 !important; }
+.dls-fine-actions { gap:5px !important; }
+.dls-fine-actions button { min-height:36px !important; padding:6px !important; font-size:10px !important; }
+:where(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #dfb457 !important; outline-offset:2px !important; }
+@media (min-width:1500px) {
+ .wrap { padding-inline:clamp(30px,2.25vw,48px) !important; }
+ .home-main-v6 { grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr) !important; }
+}
+@media (min-width:901px) and (max-width:1199px) {
+ .wrap { padding-inline:18px !important; }
+ .panel { padding-inline:18px !important; }
+}
+@media (max-width:900px) {
+ .wrap { padding:12px 16px calc(94px + env(safe-area-inset-bottom)) !important; }
+ .panel { padding:16px !important; }
+ .home-dashboard { padding:16px !important; }
+ .home-main-v6 { grid-template-columns:1fr !important; }
+}
+@media (max-width:600px) {
+ body { font-size:14px !important; line-height:1.58 !important; }
+ .wrap { padding:10px 12px calc(92px + env(safe-area-inset-bottom)) !important; }
+ .hero { padding:15px 14px !important; }
+ .hero h1 { font-size:24px !important; }
+ .hero .lead { font-size:13px !important; }
+ .panel { padding:14px 13px !important; margin:10px 0 !important; }
+ .panel > h2 { font-size:19px !important; }
+ .home-dashboard { padding:14px 12px !important; }
+ .home-heading-v6 h2 { font-size:20px !important; }
+ .home-stats-v6 { gap:7px !important; }
+ .home-stats-v6 .home-stat { min-height:72px !important; padding:9px !important; }
+ .home-stat strong { font-size:21px !important; }
+ .home-shortcuts-v6 { gap:7px !important; }
+ .home-shortcut { min-height:62px !important; padding:9px !important; }
+ .qtext { font-size:15.5px !important; }
+ .choice { min-height:48px !important; padding:9px 10px !important; font-size:14px !important; }
+ input,select,textarea { min-height:44px; font-size:16px !important; }
+ .dls-fine-map-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:7px !important; }
+ .dls-fine-cell { padding:8px !important; }
+}
+@media (max-width:375px) {
+ .wrap { padding-inline:9px !important; }
+ .panel { padding-inline:10px !important; }
+ .dls-fine-map-grid { grid-template-columns:1fr !important; }
+}
+</style>
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
 <header class="hero">
