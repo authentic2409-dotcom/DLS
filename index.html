@@ -1537,6 +1537,16 @@ th,td { padding:8px 10px; }
  .section-fold-tools{gap:7px;flex-wrap:wrap}
  .mobile-dock a{font-size:9px!important;line-height:1.12!important;white-space:normal}
 }
+
+.dls-academic-subsection{margin:22px 0 0;padding:22px 2px 0;border-top:1px solid #e5e0d5}
+.dls-academic-subsection>h3{margin:0 0 12px;color:#2d4938;font-size:clamp(17px,1.7vw,21px)}
+.dls-academic-subsection .rms-section-head h3{margin:0 0 8px;font-size:18px}
+.dls-academic-subsection .section-nav{margin-top:10px}
+.dls-extra-materials{border:1px solid #dedfd3;border-radius:12px;padding:12px 14px;background:#fffdf8}
+.dls-extra-materials>summary{cursor:pointer;display:flex;flex-direction:column;gap:3px;color:#36513d;list-style-position:inside}
+.dls-extra-materials>summary span{font-size:12px;color:#778176}
+.dls-extra-materials-body{padding-top:12px}
+.dls-audit-section{padding-top:18px;margin-top:18px}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
@@ -1748,8 +1758,7 @@ th,td { padding:8px 10px; }
  <nav class="section-nav dls-primary-steps" aria-label="学科の学習順">
   <a href="#knowledge-master"><b>01</b> 要点を理解</a><a href="#pquiz"><b>02</b> 仮免学科</a><a href="#mquiz"><b>03</b> 本免学科</a><a href="#study"><b>04</b> 弱点・成績</a>
  </nav>
- <p class="dls-section-lead">教材の出題範囲・問題数の点検表は、この学習エリア末尾にまとめています。</p>
- <p class="dls-section-lead">初めて学ぶときは、まず要点を理解し、仮免学科の演習へ進みます。仮免合格後は本免全範囲へ。模試と誤答復習は、理解度を確かめるために使います。</p>
+  <p class="dls-section-lead">初めて学ぶときは、まず要点を理解し、仮免学科の演習へ進みます。仮免合格後は本免全範囲へ。模試と誤答復習は、理解度を確かめるために使います。</p>
  <div class="dls-section-sequence"><span>理解</span><i>→</i><span>仮免演習</span><i>→</i><span>本免演習</span><i>→</i><span>弱点・模試</span></div>
  <div class="alert info"><strong>教材上の注意：</strong>問題は公式出題基準に沿ったオリジナル練習問題です。実際の非公開試験問題ではありません。全漢字への振り仮名付けは未完了です。</div>
  <div class="dls-academic-hub" id="dlsAcademicHub">
@@ -1808,9 +1817,9 @@ th,td { padding:8px 10px; }
  <div id="academicProgress" class="grid"><div class="card">模試・演習を解くと分野別の正答率がここに表示されます。</div></div>
  <div class="row"><button class="btn secondary" type="button" onclick="startQuiz('wrong')">誤答ノートを解き直す</button><button class="btn secondary" type="button" onclick="clearWrongNotebook()">誤答ノートをクリア</button><button class="btn secondary" type="button" onclick="renderAcademicProgress()">成績を更新</button></div>
  <p class="small">誤答ノートは自分で消すまで保存されます。学習記録・正答率・模試履歴は端末内およびクラウド同期に保存します。既存の学科問題IDと途中セッションの参照形式は維持しています。仮免の範囲外4問は誤答ノートからも出題されません。新たに追加した本免技能27問は従来16問の後ろに追加し、合計43問です。</p>
-</section>
-<section class="panel dls-phase-subsection" id="study">
- <h2>試験形式と学習の進め方</h2>
+
+<div class="dls-academic-subsection" id="study">
+ <h3>試験形式と学習の進め方</h3>
  <p>公式の出題範囲は警察庁「交通の方法に関する教則」と学科試験出題基準です。このファイルの問題は同教則・出題基準をもとに作成した<strong>オリジナル練習問題</strong>で、実際の非公開試験問題・過去問の転載ではありません。</p>
  <div class="tablewrap"><table><thead><tr><th>試験</th><th>問題構成</th><th>時間</th><th>公式合格基準</th><th>この教材のGO目標</th></tr></thead><tbody>
  <tr><td>仮免学科</td><td>正誤式50問</td><td>30分</td><td>45点以上／50点</td><td>47点以上を3回連続</td></tr>
@@ -1822,10 +1831,10 @@ th,td { padding:8px 10px; }
   <div class="card"><h3>学習順</h3><p>信号・標識 → 歩行者保護 → 交差点 → 速度・車間距離 → 駐停車 → 危険予測 → 車両・高速道路。</p></div>
   <div class="card"><h3>受験判定</h3><p>一度の高得点では受験を決めず、別セットで連続して基準を超える。誤答は必ず解説まで読む。</p></div>
  </div>
-</section>
-<section class="panel dls-phase-subsection" id="knowledge-master">
+</div>
+<div class="dls-academic-subsection" id="knowledge-master">
  <div class="eyebrow">OFFICIAL SYLLABUS / KEY RULES</div>
- <h2>学科要点マスター</h2>
+ <h3>要点を理解する</h3>
  <p>各章の要点を読み、対応する分野別演習で理解を確認する。数字だけでなく、適用条件・例外・優先関係まで説明できる状態を目指す。</p>
  <div class="km-learning-path" aria-label="要点マスターの使い方">
   <div class="km-path-title"><span>HOW TO LEARN</span><strong>読むだけで終わらせず、判断できる知識にする</strong></div>
@@ -1886,14 +1895,61 @@ th,td { padding:8px 10px; }
   <ul><li>自動車の保管場所を確保し、道路を車庫代わりに使用しない。</li><li>自動車の使用者・管理者は、無免許運転や酒気帯び運転をさせないための管理等、法令上の責任を負う。</li></ul>
  </details>
  <div class="alert"><strong>数値・条件の混同を防ぐ：</strong>右左折の合図は約30m前／進路変更は約3秒前／2026年9月1日から一部生活道路等の法定速度30km/h／自転車側方通過の1m・20〜30km/hは警察庁の安全上の目安であって一律の法定数値ではない。</div>
-</section>
-<section class="panel dls-phase-subsection" id="pquiz">
- <h2>仮免学科ドリル</h2>
+</div>
+<div class="dls-academic-subsection" id="pquiz">
+ <h3>仮免学科ドリル</h3>
  <p>本番形式50問・30分。警察庁の出題基準どおり、第1章12問、第4章4問、第5章33問、第6章1問で出題します。各分野の問題バンクから毎回ランダム抽出します。</p>
  <div class="round-card" id="pRoundCard"><div><strong>5周回マスター</strong><span id="pRoundStatus">0 / 5 周回完了</span><small>仮免の出題対象293問を全問演習。全問回答した回だけ周回完了として成績を保存します。</small><div class="round-progress-track"><span id="pRoundBar" style="width:0%"></span></div></div><button class="btn round-btn" onclick="startQuiz('p-round')" id="pRoundBtn">第1周を開始</button></div><div class="row"><button class="btn" onclick="startQuiz('p-mock')">仮免 本番模試50問を開始</button><button class="btn secondary" onclick="startQuiz('p-practice')">仮免 20問演習</button></div><div class="learning-grade-panel" id="pLearningGrades" aria-live="polite"></div>
  <p class="small">選択直後に正誤と解説を表示します。模試・演習の成績は全問回答した場合だけ保存されます。途中終了は成績に加算せず、「中断して保存」した場合は続きから再開できます。</p>
-</section>
-<section class="panel dls-phase-subsection" id="coverage-audit">
+</div>
+<div class="dls-academic-subsection dls-rms-subsection" id="rms-study">
+ <details class="dls-extra-materials"><summary><strong>追加教材：RMS教材センター</strong><span>RMS原本教材、標識、危険予測、反復演習を開く</span></summary><div class="dls-extra-materials-body"><div class="rms-section-head"><div><div class="rms-kicker">RMS EXTERNAL MATERIALS / IN-APP STUDY</div><h3>RMS教材センター</h3><p class="lead">問題を読み、○×で答え、解説を確認して次へ進む。PDFを別画面で開いたり、得点を手入力したりする必要はありません。</p>
+ <div class="alert red" style="margin-top:12px"><strong>2026年9月1日の法定速度改正に関する注意：</strong>RMS旧教材の本免2問（自動車専用道路と一般道路の速度関係、一般道路の普通貨物・大型自動車の一律60km/h）は、現行法の道路条件との照合が完了するまで通常の採点演習から一時除外しています。原本の問題・正答記録は変更せず保存しています。また、旧教材にある60km/hの上限表現は、すべての一般道路の実際の法定速度が60km/hという意味ではありません。</div></div><span class="pill green">仮免優先・鴻巣対策</span></div>
+ <div id="rms-home">
+  <div class="dls-rms-guide" aria-label="RMS教材の使い方">
+   <div class="dls-rms-guide-heading"><span class="dls-kicker">HOW TO USE RMS MATERIALS</span><strong>教材を選ぶ順番</strong></div>
+   <div class="dls-rms-guide-grid"><div><span>01</span><strong>仮免セット</strong><small>まずは出題範囲を一巡</small></div><div><span>02</span><strong>誤答・迷い</strong><small>理由を確認して再挑戦</small></div><div><span>03</span><strong>標識・危険予測</strong><small>図版問題で判断力を補う</small></div></div>
+  </div>
+  <div class="rms-dashboard">
+   <div class="rms-today"><div class="rms-kicker">RECOMMENDED PRACTICE</div><h3>今日の10問</h3><p>仮免7問＋標識3問を基本に、復習期限や誤答を優先して出題します。1回5〜10分を目安に進められます。</p><button class="btn" type="button" onclick="rmsStartDaily()">10問を始める <span aria-hidden="true">→</span></button></div>
+   <div class="rms-metrics">
+    <div class="rms-metric"><strong id="rms-metric-attempted">0</strong><span>学習記録のある単位</span></div>
+    <div class="rms-metric"><strong id="rms-metric-wrong">0</strong><span>間違えた単位</span></div>
+    <div class="rms-metric"><strong id="rms-metric-due">0</strong><span>復習期限</span></div>
+    <div class="rms-metric"><strong id="rms-metric-mastered">0</strong><span>定着済み</span></div>
+   </div>
+  </div>
+  <div class="rms-tabs" role="tablist" aria-label="教材の種類">
+   <button class="rms-tab active" id="rms-tab-p" type="button" onclick="rmsSetTab('p')">仮免 12セット</button>
+   <button class="rms-tab" id="rms-tab-m" type="button" onclick="rmsSetTab('m')">本免 8セット</button>
+   <button class="rms-tab" id="rms-tab-s" type="button" onclick="rmsSetTab('s')">標識・標示 52問</button>
+  </div>
+  <div class="rms-study-panel">
+   <div class="rms-section-head"><div><h3 id="rms-category-title">仮免学科</h3><p class="rms-subtle" id="rms-category-note">仮免：全12セット。各50問の正誤問題に加え、環状交差点の追加10問を別メニューで練習できます。</p></div><span class="rms-subtle" id="rms-category-count">600の採点可能な出題単位</span></div>
+   <div class="rms-round-panel"><div><strong>5周回マスター</strong><span id="rms-round-status">仮免：0 / 5 周回完了</span><small>選択中カテゴリの採点対象問題をすべて出題。各問の正誤と解説を確認しながら繰り返します。</small></div><button class="btn" id="rms-round-btn" type="button" onclick="rmsStartFiveRound()">第1周を開始</button></div><div class="rms-controls" style="margin-top:13px">
+    <label>1回の出題数<select id="rms-count-select" aria-label="1回の出題数"><option value="10">10問・短時間</option><option value="20" selected>20問・標準</option><option value="all">セット全問</option></select></label>
+    <span class="rms-subtle">下のセットカードを押すと、その教材からすぐに出題します。</span>
+   </div>
+   <div class="rms-set-list" id="rms-set-list" aria-label="教材セット一覧"></div>
+   <div class="rms-actions">
+    <button class="btn secondary" type="button" onclick="rmsStartWeak()" id="rms-weak-btn">弱点から復習</button>
+    <button class="btn secondary" type="button" onclick="rmsStartHazardAll()">本免・危険予測40場面（120判断）を通し演習</button>
+    <button class="btn secondary" type="button" onclick="rmsStartRoundabout()">仮免・環状交差点10問</button>
+    <button class="btn secondary" type="button" onclick="rmsStartReference()">本免・環状交差点の参考問題</button>
+   </div>
+   <div class="rms-status-line"><span class="rms-status-dot"></span><span id="rms-learning-state">未着手。まずは仮免の10問から始められます。</span><span id="rms-weak-sub">間違い・迷った・復習期限の問題を優先</span></div>
+   <div class="rms-inline-note">原本PDFの文章・正答・訂正内容・教習項目番号・図版を設問単位で抽出しました。元PDFの誤記や表記は勝手に修正せず、原文を保持しています。採点可能な設問と解答キーのない参考問題は分離しています。</div>
+  </div>
+  <div class="rms-resume" id="rms-resume" hidden><div><strong id="rms-resume-title">保存した演習</strong><span id="rms-resume-sub">途中から再開できます。</span></div><button class="btn" type="button" onclick="rmsResume()">続きから再開</button></div>
+ </div>
+ <div class="rms-player" id="rms-player" hidden>
+  <div class="rms-player-top"><div><strong id="rms-player-title">RMS教材演習</strong><span>回答は自動保存されます</span></div><div style="display:flex;align-items:center;gap:10px"><strong id="rms-player-count">1 / 10</strong><button class="rms-small-btn" type="button" onclick="rmsExit()">中断して保存</button></div></div>
+  <div class="rms-player-progress"><i id="rms-player-bar"></i></div>
+  <div class="rms-player-body" id="rms-player-body"></div>
+ </div>
+ </div></details><p class="rms-disclaimer">学習用の外部教材記録です。RMS原本に訂正文・解説がない問題は、アプリ独自のテーマ別理解補助を表示します。これはRMS公式解説ではありません。問題文・正答・図版の第三者への公開・再配布は、権利者の書面許諾と利用条件を別途確認してください。法令・試験実施基準は最新の警察庁・埼玉県警の案内を優先してください。</p>
+</div>
+<div class="dls-academic-subsection dls-audit-section" id="coverage-audit">
  <div class="eyebrow">OFFICIAL SCOPE MAP / 35 FINE ITEMS</div>
  <details class="dls-audit-details"><summary>教材の出題範囲を点検する（公式35細目）<span>問題数・分類・本番配分の不足を確認</span></summary><div class="dls-audit-body"><h3>35細目のカバレッジ</h3>
  <p>これは暗記用の章ではなく、<strong>教材の品質を点検するためのカバレッジ監査</strong>です。普通免許の公式出題基準にある35細目に問題IDを対応付け、問題が不足している分野や分類の偏りを見つけます。表の「仮免を解く」「本免を解く」から、その細目の問題へ直接進めます。</p>
@@ -1911,7 +1967,12 @@ th,td { padding:8px 10px; }
  <div class="tablewrap"><table id="chapterCoverageTable"><thead><tr><th>章</th><th>仮免バンク</th><th>仮免本番配分</th><th>本免バンク</th><th>本免本番配分</th></tr></thead><tbody><tr><td colspan="5">集計中</td></tr></tbody></table></div>
  <p class="small">本免の模試は文章問題90問に危険予測5問を加える。DLS独自の危険予測図解16場面とRMS教材40場面は、通常演習では別々に扱う。全問の条文単位監査、全漢字への振り仮名、色彩標識画像の網羅は別途残る品質課題。</p>
  <div class="alert"><strong>分類方法：</strong>以前の未分類問題は設問文と解説を読み、教則の章・節に合わせてfineIdを付与した。誤った章に置かれていた踏切・坂道・カーブの一部は第6章へ修正。既存IDは維持しているため、学習履歴の参照を壊さない。</div>
-</div></details></section>
+</div></details></div>
+</section>
+
+
+
+
 <section class="panel skill-core-panel dls-phase-subsection" id="skill-core">
  <div class="eyebrow">PRACTICAL SKILL / TWO EXAM STAGES</div>
  <h2>技能対策の全体像</h2>
@@ -2152,53 +2213,7 @@ th,td { padding:8px 10px; }
   <li><a href="https://www.ai-ra.net/training_plan/normal_two/" target="_blank" rel="noopener">AI-RA：普通二種の講習案内</a>（二種向け。普通一種ATの受験条件・料金としては使用しません）</li>
  </ul><p class="lesson-sources-note">更新・確認日：2026年12月20日。民間教習所の料金・予約枠・特定教習の受付条件は変更されます。申込・受験の直前に必ず掲載元へ再確認してください。鴻巣の現行試験コース配置や走行順路を、民間の東京・大阪向け資料から推定していません。</p></details>
 </section>
-<section class="panel dls-phase-subsection" id="rms-study">
- <div class="rms-section-head"><div><div class="rms-kicker">RMS EXTERNAL MATERIALS / IN-APP STUDY</div><h2>RMS教材センター</h2><p class="lead">問題を読み、○×で答え、解説を確認して次へ進む。PDFを別画面で開いたり、得点を手入力したりする必要はありません。</p>
- <div class="alert red" style="margin-top:12px"><strong>2026年9月1日の法定速度改正に関する注意：</strong>RMS旧教材の本免2問（自動車専用道路と一般道路の速度関係、一般道路の普通貨物・大型自動車の一律60km/h）は、現行法の道路条件との照合が完了するまで通常の採点演習から一時除外しています。原本の問題・正答記録は変更せず保存しています。また、旧教材にある60km/hの上限表現は、すべての一般道路の実際の法定速度が60km/hという意味ではありません。</div></div><span class="pill green">仮免優先・鴻巣対策</span></div>
- <div id="rms-home">
-  <div class="dls-rms-guide" aria-label="RMS教材の使い方">
-   <div class="dls-rms-guide-heading"><span class="dls-kicker">HOW TO USE RMS MATERIALS</span><strong>教材を選ぶ順番</strong></div>
-   <div class="dls-rms-guide-grid"><div><span>01</span><strong>仮免セット</strong><small>まずは出題範囲を一巡</small></div><div><span>02</span><strong>誤答・迷い</strong><small>理由を確認して再挑戦</small></div><div><span>03</span><strong>標識・危険予測</strong><small>図版問題で判断力を補う</small></div></div>
-  </div>
-  <div class="rms-dashboard">
-   <div class="rms-today"><div class="rms-kicker">RECOMMENDED PRACTICE</div><h3>今日の10問</h3><p>仮免7問＋標識3問を基本に、復習期限や誤答を優先して出題します。1回5〜10分を目安に進められます。</p><button class="btn" type="button" onclick="rmsStartDaily()">10問を始める <span aria-hidden="true">→</span></button></div>
-   <div class="rms-metrics">
-    <div class="rms-metric"><strong id="rms-metric-attempted">0</strong><span>学習記録のある単位</span></div>
-    <div class="rms-metric"><strong id="rms-metric-wrong">0</strong><span>間違えた単位</span></div>
-    <div class="rms-metric"><strong id="rms-metric-due">0</strong><span>復習期限</span></div>
-    <div class="rms-metric"><strong id="rms-metric-mastered">0</strong><span>定着済み</span></div>
-   </div>
-  </div>
-  <div class="rms-tabs" role="tablist" aria-label="教材の種類">
-   <button class="rms-tab active" id="rms-tab-p" type="button" onclick="rmsSetTab('p')">仮免 12セット</button>
-   <button class="rms-tab" id="rms-tab-m" type="button" onclick="rmsSetTab('m')">本免 8セット</button>
-   <button class="rms-tab" id="rms-tab-s" type="button" onclick="rmsSetTab('s')">標識・標示 52問</button>
-  </div>
-  <div class="rms-study-panel">
-   <div class="rms-section-head"><div><h3 id="rms-category-title">仮免学科</h3><p class="rms-subtle" id="rms-category-note">仮免：全12セット。各50問の正誤問題に加え、環状交差点の追加10問を別メニューで練習できます。</p></div><span class="rms-subtle" id="rms-category-count">600の採点可能な出題単位</span></div>
-   <div class="rms-round-panel"><div><strong>5周回マスター</strong><span id="rms-round-status">仮免：0 / 5 周回完了</span><small>選択中カテゴリの採点対象問題をすべて出題。各問の正誤と解説を確認しながら繰り返します。</small></div><button class="btn" id="rms-round-btn" type="button" onclick="rmsStartFiveRound()">第1周を開始</button></div><div class="rms-controls" style="margin-top:13px">
-    <label>1回の出題数<select id="rms-count-select" aria-label="1回の出題数"><option value="10">10問・短時間</option><option value="20" selected>20問・標準</option><option value="all">セット全問</option></select></label>
-    <span class="rms-subtle">下のセットカードを押すと、その教材からすぐに出題します。</span>
-   </div>
-   <div class="rms-set-list" id="rms-set-list" aria-label="教材セット一覧"></div>
-   <div class="rms-actions">
-    <button class="btn secondary" type="button" onclick="rmsStartWeak()" id="rms-weak-btn">弱点から復習</button>
-    <button class="btn secondary" type="button" onclick="rmsStartHazardAll()">本免・危険予測40場面（120判断）を通し演習</button>
-    <button class="btn secondary" type="button" onclick="rmsStartRoundabout()">仮免・環状交差点10問</button>
-    <button class="btn secondary" type="button" onclick="rmsStartReference()">本免・環状交差点の参考問題</button>
-   </div>
-   <div class="rms-status-line"><span class="rms-status-dot"></span><span id="rms-learning-state">未着手。まずは仮免の10問から始められます。</span><span id="rms-weak-sub">間違い・迷った・復習期限の問題を優先</span></div>
-   <div class="rms-inline-note">原本PDFの文章・正答・訂正内容・教習項目番号・図版を設問単位で抽出しました。元PDFの誤記や表記は勝手に修正せず、原文を保持しています。採点可能な設問と解答キーのない参考問題は分離しています。</div>
-  </div>
-  <div class="rms-resume" id="rms-resume" hidden><div><strong id="rms-resume-title">保存した演習</strong><span id="rms-resume-sub">途中から再開できます。</span></div><button class="btn" type="button" onclick="rmsResume()">続きから再開</button></div>
- </div>
- <div class="rms-player" id="rms-player" hidden>
-  <div class="rms-player-top"><div><strong id="rms-player-title">RMS教材演習</strong><span>回答は自動保存されます</span></div><div style="display:flex;align-items:center;gap:10px"><strong id="rms-player-count">1 / 10</strong><button class="rms-small-btn" type="button" onclick="rmsExit()">中断して保存</button></div></div>
-  <div class="rms-player-progress"><i id="rms-player-bar"></i></div>
-  <div class="rms-player-body" id="rms-player-body"></div>
- </div>
- <p class="rms-disclaimer">学習用の外部教材記録です。RMS原本に訂正文・解説がない問題は、アプリ独自のテーマ別理解補助を表示します。これはRMS公式解説ではありません。問題文・正答・図版の第三者への公開・再配布は、権利者の書面許諾と利用条件を別途確認してください。法令・試験実施基準は最新の警察庁・埼玉県警の案内を優先してください。</p>
-</section>
+
 </section>
 
 <section class="panel hidden dls-session-panel" id="quiz-panel">
@@ -3220,9 +3235,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   route:['overview'],
   roadmap:['konosu-roadmap'],
   documents:['admin'],
-  provisional:['provisional-phase','academic-core','study','knowledge-master','pquiz','coverage-audit','skill-core','skill-plan','pskill'],
+  provisional:['provisional-phase','academic-core','skill-core','skill-plan','pskill'],
   road:['road'],
-  main:['main-phase','mquiz','mskill','lesson-guidance','rms-study','settings','sources','quiz-panel','result-panel']
+  main:['main-phase','mquiz','mskill','lesson-guidance','settings','sources','quiz-panel','result-panel']
  };
  const all=[...document.querySelectorAll('.primary-nav a[data-nav],.mobile-dock a[data-nav]')];
  const idGroup={};Object.entries(groups).forEach(([key,ids])=>ids.forEach(id=>idGroup[id]=key));
