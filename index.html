@@ -3063,18 +3063,12 @@ async function licenseStartUserSync(user){if(!user||!licenseCloudClient)return;i
 async function licenseHandleSession(session){const user=session&&session.user?session.user:null;if(user){licenseCloudUser=user;licenseSyncRefreshAccount();try{await licenseStartUserSync(user)}catch(e){console.error('[License Sync] initial sync failed',e)}}else{licenseCloudUser=null;licenseCloudReady=false;licenseCloudLastPayload='';licenseCloudRealtime=false;if(licenseCloudChannel&&licenseCloudClient){try{await licenseCloudClient.removeChannel(licenseCloudChannel)}catch(e){}licenseCloudChannel=null}licenseSyncRefreshAccount();licenseSetStatus('未ログイン','この端末には自動保存されています。別端末同期には同じアカウントでログインしてください。','');}}
 async function licenseSyncSignIn(){const button=document.getElementById('licenseSyncSignInButton');if(button?.disabled)return;if(!licenseCloudClient||!licenseCloudClient.auth){licenseSyncMessage('同期ライブラリを読み込めません。通信環境を確認してページを再読み込みしてください。',true);licenseSetStatus('同期ライブラリ未読込','Supabaseの認証ライブラリに接続できません。','error');return}const email=(document.getElementById('licenseSyncEmail')?.value||'').trim(),password=document.getElementById('licenseSyncPassword')?.value||'';if(!email||!password){licenseSyncMessage('メールアドレスとパスワードを入力してください。',true);return}if(button){button.disabled=true;button.textContent='ログインしています…'}licenseSyncMessage('ログインしています。認証サーバーへ接続しています…');let timeoutId=null;try{const authResult=await Promise.race([licenseCloudClient.auth.signInWithPassword({email,password}),new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('ログイン要求が20秒以内に完了しませんでした。通信環境を確認して、もう一度お試しください。')),20000)})]);if(timeoutId)clearTimeout(timeoutId);if(authResult.error)throw new Error(authResult.error.message||'ログインに失敗しました。');const data=authResult.data||{};licenseCloudUser=data.user||data.session?.user||null;if(!licenseCloudUser)throw new Error('認証応答にユーザー情報がありません。メール確認が完了しているか確認してください。');await licenseStartUserSync(licenseCloudUser);licenseSyncMessage('ログインと初回同期が完了しました。',false,true)}catch(e){const message=e?.message||String(e)||'ログイン中に不明なエラーが発生しました。';licenseSyncMessage(message,true);licenseSetStatus('ログインエラー',message,'error')}finally{if(timeoutId)clearTimeout(timeoutId);if(button){button.disabled=false;button.textContent='ログインして同期'}}}
 async function licenseSyncSignOut(){if(!licenseCloudClient)return;const {error}=await licenseCloudClient.auth.signOut();if(error){licenseSyncMessage(error.message,true);return}licenseCloudUser=null;licenseCloudReady=false;licenseCloudRealtime=false;licenseCloudLastPayload='';if(licenseCloudChannel){try{await licenseCloudClient.removeChannel(licenseCloudChannel)}catch(e){}licenseCloudChannel=null}licenseSyncRefreshAccount();licenseSetStatus('未ログイン','ログアウトしました。端末内の学習記録は削除していません。','');licenseSyncMessage('ログアウトしました。端末内の記録は残っています。',false,true)}
-/* Explicitly expose and bind cloud-sync actions; do not rely on inline onclick handlers. */
+/* Expose cloud-sync actions for the independent event controller at the end of the document. */
 window.licenseSyncOpen=licenseSyncOpen;
 window.licenseSyncClose=licenseSyncClose;
 window.licenseSyncSignIn=licenseSyncSignIn;
 window.licenseSyncSignOut=licenseSyncSignOut;
 window.licenseSyncNow=licenseSyncNow;
-function licenseSyncBindButton(id,action){const button=document.getElementById(id);if(!button)return;button.addEventListener('click',event=>{event.preventDefault();try{const result=action();if(result&&typeof result.catch==='function')result.catch(error=>{const message=error?.message||String(error);licenseSyncMessage(message,true);licenseSetStatus('同期エラー',message,'error')})}catch(error){const message=error?.message||String(error);licenseSyncMessage(message,true);licenseSetStatus('同期エラー',message,'error')}})}
-licenseSyncBindButton('licenseSyncOpenButton',licenseSyncOpen);
-licenseSyncBindButton('licenseSyncCloseButton',licenseSyncClose);
-licenseSyncBindButton('licenseSyncSignInButton',licenseSyncSignIn);
-licenseSyncBindButton('licenseSyncSignOutButton',licenseSyncSignOut);
-licenseSyncBindButton('licenseSyncNowButton',licenseSyncNow);
 
 async function licenseSyncNow(){if(!licenseCloudUser){licenseSyncMessage('先にログインしてください。',true);return}try{licenseSetStatus('手動同期中','クラウドの記録を取得しています。','busy');await licensePullAndMerge();if(!licenseCloudRealtime)licenseSetStatus('クラウド保存済み・再読込同期','同期しました。','');licenseSyncMessage('最新の学習記録を同期しました。',false,true)}catch(e){licenseSyncMessage(e.message||String(e),true);licenseSetStatus('同期エラー',e.message||String(e),'error')}}
 
@@ -5019,5 +5013,72 @@ body .grade-history-rate{
   color:#a8d9b4!important;
 }
 </style>
+
+
+<script id="dls-cloud-sync-independent-controls">
+(function(){
+ 'use strict';
+ const byId=id=>document.getElementById(id);
+ function showMessage(message,isError=true){
+  const el=byId('licenseSyncMessage');
+  if(el){el.textContent=message||'';el.className='license-sync-message'+(isError?' error':' ok')}
+  const sub=byId('licenseSyncSubstatus');
+  if(sub&&isError)sub.textContent=message;
+  const dot=byId('licenseSyncDot');
+  if(dot&&isError)dot.className='sync-dot error';
+  const modalStatus=byId('licenseSyncModalStatus');
+  if(modalStatus&&isError)modalStatus.textContent='エラー';
+ }
+ function setExpanded(value){
+  document.querySelectorAll('.sync-open[aria-controls="licenseSyncModal"]').forEach(button=>button.setAttribute('aria-expanded',String(value)));
+ }
+ function openSync(){
+  const modal=byId('licenseSyncModal');
+  if(!modal){showMessage('同期画面が見つかりません。ページを再読み込みしてください。');return}
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  setExpanded(true);
+  const auth=byId('licenseSyncAuthPanel'),account=byId('licenseSyncAccountPanel');
+  if(auth&&account&&typeof window.licenseSyncSignIn!=='function'){
+   showMessage('ログイン処理の読み込みに失敗しています。ページを再読み込みしてください。');
+  }
+  try{modal.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+ }
+ function closeSync(){
+  const modal=byId('licenseSyncModal');
+  if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true')}
+  setExpanded(false);
+ }
+ function invoke(name){
+  const action=window[name];
+  if(typeof action!=='function'){
+   showMessage('同期処理を読み込めていません。ページを再読み込みしてください。');
+   return;
+  }
+  try{
+   const result=action();
+   if(result&&typeof result.then==='function')result.catch(error=>showMessage(error&&error.message?error.message:String(error)));
+  }catch(error){showMessage(error&&error.message?error.message:String(error))}
+ }
+ window.licenseSyncOpen=openSync;
+ window.licenseSyncClose=closeSync;
+ document.addEventListener('click',function(event){
+  const target=event.target;
+  if(!target||typeof target.closest!=='function')return;
+  const button=target.closest('#licenseSyncOpenButton,#licenseSyncCloseButton,#licenseSyncSignInButton,#licenseSyncNowButton,#licenseSyncSignOutButton');
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  event.stopImmediatePropagation();
+  switch(button.id){
+   case 'licenseSyncOpenButton': openSync(); break;
+   case 'licenseSyncCloseButton': closeSync(); break;
+   case 'licenseSyncSignInButton': invoke('licenseSyncSignIn'); break;
+   case 'licenseSyncNowButton': invoke('licenseSyncNow'); break;
+   case 'licenseSyncSignOutButton': invoke('licenseSyncSignOut'); break;
+  }
+ },true);
+})();
+</script>
 
 </body></html>
