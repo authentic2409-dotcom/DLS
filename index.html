@@ -5236,13 +5236,13 @@ body .grade-history-rate{
    stats[fine].attempts++;if(item.ok)stats[fine].correct++;
   }));
   return Object.entries(stats).map(([id,s])=>({id,attempts:s.attempts,accuracy:s.correct/s.attempts}))
-   .filter(s=>s.attempts>=2&&s.accuracy<0.8)
+   .filter(s=>s.attempts>=2&&s.accuracy<0.7)
    .sort((a,b)=>a.accuracy-b.accuracy||b.attempts-a.attempts);
  }
  function weakTopic(bank){
   const stats=topicStats(bank)[0];if(!stats)return {id:null,label:'まだ弱点なし'};
   const meta=typeof FINE_META!=='undefined'?FINE_META.find(f=>f.id===stats.id):null;
-  return {id:stats.id,label:(meta?meta.label:'重点分野')+' '+Math.round(stats.accuracy*100)+'%'};
+  return {id:stats.id,label:(meta?meta.label:'重点分野')+' '+Math.round(stats.accuracy*100)+'%（'+stats.attempts+'問）'};
  }
  function buildDailyQuestions(bank,count){
   const max=Math.max(1,Number(count)||5),pool=bank||[],ledger=getLedger(pool),used=new Set(),picked=[];
