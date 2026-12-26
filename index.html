@@ -5385,6 +5385,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:#315f45}
  --dls-shadow:0 8px 26px rgba(20,42,67,.07);
 }
 html{scroll-padding-top:130px}
+body.dls-workspace-mode #main-content [id]{scroll-margin-top:125px}
 body{background:var(--dls-bg)!important;color:var(--dls-ink)!important;font-size:16px!important;line-height:1.72!important}
 body.dls-workspace-mode .wrap{
  display:grid!important;grid-template-columns:224px minmax(0,1fr)!important;
@@ -5967,9 +5968,17 @@ body.dls-workspace-mode #quiz-panel .timer{color:#173f97!important}
   if(/^lesson-(delivery|special|skill|check)$/.test(key))return ['plan','lesson'];
   return null;
  }
+ function applyHashRoute(key){
+  const route=routeForHash(key);
+  if(!route||document.body.dataset.dlsView==='session')return false;
+  setView(route[0],route[1],false);
+  const target=document.getElementById(key);
+  if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'auto'}));
+  return true;
+ }
  window.addEventListener('hashchange',()=>{
-  const key=location.hash.replace(/^#/,'');const route=routeForHash(key);
-  if(route&&document.body.dataset.dlsView!=='session')setView(route[0],route[1],false);
+  const key=location.hash.replace(/^#/,'');
+  applyHashRoute(key);
  });
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.body.dataset.dlsView==='session'){
@@ -5980,6 +5989,7 @@ body.dls-workspace-mode #quiz-panel .timer{color:#173f97!important}
  const initial=routeForHash(initialKey);
  const startView=initial?initial[0]:'home',startPane=initial?initial[1]:(views.home.defaultPane||'');
  setView(startView,startPane,false);
+ if(initial&&initialKey){const target=document.getElementById(initialKey);if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'auto'}));}
 })();
 </script>
 </body></html>
