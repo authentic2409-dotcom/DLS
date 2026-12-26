@@ -6013,6 +6013,21 @@ body.dls-workspace-mode{
  --dls-warning-bg:#42351f;
  --dls-danger:#f08b8b;
  --dls-danger-bg:#492b31;
+ /* Compatibility aliases: retire inherited legacy color families. */
+ --bg:var(--dls-bg);--paper:var(--dls-surface);--ink:var(--dls-text);--muted:var(--dls-muted);--line:var(--dls-border);
+ --blue:var(--dls-blue-deep);--bluebg:var(--dls-blue-soft);--green:var(--dls-success);--greenbg:var(--dls-success-bg);
+ --red:var(--dls-danger);--redbg:var(--dls-danger-bg);--amber:var(--dls-warning);--amberbg:var(--dls-warning-bg);
+ --dls-gold:var(--dls-warning);--dls-gold-soft:var(--dls-warning-bg);--dls-gold-ink:var(--dls-warning);
+ --dls-green:var(--dls-success);--dls-green-soft:var(--dls-success-bg);--dls-red:var(--dls-danger);--dls-red-soft:var(--dls-danger-bg);
+ --dls-violet:var(--dls-blue);--dls-violet-soft:var(--dls-blue-soft);
+ --dls-pro:var(--dls-blue);--dls-pro-bg:var(--dls-blue-soft);--dls-pro-border:#426c9a;
+ --dls-main:var(--dls-blue);--dls-main-bg:var(--dls-blue-soft);--dls-main-border:#426c9a;
+ --dls-forest:var(--dls-blue-deep);--dls-forest-deep:var(--dls-blue-soft);--dls-forest-soft:var(--dls-blue-soft);
+ --dls-sage:var(--dls-surface-3);--dls-sage-light:var(--dls-blue-soft);--dls-sage-deep:var(--dls-muted);
+ --dls-brass:var(--dls-blue);--dls-brass-light:var(--dls-blue-soft);--dls-paper:var(--dls-surface);
+ --dls-terracotta:var(--dls-warning);--dls-terra:var(--dls-warning);--dls-ivory:var(--dls-surface);
+ --dls-key:var(--dls-blue);--dls-key-underline:#5f8ec9;--dls-key-soft:var(--dls-blue-soft);
+ --dls-sidebar:var(--dls-surface);--dls-sidebar-muted:var(--dls-muted);--dls-line:var(--dls-border);
  background:var(--dls-bg)!important;
  color:var(--dls-text)!important;
  color-scheme:dark!important;
@@ -6047,7 +6062,7 @@ body.dls-workspace-mode #main-content :is(.panel,section.panel,.dls-workspace-he
  box-shadow:0 10px 28px rgba(0,0,0,.22)!important;
 }
 body.dls-workspace-mode #main-content :is(
- .card,.stat,.quizbox,.choice,.home-stat,.home-shortcut,.learning-grade-block,
+ .academic-track-card,.card,.stat,.quizbox,.choice,.home-stat,.home-shortcut,.learning-grade-block,
  .km-number-card,.km-chapter,.km-chapter-map a,.km-path-step,.rms-metric,.rms-set-card,
  .skill-route-card,.settings-note-grid>div,.sync-strip,.grade-history-row,.dls-fine-cell,
  .skill-fast-track article,.skill-practice-grid article,.road-five-plan article,
@@ -6195,6 +6210,19 @@ body.dls-workspace-mode #main-content :is(button:disabled,.btn:disabled,[aria-di
  border-color:#536477!important;
  opacity:1!important;
  filter:none!important;
+}
+
+/* Provisional and main-exam tracks share the same restrained blue identity. */
+body.dls-workspace-mode #main-content :is(.academic-track-card,.academic-track-card.provisional,.academic-track-card.main){
+ background:var(--dls-surface-2)!important;
+ background-image:none!important;
+ color:var(--dls-text)!important;
+ border-color:var(--dls-border)!important;
+}
+body.dls-workspace-mode #main-content .academic-track-card .track-eyebrow{color:var(--dls-blue)!important}
+body.dls-workspace-mode #main-content .dls-key-term{
+ color:var(--dls-blue)!important;
+ text-decoration-color:#5f8ec9!important;
 }
 
 /* Learning and quiz states. Semantic colors stay within small status or feedback areas. */
