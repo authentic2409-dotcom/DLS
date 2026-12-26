@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v7.0.1-effective-contrast';
+const CACHE_NAME = 'license-study-shell-v7.0.2-cohesive-color-system';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
