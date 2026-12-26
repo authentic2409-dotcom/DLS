@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v7.0.3-blue-success-states';
+const CACHE_NAME = 'license-study-shell-v7.0.4-no-residual-green-ui';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
