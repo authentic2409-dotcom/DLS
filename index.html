@@ -5831,7 +5831,7 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
    if(pane==='result')show('#result-panel');else show('#quiz-panel');
   }
   setHeader(view,pane);
-  syncNav(view==='session'?'');
+  syncNav(view==='session'?'':view);
   if(writeHash&&view!=='session'){
    const target=activeTarget(view,pane);
    try{history.replaceState(null,'',target);}catch(_){}
