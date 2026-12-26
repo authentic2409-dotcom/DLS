@@ -1595,7 +1595,7 @@ th,td { padding:8px 10px; }
    <div class="dls-habit-progress"><div><span>今日の学習目標</span><strong id="dlsHabitTodayProgress">0 / 5問</strong></div><div class="dls-habit-track"><i id="dlsHabitTodayBar"></i></div></div>
    <div class="dls-habit-insights" aria-label="今日の学習状態">
     <div><span>復習期限到来</span><strong id="dlsHabitDueCount">0問</strong></div>
-    <div><span>重点分野</span><strong id="dlsHabitWeakTopic">未計測</strong></div>
+    <div><span>重点分野</span><strong id="dlsHabitWeakTopic">未計測</strong><button type="button" class="dls-weak-topic-button" id="dlsWeakTopicButton" hidden>この分野を復習 →</button></div>
     <div><span>今週の解答</span><strong id="dlsHabitWeekQuestions">0問</strong></div>
    </div>
    <div class="dls-habit-action-row"><button class="btn dls-habit-button" id="dlsDailyMissionButton" type="button">今日の5問を始める →</button><button class="btn secondary dls-review-button" id="dlsDueReviewButton" type="button" hidden>期限到来の復習をする →</button><span>復習・苦手分野・未学習を組み合わせた5問</span></div>
@@ -5165,6 +5165,7 @@ body .grade-history-rate{
 .dls-habit-insights strong{font-size:12px;color:#2e5038;line-height:1.4;overflow-wrap:anywhere}
 .dls-review-button{min-height:43px!important;padding:9px 13px!important;font-size:11px!important;background:#f1f0e7!important;border:1px solid #aeb9a4!important;color:#31543a!important;box-shadow:none!important}
 .dls-review-button[hidden]{display:none!important}
+.dls-weak-topic-button{align-self:flex-start;border:0;background:transparent;padding:2px 0;color:#315c3c;font-size:9px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.dls-weak-topic-button[hidden]{display:none!important}
 .dls-habit-day small{font-size:8px;color:#aebbb4;font-style:normal}
 .dls-session-insight{margin:14px 0;padding:14px 15px;border:1px solid #d7dece;border-radius:12px;background:linear-gradient(135deg,#f2f6ed,#fffdf7);color:#2f4935}
 .dls-session-insight-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -5283,6 +5284,7 @@ body .grade-history-rate{
   if(desc)desc.textContent=dailyDone?'今日の5問は完了です。復習期限と苦手分野に合わせた演習を記録しました。':todayQuestions>=5?'今日の5問目標は達成済みです。必要なら期限到来の復習へ進めます。':state.dueCount?'今日は復習期限が来た問題が '+state.dueCount+' 問あります。苦手分野と新しい問題も組み合わせて学習します。':'今日の学習は5問から。苦手分野の補強と、まだ解いていない問題を組み合わせます。';
   const dailyButton=$('dlsDailyMissionButton');if(dailyButton)dailyButton.textContent=dailyDone?'今日の5問をもう一度解く →':todayQuestions>=5?'追加の5問に挑戦する →':'今日の5問を始める →';
   put('dlsHabitDueCount',state.dueCount+'問');put('dlsHabitWeakTopic',state.weakTopic);
+  const weakButton=$('dlsWeakTopicButton');if(weakButton)weakButton.hidden=!state.weakTopicId;
   put('dlsHabitWeekQuestions',weekCounts.reduce((a,b)=>a+b,0)+'問');
   const reviewButton=$('dlsDueReviewButton');if(reviewButton){reviewButton.hidden=state.dueCount===0;reviewButton.textContent='期限到来の復習 '+Math.min(10,state.dueCount)+'問 →';}
   put('dlsHabitWeekCount',String(dates.size?Array.from({length:7},(_,i)=>dates.has(dayKey(shift(today,i-6)))).filter(Boolean).length:0)+' / 7日');
@@ -5298,6 +5300,7 @@ body .grade-history-rate{
   else{const desc=$('dlsHabitDescription');if(desc)desc.textContent='演習機能を読み込めません。ページを再読み込みしてください。';}
  });
  if(reviewButton)reviewButton.addEventListener('click',()=>{const track=activeTrack();if(typeof startQuiz==='function')startQuiz(track==='m'?'m-review':'p-review');});
+ const weakButton=$('dlsWeakTopicButton');if(weakButton)weakButton.addEventListener('click',()=>{const track=activeTrack(),target=weakTopic(bankFor(track));if(target.id&&typeof startFineDrill==='function')startFineDrill(track,target.id);});
  refresh();
 })();
 </script>
