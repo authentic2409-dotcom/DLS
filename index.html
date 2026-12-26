@@ -5698,6 +5698,84 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
 @media(prefers-reduced-motion:reduce){
  body.dls-workspace-mode *,body.dls-workspace-mode *:before,body.dls-workspace-mode *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+/* v7.0.0 home palette alignment: one dark anchor, quiet white study surfaces. */
+body.dls-workspace-mode #home-dashboard.v6-home,
+body.dls-workspace-mode .home-dashboard{
+ background:linear-gradient(128deg,#132b47 0%,#1c4564 72%,#28566c 100%)!important;
+ color:#f4f8fc!important;border:1px solid #31516d!important;
+ box-shadow:0 12px 28px rgba(15,40,67,.14)!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-path-heading h2{color:#fff!important}
+body.dls-workspace-mode #home-dashboard .dls-path-heading p{color:#d9e6f1!important}
+body.dls-workspace-mode #home-dashboard .dls-path-eyebrow{color:#f2c75d!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-main{
+ background:#fff!important;color:#16253b!important;border:1px solid #d9e2ed!important;
+ box-shadow:none!important;border-radius:13px!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-habit-top>span:first-child{color:#4a6582!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-status{
+ background:#eaf0ff!important;color:#214c9e!important;border:1px solid #cbd8ee!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-habit-copy h3{color:#162f4b!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-copy p{color:#52677e!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-progress>div>span{color:#52677e!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-progress strong{color:#183856!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-track{background:#e6edf5!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-track i{background:#2458c6!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-week{
+ background:#102940!important;color:#f5f8fc!important;border:1px solid #37536d!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-habit-week-head strong{color:#fff!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-week-note{color:#cfdae6!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-streak{
+ background:#f2bd45!important;color:#332707!important;border:1px solid #e0ad35!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-habit-streak span,
+body.dls-workspace-mode #home-dashboard .dls-habit-streak strong,
+body.dls-workspace-mode #home-dashboard .dls-habit-streak em{color:#332707!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-day{color:#e3edf6!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-day i{color:#f4f8fc!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-day.is-active i{
+ background:#f2bd45!important;color:#332707!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-habit-insights>div{
+ background:#f6f9fc!important;border:1px solid #d8e2ec!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-habit-insights span{color:#536b83!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-insights strong{color:#193b5c!important}
+body.dls-workspace-mode #home-dashboard .dls-habit-schedule-note{color:#64778b!important}
+body.dls-workspace-mode #home-dashboard .dls-priority-card{
+ background:#fff!important;border:1px solid #d7e1ec!important;color:#16253b!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-priority-card h3,
+body.dls-workspace-mode #home-dashboard .dls-priority-card strong{color:#173653!important}
+body.dls-workspace-mode #home-dashboard .dls-priority-card p{color:#52677e!important}
+body.dls-workspace-mode #home-dashboard .dls-priority-button{
+ background:#2458c6!important;color:#fff!important;border-color:#2458c6!important;
+}
+body.dls-workspace-mode #home-dashboard .dls-habit-action-row>span{color:#64778b!important}
+body.dls-workspace-mode .dls-workspace-header{
+ border-color:#d7e1ec!important;background:rgba(249,251,254,.97)!important;
+ box-shadow:0 5px 16px rgba(19,46,75,.055)!important;
+}
+body.dls-workspace-mode .dls-subnav button:hover{border-color:#9eb4d2!important;background:#f4f7fc!important}
+body.dls-workspace-mode .dls-subnav button[aria-pressed="true"]:hover{
+ background:#2458c6!important;color:#fff!important;
+}
+body.dls-workspace-mode .dls-subnav button:focus-visible{
+ outline:3px solid #d39a19!important;outline-offset:2px!important;
+}
+body.dls-workspace-mode #quiz-panel .qhead{color:#506680!important}
+body.dls-workspace-mode #quiz-panel .progress{background:#e2eaf4!important}
+body.dls-workspace-mode #quiz-panel .progress span{background:#2458c6!important}
+body.dls-workspace-mode #quiz-panel .timer{color:#173f97!important}
+@media(max-width:760px){
+ body.dls-workspace-mode #home-dashboard{padding:16px!important}
+ body.dls-workspace-mode #home-dashboard .dls-habit-insights{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body.dls-workspace-mode #home-dashboard .dls-habit-insights>div{padding:7px 6px!important}
+ body.dls-workspace-mode #home-dashboard .dls-habit-insights strong{font-size:11px!important}
+}
 </style>
 
 <script id="dls-v7-workspace-controller">
