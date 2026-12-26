@@ -1585,6 +1585,23 @@ th,td { padding:8px 10px; }
   <p>最初に現在地を確認し、今日やることを一つ決めます。教材を探し回る必要はありません。</p>
  </header>
 
+ <section class="dls-daily-habit" id="dlsDailyHabit" aria-label="毎日の学習ミッション">
+  <div class="dls-habit-main">
+   <div class="dls-habit-top"><span>DAILY PRACTICE / 5 QUESTIONS</span><span class="dls-habit-status" id="dlsHabitTodayStatus">今日の学習・未記録</span></div>
+   <div class="dls-habit-content">
+    <div class="dls-habit-copy"><h3>毎日5問。小さく続けて、合格に近づく。</h3><p id="dlsHabitDescription">今日の学習は5問から。前に間違えた問題も最大2問まぜて、知識を思い出す練習をします。</p></div>
+    <div class="dls-habit-streak"><span>連続学習</span><div><strong id="dlsHabitStreak">0</strong><em>日</em></div><small id="dlsHabitStreakNote">今日から記録を始めよう</small></div>
+   </div>
+   <div class="dls-habit-progress"><div><span>今日の学習記録</span><strong id="dlsHabitTodayProgress">まだありません</strong></div><div class="dls-habit-track"><i id="dlsHabitTodayBar"></i></div></div>
+   <div class="dls-habit-action-row"><button class="btn dls-habit-button" id="dlsDailyMissionButton" type="button">今日の5問を始める →</button><span>5問のミニ演習・時間制限なし</span></div>
+  </div>
+  <aside class="dls-habit-week" aria-label="直近7日の学習記録">
+   <div class="dls-habit-week-head"><div><span>YOUR LAST 7 DAYS</span><strong>学習リズム</strong></div><b id="dlsHabitWeekCount">0 / 7日</b></div>
+   <div class="dls-habit-week-grid" id="dlsHabitWeekGrid"></div>
+   <p id="dlsHabitWeekNote">まずは今日の5問から始めましょう。</p>
+  </aside>
+ </section>
+
  <div class="dls-path-top">
   <section class="dls-current-card" aria-labelledby="dlsCurrentStageTitle">
    <div class="dls-current-top"><span>YOUR CURRENT STAGE</span><span id="dlsCurrentStageNumber">STAGE 01 / 06</span></div>
@@ -1599,7 +1616,7 @@ th,td { padding:8px 10px; }
   </section>
 
   <section class="dls-priority-card" id="dlsDailyBoard" aria-labelledby="dlsDailyTitle">
-   <div class="dls-priority-top"><span>TODAY'S PRIORITY</span><b>最優先の一つ</b></div>
+   <div class="dls-priority-top"><span>NEXT MILESTONE</span><b>合格ルートの次の段階</b></div>
    <div class="dls-priority-copy">
     <h3 id="dlsDailyTitle">仮免学科の第1周を始める</h3>
     <p id="dlsDailyReason">全293問を解き、正誤だけでなく解説まで確認します。</p>
@@ -2507,7 +2524,7 @@ let current=[], answers={}, cur=0, quizType='', duration=0, timer=null, endAt=0,
 let lastTimerLocalSave=0;
 let studyRoundNo=0;
 function getRoundCount(mode){store.studyRounds=store.studyRounds||{};return Number(store.studyRounds[mode]||0)}
-function isAcademicMode(mode){return ['p-mock','m-mock','p-round','m-round','p-practice','m-practice','p-topic','m-topic','p-weak','m-weak','m-hazard','p-unseen','m-unseen'].includes(mode)}
+function isAcademicMode(mode){return ['p-mock','m-mock','p-round','m-round','p-practice','m-practice','p-topic','m-topic','p-weak','m-weak','m-hazard','p-unseen','m-unseen','p-daily','m-daily'].includes(mode)}
 function isCompletedHistoryRecord(at){
  if(!at||!isAcademicMode(at.mode))return false;
  if(at.completed===true)return true;
@@ -2659,7 +2676,9 @@ function startQuiz(mode){
  clearInterval(timer);quizType=mode;lastKind=mode==='wrong'?'m-practice':mode;answers={};cur=0;submitted=false;revealed={};
  let title='', mins=0;
  studyRoundNo=(mode==='p-round'||mode==='m-round')?getRoundCount(mode)+1:0;
- if(mode==='p-mock'){current=sampleQuota(P_EXAM,P_QUOTA);mins=30;title='仮免学科 本番模試50問';}
+ if(mode==='p-daily'){const ids=new Set(store.wrongs||[]);const weak=shuffle(P_EXAM.filter(q=>ids.has(q.id))).slice(0,2);const used=new Set(weak.map(q=>q.id));current=shuffle([...weak,...shuffle(P_EXAM.filter(q=>!used.has(q.id))).slice(0,5-weak.length)]);title='今日のミニ演習・仮免学科（5問）';}
+ else if(mode==='m-daily'){const ids=new Set(store.wrongs||[]);const weak=shuffle(M.filter(q=>ids.has(q.id))).slice(0,2);const used=new Set(weak.map(q=>q.id));current=shuffle([...weak,...shuffle(M.filter(q=>!used.has(q.id))).slice(0,5-weak.length)]);title='今日のミニ演習・本免学科（5問）';}
+ else if(mode==='p-mock'){current=sampleQuota(P_EXAM,P_QUOTA);mins=30;title='仮免学科 本番模試50問';}
  else if(mode==='p-unseen'){current=shuffle(UNSEEN_P);title='仮免・未見問題 実力診断20問';}
  else if(mode==='m-unseen'){current=shuffle(UNSEEN_M);title='本免・未見問題 実力診断30問';}
  else if(mode==='p-round'){current=shuffle(P_EXAM);title='仮免 5周回マスター・第'+studyRoundNo+'周（'+current.length+'問）';}
@@ -2812,6 +2831,7 @@ function finishQuiz(auto){
   if(isRound){store.studyRounds=store.studyRounds||{};store.studyRounds[quizType]=getRoundCount(quizType)+1;}
  }
  store.activeAttempt=null;markLicenseField('activeAttempt','current');saveStore();
+ if(typeof renderStudyDashboard==='function')renderStudyDashboard();
  const isUnseen=quizType==='p-unseen'||quizType==='m-unseen';
  const pass=isComplete?(quizType==='p-mock'?points>=45:quizType==='m-mock'?points>=90:quizType==='p-unseen'?points>=18:quizType==='m-unseen'?points>=27:null):null;
  const label=!isComplete?'未完了・成績記録なし':pass===null?'演習得点':isUnseen?(pass?'未見診断基準到達':'未見診断基準未達'):(pass?'合格基準クリア':'合格基準未達');
@@ -2819,6 +2839,7 @@ function finishQuiz(auto){
  let h='<div class="stat '+(!isComplete?'incomplete-stat':'')+'"><span class="small">'+(isComplete?'得点':'途中得点')+'</span><div class="resultbig">'+points+' / '+max+'</div><strong>'+label+'</strong><p class="small">'+(auto?'制限時間終了。':'')+scoreNote+'</p></div>';
  if(quizType==='p-mock'||quizType==='m-mock')h+='<div class="mock-result-counts" aria-label="正誤数"><div><span>正しい判断数</span><strong class="count-good">'+unitCorrect+'</strong></div><div><span>誤った判断数</span><strong class="count-bad">'+unitWrong+'</strong></div><div><span>未回答判断数</span><strong>'+unitUnanswered+'</strong></div><p>集計単位：'+unitTotal+'判断'+(quizType==='m-mock'?'（文章問題90問＋危険予測15判断）':'')+'</p></div>';
  if(isComplete&&(quizType==='p-round'||quizType==='m-round'))h+='<div class="completed-round-note">第'+studyRoundNo+'周を完了しました。この回の成績を保存しました。</div>';
+ if(isComplete&&(quizType==='p-daily'||quizType==='m-daily'))h+='<div class="dls-daily-complete"><strong>今日の5問を完了しました。</strong><span>学習記録に追加しました。明日も、また5問から始められます。</span></div>';
  if(!isComplete)h+='<div class="incomplete-note">この結果は今回の確認用です。学習履歴・累計正答率・周回カウントには加算されていません。</div>';
  const isMock=quizType==='p-mock'||quizType==='m-mock'||isUnseen;h+='<h3 style="margin-top:16px">解答・解説</h3>';
  const wrongCount=detail.filter(d=>d.answered&&!d.ok).length,rightCount=detail.filter(d=>d.answered&&d.ok).length,unansweredCount=detail.filter(d=>!d.answered).length;
@@ -3574,7 +3595,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   const sum=$('dlsRoadLogSummary');
   if(sum){const dots=sum.querySelectorAll('.dls-road-dots i');dots.forEach((x,i)=>x.classList.toggle('done',!!road[i]));const label=sum.querySelector('span');if(label)label.textContent=rd>=5?'5日分の記録が完了。日付と申告書の内容を再確認してください。':'記録済み '+rd+' / 5日。法定要件を満たす練習日だけを登録してください。';}
  }
- function refreshAll(){renderJourney();renderHomePlan();refreshRoundCharts();fineLearningMap();renderSkillProgress();enhanceKnowledgeCards();}
+ function refreshAll(){renderJourney();renderHomePlan();refreshRoundCharts();fineLearningMap();renderSkillProgress();enhanceKnowledgeCards();if(typeof window.dlsRefreshDailyHabit==='function')window.dlsRefreshDailyHabit();}
  const oldDashboard=typeof renderStudyDashboard==='function'?renderStudyDashboard:null;
  if(oldDashboard){renderStudyDashboard=function(){oldDashboard();refreshAll();};}
  const oldCoverage=typeof renderCoverageAudit==='function'?renderCoverageAudit:null;
@@ -5082,4 +5103,97 @@ body .grade-history-rate{
 })();
 </script>
 
+<style id="dls-daily-habit-design">
+.dls-daily-habit{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(235px,.75fr);gap:11px;margin:14px 0 0}
+.dls-habit-main,.dls-habit-week{min-width:0;border-radius:14px;padding:16px}
+.dls-habit-main{background:linear-gradient(135deg,#f2ead8,#f8f4e9);border:1px solid #d1c29e;color:#25392f;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.dls-habit-top,.dls-habit-week-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dls-habit-top>span:first-child,.dls-habit-week-head span{font-size:9px;font-weight:850;letter-spacing:.14em;color:#6c694c}
+.dls-habit-status{font-size:10px;font-weight:800;color:#28553c;border:1px solid #c0d3bd;border-radius:99px;background:#e5efe1;padding:4px 8px}
+.dls-habit-content{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:14px;align-items:center;margin:12px 0}
+.dls-habit-copy h3{font-size:clamp(18px,2vw,22px)!important;line-height:1.35!important;color:#20382d!important;margin:0 0 5px!important}
+.dls-habit-copy p{font-size:12px!important;line-height:1.6!important;color:#59634f!important;margin:0!important;max-width:58ch}
+.dls-habit-streak{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:102px;padding:9px 8px;border-radius:11px;background:#233d30;border:1px solid #45604b;color:#f3f0e5;text-align:center}
+.dls-habit-streak>span{font-size:10px;color:#d5c99f;font-weight:750}
+.dls-habit-streak>div{display:flex;align-items:baseline;gap:3px}
+.dls-habit-streak strong{font-size:38px;line-height:1.15;font-weight:850;font-variant-numeric:tabular-nums;color:#fff8e9}
+.dls-habit-streak em{font-size:11px;font-style:normal;color:#e6d7ac}
+.dls-habit-streak small{font-size:9px;color:#c7d2c8;line-height:1.35}
+.dls-habit-progress{padding-top:10px;border-top:1px solid #d8ceb3}
+.dls-habit-progress>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#58614e}
+.dls-habit-progress strong{font-weight:800;color:#2b573b}
+.dls-habit-track{height:7px;margin-top:7px;border-radius:99px;background:#ded8c5;overflow:hidden}
+.dls-habit-track i{display:block;width:0;height:100%;border-radius:99px;background:#39754c;transition:width .25s ease}
+.dls-habit-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dls-habit-button{min-height:43px!important;padding:9px 16px!important;background:#28543b!important;border:1px solid #28543b!important;color:#fffdf4!important;font-size:12px!important;box-shadow:none!important}
+.dls-habit-action-row>span{font-size:10px;color:#6d7058}
+.dls-habit-week{display:flex;flex-direction:column;justify-content:space-between;background:#243238;border:1px solid #4a5b5c;color:#edf2ef}
+.dls-habit-week-head{align-items:flex-end}
+.dls-habit-week-head>div{display:flex;flex-direction:column;gap:3px}
+.dls-habit-week-head span{color:#d4c08e}
+.dls-habit-week-head strong{font-size:15px;color:#f1f3ed}
+.dls-habit-week-head>b{font-size:12px;color:#e5d39e;font-variant-numeric:tabular-nums}
+.dls-habit-week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:13px 0 9px}
+.dls-habit-day{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.dls-habit-day>span{font-size:9px;color:#b9c8c0}
+.dls-habit-day i{display:grid;place-items:center;width:100%;max-width:31px;aspect-ratio:1;border:1px solid #5a6a68;border-radius:8px;background:#2d3c40;color:#889893;font-size:11px;font-style:normal}
+.dls-habit-day.is-active i{background:#315e43;border-color:#6d9c70;color:#f3f8ed}
+.dls-habit-day.is-today i{outline:2px solid #d9bd7d;outline-offset:2px}
+.dls-habit-day.is-active.is-today i{background:#8a7449;border-color:#c4a66c;color:#fff9e9}
+.dls-habit-week>p{margin:0!important;padding-top:9px;border-top:1px solid #435257;color:#c1cbc4!important;font-size:10px!important;line-height:1.5!important}
+.dls-daily-complete{display:flex;flex-direction:column;gap:4px;margin:13px 0;padding:13px 15px;border:1px solid #9dc5a4;border-radius:10px;background:#edf7ed;color:#214b31}
+.dls-daily-complete strong{font-size:14px}
+.dls-daily-complete span{font-size:12px;color:#45664a}
+@media(max-width:760px){.dls-daily-habit{grid-template-columns:1fr}.dls-habit-week{min-height:132px}}
+@media(max-width:430px){.dls-habit-main,.dls-habit-week{padding:13px}.dls-habit-content{grid-template-columns:minmax(0,1fr) 96px;gap:9px}.dls-habit-streak{min-height:92px}.dls-habit-streak strong{font-size:34px}.dls-habit-action-row{align-items:stretch}.dls-habit-button{width:100%}.dls-habit-action-row>span{text-align:center;width:100%}}
+@media(prefers-reduced-motion:reduce){.dls-habit-track i{transition:none}}
+</style>
+<script id="dls-daily-habit-engine">
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const shift=(date,days)=>{const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()+days);return d};
+ const weekdays=['日','月','火','水','木','金','土'];
+ function completedRecords(){
+  if(typeof store==='undefined'||!store||!Array.isArray(store.quizHistory))return [];
+  return store.quizHistory.filter(r=>r&&r.at&&(r.completed===true||(typeof isCompletedHistoryRecord==='function'&&isCompletedHistoryRecord(r))));
+ }
+ function refresh(){
+  const history=completedRecords(),today=new Date(),todayId=dayKey(today),dates=new Set();
+  history.forEach(r=>{const d=new Date(r.at);if(!Number.isNaN(d.getTime()))dates.add(dayKey(d));});
+  const todayRecords=history.filter(r=>{const d=new Date(r.at);return !Number.isNaN(d.getTime())&&dayKey(d)===todayId;});
+  const hasToday=todayRecords.length>0,firstDay=dates.has(todayId)?today:shift(today,-1);
+  let streak=0,cursor=firstDay;while(dates.has(dayKey(cursor))&&streak<4000){streak++;cursor=shift(cursor,-1);}
+  const sorted=[...dates].sort();let best=0,run=0,previous=null;
+  sorted.forEach(key=>{const d=new Date(key+'T12:00:00'),ordinal=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);run=previous!==null&&ordinal===previous+1?run+1:1;best=Math.max(best,run);previous=ordinal;});
+  const dailyDone=todayRecords.some(r=>r.mode==='p-daily'||r.mode==='m-daily');
+  const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+  put('dlsHabitStreak',String(streak));
+  put('dlsHabitStreakNote',hasToday?'今日の学習を記録済み':'最高 '+best+' 日');
+  put('dlsHabitTodayStatus',dailyDone?'今日の5問・達成':hasToday?'今日の学習・記録済み':'今日の学習・未記録');
+  put('dlsHabitTodayProgress',dailyDone?'ミニ演習を完了':hasToday?'学習記録があります':'学習を始めましょう');
+  const bar=$('dlsHabitTodayBar');if(bar)bar.style.width=hasToday?'100%':'0%';
+  const desc=$('dlsHabitDescription');
+  if(desc)desc.textContent=dailyDone?'今日の5問は完了です。過去に間違えた問題も復習できました。明日はまた新しい5問に取り組めます。':hasToday?'今日はすでに学習記録があります。5問のミニ演習を追加して、苦手な問題を確認することもできます。':'今日の学習は5問から。前に間違えた問題も最大2問まぜて、知識を思い出す練習をします。';
+  const button=$('dlsDailyMissionButton');if(button)button.textContent=dailyDone?'もう5問に挑戦する →':hasToday?'今日の5問を追加する →':'今日の5問を始める →';
+  put('dlsHabitWeekCount',String(Array.from({length:7},(_,i)=>dates.has(dayKey(shift(today,i-6)))).filter(Boolean).length)+' / 7日');
+  const grid=$('dlsHabitWeekGrid');
+  if(grid)grid.innerHTML=Array.from({length:7},(_,i)=>{const d=shift(today,i-6),key=dayKey(d),active=dates.has(key),isToday=key===todayId;return '<div class="dls-habit-day'+(active?' is-active':'')+(isToday?' is-today':'')+'" aria-label="'+(d.getMonth()+1)+'月'+d.getDate()+'日 '+(active?'学習済み':'学習記録なし')+'"><span>'+weekdays[d.getDay()]+'</span><i>'+(active?'✓':d.getDate())+'</i></div>';}).join('');
+  const week=$('dlsHabitWeekNote');
+  if(week)week.textContent=hasToday?'今日の学習を記録済み。連続日数は日付が変わると更新されます。':streak?'昨日まで '+streak+' 日連続。今日は短い5問から再開できます。':'学習した日は自動で記録。休んだ日があっても、いつでも再開できます。';
+ }
+ window.dlsRefreshDailyHabit=refresh;
+ const button=$('dlsDailyMissionButton');
+ if(button)button.addEventListener('click',()=>{
+  const c=(typeof store!=='undefined'&&store.konosuPlanChecks)||{};
+  const advanced=!!(c.pPass||c.pBooking||c.pSkillPass||c.pSkillBooking||c.road5||c.mAcademic||c.mTheoryBooking_v1||c.mTheoryPass_v1||c.mSkillReady);
+  const last=completedRecords().slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).find(r=>/^[pm]-(?:round|mock|practice|topic|weak|unseen|daily)$/.test(r.mode));
+  const mode=advanced||(last&&last.mode.startsWith('m-'))?'m-daily':'p-daily';
+  if(typeof startQuiz==='function')startQuiz(mode);
+  else{const desc=$('dlsHabitDescription');if(desc)desc.textContent='演習機能を読み込めません。ページを再読み込みしてください。';}
+ });
+ refresh();
+})();
+</script>
 </body></html>
