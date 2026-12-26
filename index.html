@@ -6734,5 +6734,56 @@ body.dls-workspace-mode #main-content .dls-hub-heading strong,
 body.dls-workspace-mode #main-content .dls-fine-map-head strong{
  color:var(--dls-text)!important;
 }
+
+/* Final sweep for legacy green-tinted secondary panels and labels. */
+body.dls-workspace-mode #main-content :is(
+ .dls-fine-learning-map,.dls-academic-subsection,.home-focus,
+ .home-shortcut,.home-stat,.dls-trend-col,.dls-trend-head,
+ .km-number-board,.km-memory-sequence,.section-fold-tools,
+ .rms-round-panel,.learning-grade-panel,.dls-rms-guide-grid,
+ .dls-skill-progress-item,.dls-road-log-summary,.grade-history-row,
+ .fine-purpose-grid>div,.settings-note-grid>div,.dls-term-popover-close,
+ .dls-session-insight-head,.dls-fine-map-stats,.dls-fine-map-head
+){
+ background:var(--dls-surface-2)!important;
+ background-image:none!important;
+ color:var(--dls-text)!important;
+ border-color:var(--dls-border)!important;
+}
+body.dls-workspace-mode #main-content :is(
+ .dls-map-loading,.dls-phase-head p,.dls-session-insight-head span,
+ .home-heading-v6 p,.home-stat>span,.home-shortcut small,.home-focus small,
+ .dls-daily-board-copy p,.dls-fine-map-head p,.dls-fine-map-stats span,
+ .dls-fine-legend span,.dls-fine-cell-meta,.km-actions-caption,
+ .fine-out-of-scope,.km-path-step small,.km-number-card small,
+ .km-number-note,.km-memory-card p,.km-point-detail,
+ .dls-rms-guide-grid small,.dls-skill-progress-head small,
+ .dls-skill-progress-item small,.dls-road-log-summary>span,
+ .dls-hub-heading small,.kon-small,.kon-date
+){
+ color:var(--dls-muted)!important;
+}
+body.dls-workspace-mode #main-content .dls-term-popover-close{
+ background:var(--dls-surface-3)!important;
+ color:var(--dls-text)!important;
+ border-color:#58718b!important;
+}
+body.dls-workspace-mode #main-content .dls-hub-card .dls-hub-no,
+body.dls-workspace-mode #main-content .km-path-step>span,
+body.dls-workspace-mode #main-content .km-path-step:nth-child(even)>span{
+ background:var(--dls-blue-deep)!important;
+ color:#fff!important;
+ border-color:#83b4ff!important;
+}
+body.dls-workspace-mode #main-content .km-memory-sequence b{
+ background:var(--dls-blue-soft)!important;
+ color:#c9e0ff!important;
+ border-color:#426c9a!important;
+}
+body.dls-workspace-mode #main-content .dls-fold-trigger,
+body.dls-workspace-mode #main-content .dls-settings-shortcut{
+ color:#9fc5ff!important;
+ border-color:#58718b!important;
+}
 </style>
 </body></html>
