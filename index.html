@@ -5239,8 +5239,8 @@ body .grade-history-rate{
  function dueQuestions(bank){
   const ledger=getLedger(bank),now=Date.now(),intervals=[1,3,7,14,30];
   return (bank||[]).filter(q=>ledger.has(q.id)).map(q=>{
-   const x=ledger.get(q.id),days=x.lastOk?intervals[Math.min(Math.max(x.correctStreak-1,0),intervals.length-1)]:1;
-   return {q,dueAt:Date.parse(x.lastAt)+days*DAY,lastAt:Date.parse(x.lastAt),lastOk:x.lastOk};
+   const x=ledger.get(q.id),days=x.lastOk?intervals[Math.min(Math.max(x.correctStreak-1,0),intervals.length-1)]:1,lastAt=Number(x.lastAt);
+   return {q,dueAt:lastAt+days*DAY,lastAt,lastOk:x.lastOk};
   }).filter(x=>Number.isFinite(x.dueAt)&&x.dueAt<=now).sort((a,b)=>a.dueAt-b.dueAt||a.lastAt-b.lastAt).map(x=>x.q);
  }
  function topicStats(bank){
