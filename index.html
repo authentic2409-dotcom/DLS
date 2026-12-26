@@ -5199,10 +5199,14 @@ body .grade-history-rate{
   return advanced||(last&&last.mode.startsWith('m-'))?'m':'p';
  }
  function bankFor(track){return track==='m'?M:P_EXAM;}
+ function recordsForBank(bank){
+  const track=bank===M?'m':'p';
+  return completedRecords().filter(record=>String(record.mode||'').startsWith(track+'-'));
+ }
  function getLedger(bank){
   const idToFine=new Map((bank||[]).map(q=>[q.id,q.fineId||null]));
   const ledger=new Map();
-  completedRecords().slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).forEach(record=>{
+  recordsForBank(bank).slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).forEach(record=>{
    (record.items||[]).forEach(item=>{
     if(!item||!item.id||!idToFine.has(item.id)||item.answered===false||item.type==='hazard'||item.type==='mcq')return;
     const prior=ledger.get(item.id)||{attempts:0,correctStreak:0,lastOk:false,lastAt:null,fineId:null};
@@ -5225,7 +5229,7 @@ body .grade-history-rate{
  }
  function topicStats(bank){
   const idToFine=new Map((bank||[]).map(q=>[q.id,q.fineId||null])),stats={};
-  completedRecords().forEach(record=>(record.items||[]).forEach(item=>{
+  recordsForBank(bank).forEach(record=>(record.items||[]).forEach(item=>{
    if(!item||!item.id||!idToFine.has(item.id)||item.answered===false||item.type==='hazard'||item.type==='mcq')return;
    const fine=idToFine.get(item.id)||item.fineId;if(!fine)return;
    stats[fine]=stats[fine]||{attempts:0,correct:0};
@@ -5243,7 +5247,7 @@ body .grade-history-rate{
  function buildDailyQuestions(bank,count){
   const max=Math.max(1,Number(count)||5),pool=bank||[],ledger=getLedger(pool),used=new Set(),picked=[];
   const bankIds=new Set(pool.map(q=>q.id)),today=dayKey(new Date()),seenToday=new Set();
-  completedRecords().forEach(record=>{
+  recordsForBank(pool).forEach(record=>{
    const at=new Date(record.at);if(Number.isNaN(at.getTime())||dayKey(at)!==today)return;
    (record.items||[]).forEach(item=>{if(item&&bankIds.has(item.id))seenToday.add(item.id);});
   });
