@@ -1598,7 +1598,7 @@ th,td { padding:8px 10px; }
     <div><span>重点分野</span><strong id="dlsHabitWeakTopic">未計測</strong><button type="button" class="dls-weak-topic-button" id="dlsWeakTopicButton" hidden>この分野を復習 →</button></div>
     <div><span>今週の解答</span><strong id="dlsHabitWeekQuestions">0問</strong></div>
    </div>
-   <p class="dls-habit-schedule-note">復習間隔は正誤履歴に合わせて調整。正解が続けば1・3・7・14・30日、不正解は翌日が目安です。</p>
+   <p class="dls-habit-schedule-note">復習期限後の正解で間隔を1・3・7・14・30日と段階的に延長。期限前の正解では間隔を進めず、不正解ならその日から翌日が目安です。</p>
    <div class="dls-habit-action-row"><button class="btn dls-habit-button" id="dlsDailyMissionButton" type="button">今日の5問を始める →</button><button class="btn secondary dls-review-button" id="dlsDueReviewButton" type="button" hidden>期限到来の復習をする →</button><span>復習・苦手分野・未学習を組み合わせた5問</span></div>
   </div>
   <aside class="dls-habit-week" aria-label="直近7日の学習記録">
@@ -5205,15 +5205,31 @@ body .grade-history-rate{
  }
  function getLedger(bank){
   const idToFine=new Map((bank||[]).map(q=>[q.id,q.fineId||null]));
-  const ledger=new Map();
+  const ledger=new Map(),intervals=[1,3,7,14,30];
   recordsForBank(bank).slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).forEach(record=>{
+   const answeredAt=Date.parse(record.at);if(!Number.isFinite(answeredAt))return;
    (record.items||[]).forEach(item=>{
     if(!item||!item.id||!idToFine.has(item.id)||item.answered===false||item.type==='hazard'||item.type==='mcq')return;
     const prior=ledger.get(item.id)||{attempts:0,correctStreak:0,lastOk:false,lastAt:null,fineId:null};
     prior.attempts++;
-    prior.lastOk=!!item.ok;
-    prior.correctStreak=item.ok?prior.correctStreak+1:0;
-    prior.lastAt=record.at;
+    if(prior.lastAt===null){
+     prior.lastOk=!!item.ok;
+     prior.correctStreak=item.ok?1:0;
+     prior.lastAt=answeredAt;
+    }else if(!item.ok){
+     prior.lastOk=false;
+     prior.correctStreak=0;
+     prior.lastAt=answeredAt;
+    }else{
+     const waitDays=prior.lastOk?intervals[Math.min(Math.max(prior.correctStreak-1,0),intervals.length-1)]:1;
+     const nextDueAt=prior.lastAt+waitDays*DAY;
+     if(answeredAt>=nextDueAt){
+      prior.lastOk=true;
+      prior.correctStreak=Math.min(prior.correctStreak+1,intervals.length);
+      prior.lastAt=answeredAt;
+     }
+     // 期限前の正解は間隔を進めず、元の復習期限を維持する。
+    }
     prior.fineId=item.fineId||idToFine.get(item.id)||prior.fineId;
     ledger.set(item.id,prior);
    });
