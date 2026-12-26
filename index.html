@@ -5702,9 +5702,9 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
 <script id="dls-v7-workspace-controller">
 (function(){
  'use strict';
- const $=s=>document.querySelector(s);
- const $=s=>[...document.querySelectorAll(s)];
- const nav=$('.primary-nav'),main=$('#main-content');
+ const one=s=>document.querySelector(s);
+ const all=s=>[...document.querySelectorAll(s)];
+ const nav=one('.primary-nav'),main=one('#main-content');
  if(!nav||!main||document.body.dataset.dlsWorkspaceReady==='1')return;
  document.body.dataset.dlsWorkspaceReady='1';
  document.body.classList.add('dls-workspace-mode');
@@ -5762,8 +5762,8 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
  const quiz=sessionPanel('quiz-panel'),result=sessionPanel('result-panel');
  let currentView='home',currentPane='',returnView='home',returnPane='';
 
- function hide(selector){$(selector).forEach(el=>el.classList.add('dls-app-hidden'))}
- function show(selector){$(selector).forEach(el=>{el.classList.remove('dls-app-hidden');if(el._dlsFold&&typeof el._dlsFold.set==='function')el._dlsFold.set(true,true);})}
+ function hide(selector){all(selector).forEach(el=>el.classList.add('dls-app-hidden'))}
+ function show(selector){all(selector).forEach(el=>{el.classList.remove('dls-app-hidden');if(el._dlsFold&&typeof el._dlsFold.set==='function')el._dlsFold.set(true,true);})}
  function hideAll(){
   rootSelectors.forEach(hide);
   hide('#academic-core>.dls-academic-subsection');
@@ -5779,7 +5779,7 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
   return '#quiz-panel';
  }
  function setHeader(view,pane){
-  const title=$('#dlsWorkspaceTitle'),description=$('#dlsWorkspaceDescription'),subnav=$('#dlsSubnav'),legend=$('#dlsStudyColorLegend');
+  const title=one('#dlsWorkspaceTitle'),description=one('#dlsWorkspaceDescription'),subnav=one('#dlsSubnav'),legend=one('#dlsStudyColorLegend');
   const meta=views[view]||views.home;
   if(title)title.textContent=meta.title;
   if(description)description.textContent=meta.description;
@@ -5852,7 +5852,7 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
   const a=e.target.closest('a[data-dls-view]');if(!a)return;e.preventDefault();
   const view=a.dataset.dlsView;setView(view,views[view]?.defaultPane||'',true);
  });
- const colorLegend=$('#dlsStudyColorLegend');
+ const colorLegend=one('#dlsStudyColorLegend');
  const backMarkup='<div class="dls-session-top"><button type="button" data-dls-session-back>← 学習メニューに戻る</button><strong>集中モード / 学習に集中</strong></div>';
  [quiz,result].forEach(panel=>{
   if(!panel)return;
