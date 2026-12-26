@@ -6466,11 +6466,12 @@ body.dls-workspace-mode #main-content :is(
  .dls-daily-complete,.saitama-route-status,.dls-habit-status,.dls-habit-streak,
  .review-answer-cell.user-right,.dls-fine-cell-top em,.km-point-kind,.km-chapter-badge,
  .rms-chip,.kon-pill,.controller-symbol,.dls-hub-heading,.dls-rms-guide-heading,
- .lesson-hero,.lesson-route-head,.lesson-training-principle,.lesson-independent-note,
- .lesson-flow li:before,.shortcut-icon,.dls-hub-no,.km-path-step>span,
+ .lesson-hero,.lesson-hero-tags span,.lesson-route-head,.lesson-training-principle,.lesson-independent-note,
+ .shortcut-icon,.dls-hub-no,.km-path-step>span,
  .skill-fast-track article>span,.skill-fast-track article .stepno,.stepno,
  .dls-habit-button,.dls-review-button,.dls-weak-topic-button,
- .dls-plan-range,.dls-deadline-count
+ .dls-plan-range,.dls-deadline-count,.dls-habit-day.is-active i,
+ .license-sync-message.ok
 ){
  background:var(--dls-surface-2)!important;
  background-image:none!important;
@@ -6511,16 +6512,18 @@ body.dls-workspace-mode #main-content :is(
  border-top-color:var(--dls-blue)!important;
  color:var(--dls-text)!important;
 }
-body.dls-workspace-mode #main-content :is(
- #pskill>.dls-fold-head h2:before,#pquiz>.dls-fold-head h2:before,
- #mskill>.dls-fold-head h2:before,#mquiz>.dls-fold-head h2:before,
- .panel:not(.dls-path-home)>h2:before
-){
+body.dls-workspace-mode #main-content #pskill>.dls-fold-head h2:before,
+body.dls-workspace-mode #main-content #pquiz>.dls-fold-head h2:before,
+body.dls-workspace-mode #main-content #mskill>.dls-fold-head h2:before,
+body.dls-workspace-mode #main-content #mquiz>.dls-fold-head h2:before,
+body.dls-workspace-mode #main-content .panel:not(.dls-path-home)>h2:before,
+body.dls-workspace-mode #main-content .lesson-flow li:before,
+body.dls-workspace-mode #main-content .km-chapter>ul>.km-point:before{
  background:var(--dls-blue)!important;
 }
 body.dls-workspace-mode #main-content :is(
  #pskill .pill,#pquiz .pill,#mskill .pill,#mquiz .pill,
- #pskill .alert,#pquiz .alert,#mskill .alert,#mquiz .alert
+ #pskill .alert:not(.red),#pquiz .alert:not(.red),#mskill .alert:not(.red),#mquiz .alert:not(.red)
 ){
  background:var(--dls-blue-soft)!important;
  color:#c9e0ff!important;
@@ -6610,6 +6613,29 @@ body.dls-workspace-mode .sync-dot.live{
  box-shadow:0 0 0 3px var(--dls-blue-soft)!important;
 }
 body.dls-workspace-mode #main-content :is(.dls-session-insight,.review-timing,.review-status.neutral){
+ background:var(--dls-blue-soft)!important;
+ color:#c9e0ff!important;
+ border-color:#426c9a!important;
+}
+
+/* Remaining small green status elements and text-only labels from legacy components. */
+body.dls-workspace-mode #main-content :is(
+ .review-explanation-label.review-correct-reason,.review-correct-reason,
+ .grade-history-rate,.mock-result-counts .count-good,
+ .dls-habit-progress strong,.dls-habit-insights strong,
+ .dls-weak-topic-button,.dls-session-insight-grid strong
+){
+ color:#9fc5ff!important;
+}
+body.dls-workspace-mode #main-content .dls-habit-day.is-active i{
+ background:var(--dls-blue-deep)!important;
+ border-color:#83b4ff!important;
+ color:#fff!important;
+}
+body.dls-workspace-mode #main-content .license-sync-message.ok{
+ color:#9fc5ff!important;
+}
+body.dls-workspace-mode #main-content .dls-session-insight{
  background:var(--dls-blue-soft)!important;
  color:#c9e0ff!important;
  border-color:#426c9a!important;
