@@ -5448,6 +5448,7 @@ body.dls-workspace-mode .primary-nav a:focus-visible{outline:3px solid #f2bd45!i
 body.dls-workspace-mode .section-fold-tools{display:none!important}
 body.dls-workspace-mode #main-content{grid-column:2!important;grid-row:2!important;min-width:0!important;margin:0!important}
 body.dls-workspace-mode .foot{grid-column:2!important;grid-row:3!important;margin-top:8px!important;font-size:12px!important;color:#68798c!important}
+body.dls-workspace-mode:not([data-dls-view="settings"]):not([data-dls-view="session"]) .foot{display:none!important}
 body.dls-workspace-mode .mobile-dock{display:none!important}
 body.dls-workspace-mode .dls-app-hidden{display:none!important}
 body.dls-workspace-mode #provisional-phase,
@@ -5724,8 +5725,7 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
    {key:'plan',label:'練習計画',target:'#skill-plan'},
    {key:'provisional',label:'仮免・場内',target:'#pskill'},
    {key:'road',label:'路上5日ログ',target:'#road'},
-   {key:'main',label:'本免技能',target:'#mskill'},
-   {key:'lessons',label:'講習・教習',target:'#lesson-guidance'}
+   {key:'main',label:'本免技能',target:'#mskill'}
   ]},
   plan:{title:'受験計画・手続き',description:'受験ルート、取得までの順番、鴻巣で必要な手続きを用途別に確認します。',defaultPane:'route',panes:[
    {key:'route',label:'受験ルート',target:'#overview'},
@@ -5842,7 +5842,7 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
   if(currentView!=='session'){returnView=currentView;returnPane=currentPane;}
   setView('session',pane,false);
   const target=pane==='result'?result:quiz;
-  target?.scrollIntoView({block:'start',behavior:'instant'});
+  target?.scrollIntoView({block:'start',behavior:'auto'});
  }
  function leaveSession(){
   const nextView=returnView||'home',nextPane=returnPane||views[nextView]?.defaultPane||'';
@@ -5883,8 +5883,14 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
   'road':['skills','road'],'mskill':['skills','main'],'lesson-guidance':['plan','lesson'],
   'settings':['settings','sync'],'sources':['settings','sources']
  };
+ function routeForHash(key){
+  if(hashMap[key])return hashMap[key];
+  if(key.startsWith('km-'))return ['academic','keypoints'];
+  if(/^lesson-(delivery|special|skill|check)$/.test(key))return ['plan','lesson'];
+  return null;
+ }
  window.addEventListener('hashchange',()=>{
-  const key=location.hash.replace(/^#/,'');const route=hashMap[key];
+  const key=location.hash.replace(/^#/,'');const route=routeForHash(key);
   if(route&&document.body.dataset.dlsView!=='session')setView(route[0],route[1],false);
  });
  document.addEventListener('keydown',e=>{
@@ -5893,7 +5899,7 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
   }
  });
  const initialKey=location.hash.replace(/^#/,'');
- const initial=hashMap[initialKey];
+ const initial=routeForHash(initialKey);
  const startView=initial?initial[0]:'home',startPane=initial?initial[1]:(views.home.defaultPane||'');
  setView(startView,startPane,false);
 })();
