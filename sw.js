@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v6.6.8-due-gated-review';
+const CACHE_NAME = 'license-study-shell-v7.0.0-workspace-redesign';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
