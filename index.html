@@ -2635,7 +2635,7 @@ function resumeQuiz(){
 
 
 function renderHazardIllustration(id){
- const colors={road:'#586a78',lane:'#f5e8ad',self:'#167ea0',other:'#e28a46',danger:'#d84f4f',walk:'#f4c84f',bike:'#3e9b70',grass:'#dceadf',side:'#cddadf',sky:'#e9f3f6'};
+ const colors={road:'#586a78',lane:'#f5e8ad',self:'#167ea0',other:'#e28a46',danger:'#d84f4f',walk:'#f4c84f',bike:'#70a7f5',grass:'#dceadf',side:'#cddadf',sky:'#e9f3f6'};
  const car=(x,y,color,label,angle=0)=>`<g transform="translate(${x} ${y}) rotate(${angle} 53 25)"><ellipse cx="53" cy="52" rx="52" ry="7" fill="#203747" opacity=".15"/><rect x="7" y="3" width="92" height="43" rx="12" fill="${color}" stroke="#244253" stroke-width="2"/><rect x="28" y="8" width="48" height="31" rx="7" fill="#d4e7ed" stroke="#244253" stroke-width="1.5"/><path d="M52 8v31" stroke="#8aa7b4" stroke-width="2"/><rect x="0" y="10" width="8" height="12" rx="3" fill="#233642"/><rect x="98" y="10" width="8" height="12" rx="3" fill="#233642"/><rect x="14" y="0" width="15" height="5" rx="2" fill="#263744"/><rect x="77" y="0" width="15" height="5" rx="2" fill="#263744"/><rect x="14" y="44" width="15" height="5" rx="2" fill="#263744"/><rect x="77" y="44" width="15" height="5" rx="2" fill="#263744"/><text x="53" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#203b4a">${label}</text></g>`;
  const person=(x,y,label='歩行者',umbrella=false)=>`<g transform="translate(${x} ${y})"><circle cx="0" cy="0" r="12" fill="#e3ae86" stroke="#704d3a" stroke-width="1.5"/><path d="M0 13v34m-14 -20h28m-14 20l-12 23m12 -23l12 23" stroke="#31596c" stroke-width="7" stroke-linecap="round" fill="none"/>${umbrella?'<path d="M-25 -3Q0 -35 25 -3Z" fill="#e2a84a" stroke="#7b5b23" stroke-width="2"/><path d="M0 -3v17" stroke="#7b5b23" stroke-width="2"/>':''}<text x="0" y="81" font-size="14" text-anchor="middle" font-weight="750" fill="#29495b">${label}</text></g>`;
  const bike=(x,y,label='自転車')=>`<g transform="translate(${x} ${y})"><circle cx="0" cy="24" r="19" fill="none" stroke="#223f50" stroke-width="3"/><circle cx="69" cy="24" r="19" fill="none" stroke="#223f50" stroke-width="3"/><path d="M0 24L27 -7L46 24H0L34 24L69 24L46 -7" fill="none" stroke="${colors.bike}" stroke-width="4" stroke-linejoin="round"/><circle cx="31" cy="-17" r="8" fill="#e3ae86"/><path d="M31 -8l-7 20 15 8" fill="none" stroke="#31596c" stroke-width="6" stroke-linecap="round"/><text x="34" y="66" text-anchor="middle" font-size="14" font-weight="750" fill="#29495b">${label}</text></g>`;
@@ -2663,7 +2663,7 @@ function renderHazardIllustration(id){
   case 'h15': art=base()+car(230,255,'#8499a7','事故車')+car(100,255,colors.self,'後続車')+`<path d="M530 270l22 -42 22 42z" fill="#e34f46" stroke="#fff" stroke-width="3"/><path d="M580 265l22 -38 22 38z" fill="#f1c14e" stroke="#fff" stroke-width="3"/><path d="M470 215Q540 175 650 210" stroke="${colors.danger}" stroke-width="5" stroke-dasharray="10 7" fill="none"/>`+badge(28,26,'事故直後・二次事故の防止');break;
   default: art=base()+car(100,255,colors.self,'自車')+badge(28,26,'周囲の危険を予測する');
  }
- const footer='<g transform="translate(705 20)"><rect width="185" height="38" rx="12" fill="#163e52" opacity=".92"/><circle cx="20" cy="19" r="7" fill="#56c0a3"/><text x="36" y="25" font-size="14" font-weight="800" fill="#fff">状況を読み取る</text></g>';
+ const footer='<g transform="translate(705 20)"><rect width="185" height="38" rx="12" fill="#163e52" opacity=".92"/><circle cx="20" cy="19" r="7" fill="#70a7f5"/><text x="36" y="25" font-size="14" font-weight="800" fill="#fff">状況を読み取る</text></g>';
  return `<figure class="hazard-figure">${art}${footer}<figcaption><span>教材用の模式図｜公式試験の実画像ではありません</span><span>図の中の死角・交錯点・停止余地を確認</span></figcaption></figure>`;
 }
 
@@ -6639,6 +6639,100 @@ body.dls-workspace-mode #main-content .dls-session-insight{
  background:var(--dls-blue-soft)!important;
  color:#c9e0ff!important;
  border-color:#426c9a!important;
+}
+
+/* Full legacy-component audit: remaining green surfaces, badges, progress and focus rings. */
+body.dls-workspace-mode #main-content :is(
+ .dls-journey-step,.dls-journey-no,.dls-section-sequence,
+ .dls-trend-delta,.dls-fine-actions button,.dls-settings-shortcut,
+ .dls-extra-materials>summary,.dls-audit-details>summary,
+ .skill-plan-tag,.kon-check input:checked+span,.dls-meter,
+ .dls-fine-filters button[aria-pressed="true"],.km-point-index,
+ .hazard-statement-title span,.lesson-hero-side,.lesson-flow-result,
+ .lesson-fee-card,.lesson-link-card,.dls-fine-legend,
+ .dls-fine-map-head,.dls-fine-map-stats,.dls-fine-map-stats b,
+ .dls-fine-cell-meta,.dls-journey-step.is-done
+){
+ background:var(--dls-surface-2)!important;
+ background-image:none!important;
+ color:var(--dls-text)!important;
+ border-color:var(--dls-border)!important;
+}
+body.dls-workspace-mode #main-content .dls-journey-step.is-done{
+ background:var(--dls-blue-soft)!important;
+ border-color:#426c9a!important;
+}
+body.dls-workspace-mode #main-content .dls-journey-step.is-done :is(em,.dls-journey-no){
+ color:#c9e0ff!important;
+}
+body.dls-workspace-mode #main-content .dls-journey-step.is-done .dls-journey-no{
+ background:var(--dls-blue-deep)!important;
+ color:#fff!important;
+ border-color:#83b4ff!important;
+}
+body.dls-workspace-mode #main-content :is(
+ .dls-route-meter-track i,.dls-fine-cell[data-mastery="good"] .dls-fine-cell-meter i,
+ .dls-legend-dot.good,.dls-road-dots i.done
+){
+ background:var(--dls-blue)!important;
+ border-color:#83b4ff!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content :is(
+ .dls-phase-sequence,.dls-settings-shortcut,.dls-extra-materials>summary,
+ .dls-audit-details>summary,.dls-fold-trigger,.dls-fine-map-head strong,
+ .dls-fine-map-stats b,.dls-hub-heading strong,.dls-skill-progress-head strong,
+ .km-point-lead,.lesson-fee,.lesson-provider-head p a,
+ .lesson-provider-facts b,.lesson-provider-facts small,
+ .lesson-price-heading a,.lesson-module-grid b,.lesson-link-card p,
+ .lesson-section-heading p,.lesson-special-detail p,.lesson-cost-compare-head b,
+ .lesson-cost-compare-grid small,.lesson-cost-comparison>p,.lesson-skill-playbook li
+){
+ color:var(--dls-muted)!important;
+}
+body.dls-workspace-mode #main-content .dls-main-area:hover,
+body.dls-workspace-mode #main-content .dls-journey-step:hover{
+ border-color:#83b4ff!important;
+}
+body.dls-workspace-mode #main-content .dls-daily-cta{
+ background:var(--dls-blue-deep)!important;
+ color:#fff!important;
+ border-color:#83b4ff!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content .dls-fine-actions button{
+ background:var(--dls-surface-3)!important;
+ color:#c9e0ff!important;
+ border-color:#58718b!important;
+}
+body.dls-workspace-mode #main-content .dls-fine-filters button[aria-pressed="true"]{
+ background:var(--dls-blue-deep)!important;
+ color:#fff!important;
+ border-color:#83b4ff!important;
+}
+body.dls-workspace-mode #main-content .dls-trend-delta,
+body.dls-workspace-mode #main-content .km-point-index,
+body.dls-workspace-mode #main-content .hazard-statement-title span,
+body.dls-workspace-mode #main-content .skill-plan-tag,
+body.dls-workspace-mode #main-content .kon-check input:checked+span{
+ background:var(--dls-blue-soft)!important;
+ color:#c9e0ff!important;
+ border-color:#426c9a!important;
+}
+body.dls-workspace-mode #main-content .dls-meter{
+ background:var(--dls-surface-3)!important;
+ color:var(--dls-muted)!important;
+ border-color:var(--dls-border)!important;
+}
+body.dls-workspace-mode #main-content .gp-current-focus,
+body.dls-workspace-mode #main-content label.gp-choice-focus{
+ outline-color:var(--dls-blue)!important;
+ box-shadow:0 0 0 5px rgba(112,167,245,.16)!important;
+}
+body.dls-workspace-mode #main-content .dls-daily-board-copy strong,
+body.dls-workspace-mode #main-content .dls-hub-heading strong,
+body.dls-workspace-mode #main-content .dls-fine-map-head strong{
+ color:var(--dls-text)!important;
 }
 </style>
 </body></html>
