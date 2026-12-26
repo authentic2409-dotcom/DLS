@@ -1598,6 +1598,7 @@ th,td { padding:8px 10px; }
     <div><span>重点分野</span><strong id="dlsHabitWeakTopic">未計測</strong><button type="button" class="dls-weak-topic-button" id="dlsWeakTopicButton" hidden>この分野を復習 →</button></div>
     <div><span>今週の解答</span><strong id="dlsHabitWeekQuestions">0問</strong></div>
    </div>
+   <p class="dls-habit-schedule-note">復習間隔は正誤履歴に合わせて調整。正解が続けば1・3・7・14・30日、不正解は翌日が目安です。</p>
    <div class="dls-habit-action-row"><button class="btn dls-habit-button" id="dlsDailyMissionButton" type="button">今日の5問を始める →</button><button class="btn secondary dls-review-button" id="dlsDueReviewButton" type="button" hidden>期限到来の復習をする →</button><span>復習・苦手分野・未学習を組み合わせた5問</span></div>
   </div>
   <aside class="dls-habit-week" aria-label="直近7日の学習記録">
@@ -5159,6 +5160,7 @@ body .grade-history-rate{
 @media(max-width:430px){.dls-habit-main,.dls-habit-week{padding:13px}.dls-habit-content{grid-template-columns:minmax(0,1fr) 96px;gap:9px}.dls-habit-streak{min-height:92px}.dls-habit-streak strong{font-size:34px}.dls-habit-action-row{align-items:stretch}.dls-habit-button{width:100%}.dls-habit-action-row>span{text-align:center;width:100%}}
 @media(prefers-reduced-motion:reduce){.dls-habit-track i{transition:none}}
 
+.dls-habit-schedule-note{margin:7px 0 0!important;color:#69715d!important;font-size:9px!important;line-height:1.45!important}
 .dls-habit-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px}
 .dls-habit-insights>div{display:flex;flex-direction:column;gap:3px;min-width:0;padding:8px 10px;border:1px solid #d9cfb6;border-radius:9px;background:rgba(255,255,255,.38)}
 .dls-habit-insights span{font-size:9px;color:#66705c}
