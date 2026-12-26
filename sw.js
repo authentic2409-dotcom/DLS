@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v6.6.5-daily-learning-ui';
+const CACHE_NAME = 'license-study-shell-v6.6.6-adaptive-review';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
