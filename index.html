@@ -5170,7 +5170,7 @@ body .grade-history-rate{
   const dailyDone=todayRecords.some(r=>r.mode==='p-daily'||r.mode==='m-daily');
   const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
   put('dlsHabitStreak',String(streak));
-  put('dlsHabitStreakNote',hasToday?'今日の学習を記録済み':'最高 '+best+' 日');
+  put('dlsHabitStreakNote',hasToday?'今日の学習を記録済み':best?'最高 '+best+' 日':'今日から記録を始めよう');
   put('dlsHabitTodayStatus',dailyDone?'今日の5問・達成':hasToday?'今日の学習・記録済み':'今日の学習・未記録');
   put('dlsHabitTodayProgress',dailyDone?'ミニ演習を完了':hasToday?'学習記録があります':'学習を始めましょう');
   const bar=$('dlsHabitTodayBar');if(bar)bar.style.width=hasToday?'100%':'0%';
@@ -5188,7 +5188,7 @@ body .grade-history-rate{
  if(button)button.addEventListener('click',()=>{
   const c=(typeof store!=='undefined'&&store.konosuPlanChecks)||{};
   const advanced=!!(c.pPass||c.pBooking||c.pSkillPass||c.pSkillBooking||c.road5||c.mAcademic||c.mTheoryBooking_v1||c.mTheoryPass_v1||c.mSkillReady);
-  const last=completedRecords().slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).find(r=>/^[pm]-(?:round|mock|practice|topic|weak|unseen|daily)$/.test(r.mode));
+  const last=completedRecords().slice().sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).find(r=>/^[pm]-(?:round|mock|practice|topic|weak|unseen|daily|hazard)$/.test(r.mode));
   const mode=advanced||(last&&last.mode.startsWith('m-'))?'m-daily':'p-daily';
   if(typeof startQuiz==='function')startQuiz(mode);
   else{const desc=$('dlsHabitDescription');if(desc)desc.textContent='演習機能を読み込めません。ページを再読み込みしてください。';}
