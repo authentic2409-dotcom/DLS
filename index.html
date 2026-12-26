@@ -5204,7 +5204,7 @@ body .grade-history-rate{
   const ledger=new Map();
   completedRecords().slice().sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).forEach(record=>{
    (record.items||[]).forEach(item=>{
-    if(!item||!item.id||item.answered===false||item.type==='hazard'||item.type==='mcq')return;
+    if(!item||!item.id||!idToFine.has(item.id)||item.answered===false||item.type==='hazard'||item.type==='mcq')return;
     const prior=ledger.get(item.id)||{attempts:0,correctStreak:0,lastOk:false,lastAt:null,fineId:null};
     prior.attempts++;
     prior.lastOk=!!item.ok;
@@ -5226,8 +5226,8 @@ body .grade-history-rate{
  function topicStats(bank){
   const idToFine=new Map((bank||[]).map(q=>[q.id,q.fineId||null])),stats={};
   completedRecords().forEach(record=>(record.items||[]).forEach(item=>{
-   if(!item||item.answered===false||item.type==='hazard'||item.type==='mcq')return;
-   const fine=item.fineId||idToFine.get(item.id);if(!fine)return;
+   if(!item||!item.id||!idToFine.has(item.id)||item.answered===false||item.type==='hazard'||item.type==='mcq')return;
+   const fine=idToFine.get(item.id)||item.fineId;if(!fine)return;
    stats[fine]=stats[fine]||{attempts:0,correct:0};
    stats[fine].attempts++;if(item.ok)stats[fine].correct++;
   }));
@@ -5241,19 +5241,25 @@ body .grade-history-rate{
   return {id:stats.id,label:(meta?meta.label:'重点分野')+' '+Math.round(stats.accuracy*100)+'%'};
  }
  function buildDailyQuestions(bank,count){
-  const max=Math.max(1,Number(count)||5),ledger=getLedger(bank),due=dueQuestions(bank),used=new Set(),picked=[];
+  const max=Math.max(1,Number(count)||5),pool=bank||[],ledger=getLedger(pool),used=new Set(),picked=[];
+  const bankIds=new Set(pool.map(q=>q.id)),today=dayKey(new Date()),seenToday=new Set();
+  completedRecords().forEach(record=>{
+   const at=new Date(record.at);if(Number.isNaN(at.getTime())||dayKey(at)!==today)return;
+   (record.items||[]).forEach(item=>{if(item&&bankIds.has(item.id))seenToday.add(item.id);});
+  });
+  const available=pool.filter(q=>!seenToday.has(q.id));
+  const due=dueQuestions(pool).filter(q=>!seenToday.has(q.id));
   due.slice(0,Math.min(3,max)).forEach(q=>{if(!used.has(q.id)){picked.push(q);used.add(q.id);}});
-  const weak=weakTopic(bank);
+  const weak=weakTopic(pool);
   if(weak.id&&picked.length<max){
-   const focused=(bank||[]).filter(q=>q.fineId===weak.id&&!used.has(q.id));
-   const weakest=shuffle(focused).slice(0,Math.min(1,max-picked.length));
-   weakest.forEach(q=>{picked.push(q);used.add(q.id);});
+   const focused=available.filter(q=>q.fineId===weak.id&&!used.has(q.id));
+   shuffle(focused).slice(0,Math.min(1,max-picked.length)).forEach(q=>{picked.push(q);used.add(q.id);});
   }
-  const fresh=(bank||[]).filter(q=>!ledger.has(q.id)&&!used.has(q.id));
+  const fresh=available.filter(q=>!ledger.has(q.id)&&!used.has(q.id));
   shuffle(fresh).slice(0,max-picked.length).forEach(q=>{picked.push(q);used.add(q.id);});
   if(picked.length<max){
-   const fallback=(bank||[]).filter(q=>!used.has(q.id)).sort((a,b)=>(ledger.get(a.id)?.lastAt||0)-(ledger.get(b.id)?.lastAt||0));
-   shuffle(fallback.slice(0,Math.min(fallback.length,Math.max(0,max-picked.length)))).forEach(q=>{picked.push(q);used.add(q.id);});
+   const fallback=available.filter(q=>!used.has(q.id)).sort((a,b)=>(ledger.get(a.id)?.lastAt||0)-(ledger.get(b.id)?.lastAt||0));
+   fallback.slice(0,Math.min(fallback.length,Math.max(0,max-picked.length))).forEach(q=>{picked.push(q);used.add(q.id);});
   }
   return shuffle(picked);
  }
