@@ -5569,6 +5569,9 @@ body.dls-workspace-mode .tablewrap{border-color:#d9e2ed!important;border-radius:
 body.dls-workspace-mode table{font-size:14px!important}
 body.dls-workspace-mode th{background:#eaf0f7!important;color:#203b58!important}
 body.dls-workspace-mode td{color:#314860!important;border-color:#e2e8f0!important}
+body.dls-workspace-mode .dls-workspace-header[hidden],
+body.dls-workspace-mode .dls-subnav[hidden],
+body.dls-workspace-mode .dls-study-color-legend[hidden]{display:none!important}
 body.dls-workspace-mode .dls-workspace-header{
  display:flex!important;flex-direction:column!important;gap:11px!important;
  position:sticky!important;top:8px!important;z-index:45!important;
@@ -5760,7 +5763,7 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
  let currentView='home',currentPane='',returnView='home',returnPane='';
 
  function hide(selector){$(selector).forEach(el=>el.classList.add('dls-app-hidden'))}
- function show(selector){$(selector).forEach(el=>el.classList.remove('dls-app-hidden'))}
+ function show(selector){$(selector).forEach(el=>{el.classList.remove('dls-app-hidden');if(el._dlsFold&&typeof el._dlsFold.set==='function')el._dlsFold.set(true,true);})}
  function hideAll(){
   rootSelectors.forEach(hide);
   hide('#academic-core>.dls-academic-subsection');
@@ -5833,7 +5836,7 @@ body.dls-workspace-mode[data-dls-view="session"] #result-panel:not(.hidden){disp
    const target=activeTarget(view,pane);
    try{history.replaceState(null,'',target);}catch(_){}
   }
-  if(view!=='session')window.scrollTo({top:0,behavior:'instant'});
+  if(view!=='session')window.scrollTo({top:0,behavior:'auto'});
  }
  function enterSession(pane){
   if(currentView!=='session'){returnView=currentView;returnPane=currentPane;}
