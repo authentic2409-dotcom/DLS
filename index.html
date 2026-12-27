@@ -7645,5 +7645,186 @@ body.dls-workspace-mode #main-content :is(input:not([type=checkbox]):not([type=r
  body.dls-workspace-mode .dls-subnav button,
  body.dls-workspace-mode #main-content .dls-fold-indicator{transition:none!important}
 }
+
+/* Flatten the remaining small filter and tab controls into text navigation. */
+body.dls-workspace-mode #main-content :is(.rms-tabs,.review-filter,.dls-fine-filters){
+ display:flex!important;
+ align-items:center!important;
+ flex-wrap:wrap!important;
+ gap:15px!important;
+ margin:7px 0 13px!important;
+ padding:0 0 6px!important;
+ border:0!important;
+ border-bottom:1px solid var(--dls-border)!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content :is(.rms-tabs,.review-filter,.dls-fine-filters) button{
+ flex:0 0 auto!important;
+ min-height:30px!important;
+ padding:5px 1px 6px!important;
+ border:0!important;
+ border-bottom:2px solid transparent!important;
+ border-radius:0!important;
+ background:transparent!important;
+ color:var(--dls-muted)!important;
+ font-size:11px!important;
+ font-weight:600!important;
+ box-shadow:none!important;
+ white-space:nowrap!important;
+}
+body.dls-workspace-mode #main-content :is(.rms-tabs,.review-filter,.dls-fine-filters) button:is(
+ .active,[aria-pressed="true"],[aria-selected="true"]
+){
+ border:0!important;
+ border-bottom:2px solid var(--dls-accent)!important;
+ border-radius:0!important;
+ background:transparent!important;
+ color:var(--dls-accent-text)!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content :is(.rms-tabs,.review-filter,.dls-fine-filters) button:hover{
+ background:transparent!important;
+ color:var(--dls-text)!important;
+ border-color:var(--dls-accent)!important;
+}
+body.dls-workspace-mode #main-content .dls-fine-actions{
+ display:flex!important;
+ gap:10px!important;
+ margin-top:4px!important;
+}
+body.dls-workspace-mode #main-content .dls-fine-actions button{
+ min-height:24px!important;
+ padding:2px 0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ color:#7ddbd4!important;
+ font-size:10px!important;
+ font-weight:650!important;
+}
+body.dls-workspace-mode #main-content .dls-fine-actions button:disabled{
+ color:var(--dls-subtle)!important;
+ opacity:.45!important;
+}
+
+/* Knowledge points and route steps are reading lists, not individual cards. */
+body.dls-workspace-mode #main-content .km-point-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:0 20px!important;
+}
+body.dls-workspace-mode #main-content .km-point{
+ display:flex!important;
+ gap:9px!important;
+ margin:0!important;
+ padding:10px 2px!important;
+ border:0!important;
+ border-bottom:1px solid rgba(58,96,106,.48)!important;
+ border-radius:0!important;
+ background:transparent!important;
+ color:var(--dls-muted)!important;
+}
+body.dls-workspace-mode #main-content .km-point-index{
+ width:20px!important;
+ height:20px!important;
+ border-radius:50%!important;
+ background:var(--dls-accent-soft)!important;
+ color:var(--dls-accent-text)!important;
+}
+body.dls-workspace-mode #main-content :is(.dls-academic-hub,.km-learning-path,.km-number-board,.dls-fine-learning-map,.dls-fine-map-head){
+ padding:10px 0!important;
+ border:0!important;
+ border-top:1px solid var(--dls-border)!important;
+ border-bottom:1px solid var(--dls-border)!important;
+ border-radius:0!important;
+ background:transparent!important;
+ background-image:none!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content .dls-hub-heading{
+ padding:2px 0 8px!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+}
+body.dls-workspace-mode #main-content .km-path-grid{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:0 14px!important;
+}
+body.dls-workspace-mode #main-content .km-path-step{
+ min-height:0!important;
+ padding:9px 2px!important;
+ border:0!important;
+ border-bottom:1px solid rgba(58,96,106,.5)!important;
+ border-radius:0!important;
+ background:transparent!important;
+}
+body.dls-workspace-mode #main-content .reviewitem{
+ margin:0!important;
+ border:0!important;
+ border-bottom:1px solid var(--dls-border)!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content .reviewitem>summary{
+ padding:11px 2px!important;
+ background:transparent!important;
+}
+body.dls-workspace-mode #main-content .review-body{
+ padding:10px 2px 14px!important;
+ border-top:1px solid rgba(58,96,106,.45)!important;
+ background:transparent!important;
+}
+body.dls-workspace-mode #main-content .kon-stage{
+ grid-template-columns:74px minmax(0,1fr) 150px!important;
+ gap:10px!important;
+ padding:12px 0!important;
+ border:0!important;
+ border-bottom:1px solid var(--dls-border)!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content .kon-stage-num{
+ color:var(--dls-accent)!important;
+}
+body.dls-workspace-mode #main-content .kon-stage-body{
+ padding-top:8px!important;
+ border-top:1px solid rgba(58,96,106,.45)!important;
+}
+body.dls-workspace-mode #main-content .dls-journey-grid{
+ gap:0 16px!important;
+}
+body.dls-workspace-mode #main-content .dls-journey-step{
+ min-height:0!important;
+ padding:9px 2px!important;
+ border:0!important;
+ border-bottom:1px solid rgba(58,96,106,.55)!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content .dls-journey-step.is-current{
+ border-left:2px solid var(--dls-accent)!important;
+ padding-left:8px!important;
+ background:rgba(80,187,180,.06)!important;
+}
+@media(max-width:760px){
+ body.dls-workspace-mode #main-content :is(.km-point-grid,.km-path-grid,.dls-journey-grid){
+  grid-template-columns:1fr!important;
+ }
+ body.dls-workspace-mode #main-content .kon-stage{
+  grid-template-columns:1fr!important;
+  gap:5px!important;
+ }
+ body.dls-workspace-mode #main-content .kon-duration{
+  justify-self:start!important;
+  text-align:left!important;
+ }
+}
 </style>
 </body></html>
