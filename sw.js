@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v7.2.1-contrast-normalization';
+const CACHE_NAME = 'license-study-shell-v7.2.0-final-visual-system';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
