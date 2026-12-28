@@ -6284,6 +6284,76 @@ body.dls-workspace-mode #main-content :is(p,li,dt,dd,label,summary,figcaption,ca
  #main-content h4{font-size:15px!important}
  #main-content :is(small,.small,.muted,.caption,.note,.help-text){font-size:13px!important}
 }
+
+/* Final specificity pass: match the legacy workspace selectors exactly or exceed them. */
+body.dls-workspace-mode #main-content :is(
+ h1,h2,h3,h4,h5,h6,
+ .dls-hub-heading strong,.dls-rms-guide-heading strong,
+ .dls-skill-progress-head strong,.dls-session-insight-head strong,
+ .dls-hub-card h3,.dls-hub-card h4,.dls-hub-card strong,
+ .dls-fine-cell h3,.dls-fine-cell h4,.dls-fine-cell strong,
+ .learning-grade-block h3,.learning-grade-block h4,
+ .lesson-route-card h3,.lesson-route-card h4,
+ .skill-plan-card h3,.skill-plan-card h4,
+ .dls-rms-guide-grid>div strong,.dls-skill-progress-item strong,
+ .dls-session-insight-grid>div strong,.settings-note-grid>div strong,
+ .dls-habit-insights>div strong,.km-point h3,.km-point h4,.km-point-lead,
+ .km-path-step strong,.km-number-card strong,.kon-stage strong,
+ .reviewitem strong,.dls-journey-name,.home-shortcut strong,
+ .home-focus strong,.home-stat strong,.dls-daily-board-copy strong,
+ .dls-priority-card h3,.dls-priority-card strong,.dls-habit-copy h3
+){
+ color:#17383a!important;
+ -webkit-text-fill-color:#17383a!important;
+ text-shadow:none!important;
+ opacity:1!important;
+}
+body.dls-workspace-mode #main-content :is(
+ .dls-section-kicker,.dls-kicker,.rms-kicker,.eyebrow,.sec-label,
+ .section-title,.lesson-kicker,.track-eyebrow,.home-kicker,.dls-daily-meta,
+ .dls-hub-heading .dls-kicker,.dls-rms-guide-heading .dls-kicker,
+ .dls-skill-progress-head .dls-kicker,.dls-session-insight-head .dls-kicker
+){
+ color:#245f5b!important;
+ -webkit-text-fill-color:#245f5b!important;
+ opacity:1!important;
+}
+body.dls-workspace-mode #main-content :is(
+ .dls-hub-heading small,.dls-rms-guide-heading small,
+ .dls-skill-progress-head small,.dls-session-insight-head small,
+ .dls-hub-card small,.dls-fine-cell small,.learning-grade-block small,
+ .lesson-route-card small,.skill-plan-card small,.dls-rms-guide-grid>div small,
+ .dls-skill-progress-item small,.dls-session-insight-grid>div small,
+ .settings-note-grid>div small,.dls-habit-insights>div small,
+ .km-point small,.km-path-step small,.km-number-card small,
+ .kon-stage small,.reviewitem small,.dls-journey-step small,
+ .home-shortcut small,.home-focus small,.home-stat small
+){
+ color:#53696a!important;
+ -webkit-text-fill-color:#53696a!important;
+ opacity:1!important;
+}
+body.dls-workspace-mode #main-content :is(
+ .dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,
+ .dls-section-heading,.dls-fine-map-head,.dls-skill-progress-head,
+ .dls-hub-card,.dls-fine-cell,.learning-grade-block,.lesson-route-card,
+ .skill-plan-card,.dls-rms-guide-grid>div,.dls-skill-progress-item,
+ .dls-session-insight-grid>div,.settings-note-grid>div,
+ .dls-habit-insights>div,.km-point,.km-path-step,.km-number-card,
+ .kon-stage,.reviewitem,.dls-journey-step,.home-shortcut,.home-focus,
+ .home-stat,.dls-trend-col,.fine-purpose-grid>div
+){
+ background-color:#fff!important;
+ background-image:none!important;
+ border-color:#d3dfdb!important;
+ box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content :is(
+ .dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,
+ .dls-section-heading,.dls-fine-map-head,.dls-skill-progress-head
+){
+ background-color:#f0f6f4!important;
+}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
