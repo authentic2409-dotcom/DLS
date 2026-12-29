@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v8.2.0-navy-teal';
+const CACHE_NAME = 'license-study-shell-v8.3.0-navy-teal';
 const REMOTE_FIGURES = [
 "https://upload.wikimedia.org/wikipedia/commons/1/11/Japan_road_sign_321.svg",
 "https://upload.wikimedia.org/wikipedia/commons/1/13/Japan_road_sign_211.svg",
@@ -40,6 +40,7 @@ const REMOTE_FIGURES = [
 ];
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
+  './dls-ui.css',
   './rms-app.js', './rms-data.js',
   './favicon.ico', './favicon.svg', './favicon-16.png', './favicon-32.png', './favicon-48.png',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png',

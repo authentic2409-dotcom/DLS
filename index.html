@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="普通車AT限定の運転免許試験、一発試験の独学用教材。仮免・本免学科と技能の模試・練習・進捗管理を一つのHTMLに収録。"><meta name="theme-color" content="#102d39">
+<html lang="ja" data-ui="v83"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="普通車AT限定の運転免許試験、一発試験の独学用教材。仮免・本免学科と技能の模試・練習・進捗管理を一つのHTMLに収録。"><meta name="theme-color" content="#102d39">
 <meta name="application-name" content="DLS鴻巣">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -10,7 +10,7 @@
 <link rel="shortcut icon" href="./favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>普通免許AT 学科・技能マスター v8.2.0</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<title>普通免許AT 学科・技能マスター v8.3.0</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link rel="stylesheet" href="./rms-ui.css">
 
 
@@ -6610,15 +6610,16 @@ body.dls-workspace-mode #main-content#main-content :focus-visible {
 .rms-guide-explain{margin:8px 0 0;line-height:1.75}
 .rms-guide-explain .rms-chip{margin-right:6px}
 </style>
+<link rel="stylesheet" href="./dls-ui.css">
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
 <header class="hero">
  <div style="display:flex;align-items:center;gap:13px;margin:0 0 12px">
   <img src="./icon-192.png" width="64" height="64" alt="DLS Study: 本から目標へ進む道を描いたアプリアイコン" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(5,23,66,.2);flex:none">
-  <div><div class="eyebrow">DLS STUDY SYSTEM / LEARN · PRACTICE · PASS</div><div class="hero-brandline">普通免許 AT一発試験・鴻巣専用アプリ v8.2.0</div></div>
+  <div><div class="eyebrow">DLS STUDY SYSTEM / LEARN · PRACTICE · PASS</div><div class="hero-brandline">普通免許 AT一発試験・鴻巣専用アプリ v8.3.0</div></div>
  </div>
  <div class="meta"><span class="tag blue">埼玉県・鴻巣一発試験専用 / 2026年12月26日更新</span><span class="tag">普通車 AT限定想定</span><span class="tag">ローカル保存＋クラウド同期</span><span class="tag">学科特化・技能補助</span></div>
- <h1>普通免許 AT一発試験<br>鴻巣ルート・学科マスター v8.2.0</h1>
+ <h1>普通免許 AT一発試験<br>鴻巣ルート・学科マスター v8.3.0</h1>
  <p class="lead">埼玉県警・鴻巣運転免許センターでの普通AT直接受験に特化。仮免・本免の学科演習、危険予測イラスト、公式配分模試、誤答復習に加え、取得ロードマップ、受験予約、持参物、路上練習ログ、費用、鴻巣での技能練習先を一元管理します。問題は公式出題基準に沿ったオリジナル練習問題です。</p>
 </header>
 
@@ -7427,7 +7428,7 @@ body.dls-workspace-mode #main-content#main-content :focus-visible {
   <div class="license-sync-note"><strong>初回設定：</strong><ol style="margin:6px 0 0;padding-left:20px"><li>Supabaseに <code>license_device_progress</code> テーブルを作成済みなら追加作業は不要です。</li><li>CBA MasterGuideと同じメールアドレス・パスワードでログインします。</li><li>他の端末でも同じ公開URLを開き、同じアカウントでログインします。</li></ol><p style="margin:8px 0 0">学習データは端末ごとにクラウド保存してから統合します。端末内のローカル記録も残します。</p></div>
  </section>
 </div>
- <div class="settings-footer-links"><a href="#sources">公式出典・更新履歴を見る</a><span>アプリ v7.1.0</span></div>
+ <div class="settings-footer-links"><a href="#sources">公式出典・更新履歴を見る</a><span>アプリ v8.3.0</span></div>
 </section>
 <section class="panel" id="sources">
  <h2>公式出典・更新履歴</h2>
@@ -7455,7 +7456,7 @@ body.dls-workspace-mode #main-content#main-content :focus-visible {
 </section>
 </main>
 
-<footer class="foot">学習教材として利用してください。v7.1.0 埼玉・鴻巣専用版。途中セッションは端末内に自動保存し、同一アカウントのクラウド同期で別端末から再開できます。学科問題はオリジナル練習問題であり、実際の試験問題・過去問そのものではありません。出題配分は警察庁の学科試験出題基準に準拠します。試験の実施・採点・法令は受験先の公安委員会と最新の公式案内が優先します。チェック状態、誤答記録、分野別成績、模試履歴、練習ログはこのブラウザ内に保存され、ログイン後にクラウド同期されます。</footer>
+<footer class="foot">学習教材として利用してください。v8.3.0 埼玉・鴻巣専用版。途中セッションは端末内に自動保存し、同一アカウントのクラウド同期で別端末から再開できます。学科問題はオリジナル練習問題であり、実際の試験問題・過去問そのものではありません。出題配分は警察庁の学科試験出題基準に準拠します。試験の実施・採点・法令は受験先の公安委員会と最新の公式案内が優先します。チェック状態、誤答記録、分野別成績、模試履歴、練習ログはこのブラウザ内に保存され、ログイン後にクラウド同期されます。</footer>
 <nav class="mobile-dock" aria-label="免許取得の進行メニュー">
   <a href="#overview" data-nav="route" aria-label="受験ルート"><span class="dock-glyph">⌂</span><span>受験ルート</span></a>
   <a href="#konosu-roadmap" data-nav="roadmap" aria-label="ロードマップ"><span class="dock-glyph">⇢</span><span>ロードマップ</span></a>
@@ -9154,5 +9155,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 window.addEventListener('load',schedule);window.addEventListener('resize',schedule);
 try{new MutationObserver(m=>{if(m.some(x=>!(x.type==='attributes'&&x.attributeName==='data-dls-cg')&&!(x.type==='attributes'&&x.attributeName==='style')))schedule();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','open']});}catch(e){}
 })();
+</script>
+<script id="dls-v83-geometry-guard">
+(()=>{const SKIP=/^(TABLE|THEAD|TBODY|TR|TD|TH|IMG|HR|INPUT|SELECT|TEXTAREA|PROGRESS|SVG|CANVAS|VIDEO|IFRAME|HTML|BODY|MAIN)$/;
+function bw(cs){return Math.min(parseFloat(cs.borderTopWidth),parseFloat(cs.borderRightWidth),parseFloat(cs.borderBottomWidth),parseFloat(cs.borderLeftWidth))}
+function visibleLine(cs){const m=String(cs.borderTopColor).match(/[\d.]+/g);return m&&(m.length<4||+m[3]>.05)}
+function hasText(el){for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim())return true;return false}
+const TR=[[/^DLS (STUDY WORKSPACE|STUDY PATH \/ HOME|\/ STUDY SPACE)$/,''],[/^DAILY PRACTICE \/ (\d+) QUESTIONS$/,'今日の$1問'],[/^YOUR LAST (\d+) DAYS$/,'直近$1日'],[/^YOUR CURRENT STAGE$/,'いまの段階'],[/^STAGE (\d+) \/ (\d+)$/,'段階 $1 / $2'],[/^NEXT MILESTONE$/,'次の目標'],[/^THE ROAD TO LICENSE$/,'取得までの道のり'],[/^HOW TO STUDY$/,'学び方'],[/^SAVED SESSION$/,'途中保存'],[/^ONE ROUTE \/ ONE TARGET$/,'ルートと目標'],[/^STAGE (\d+)$/,'段階 $1'],[/^LICENSE ACQUISITION TARGET$/,'取得目標日'],[/^BASELINE ESTIMATE$/,'目安'],[/^SKILL PRACTICE \/ SPECIAL TRAINING$/,'技能練習・特別訓練'],[/^STAGE (\d+)–(\d+) \/ PROVISIONAL LICENSE$/,'段階 $1–$2・仮免'],[/^STAGE (\d+)–(\d+) \/ ORDINARY LICENSE$/,'段階 $1–$2・本免'],[/^ACADEMIC MASTER \/ (\d+) LAW SET$/,'学科・$1年法令対応'],[/^LEARNING FLOW$/,'学習の流れ'],[/^STAGE (\d+) \/ PROVISIONAL$/,'段階 $1・仮免'],[/^STAGE (\d+) \/ ORDINARY AT$/,'段階 $1・本免AT'],[/^STAGE (\d+) \/ ORDINARY$/,'段階 $1・本免'],[/^OFFICIAL SYLLABUS \/ KEY RULES$/,'出題基準と要点'],[/^HOW TO LEARN$/,'覚え方'],[/^HIGH-FREQUENCY NUMBERS$/,'頻出の数字'],[/^NUMBER \/ (\d+)$/,'数字 $1'],[/^DECISION FLOW$/,'判断の流れ'],[/^CHAPTER (\d+)$/,'第$1章'],[/^COMPLETED ATTEMPTS$/,'完了した演習'],[/^RMS EXTERNAL MATERIALS \/ IN-APP STUDY$/,'RMS教材・アプリ内学習'],[/^HOW TO USE RMS MATERIALS$/,'RMS教材の使い方'],[/^RECOMMENDED PRACTICE$/,'おすすめの進め方'],[/^SET (\d+)$/,'セット $1'],[/^OFFICIAL SCOPE MAP \/ (\d+) FINE ITEMS$/,'出題範囲・$1細目'],[/^YOUR TOPIC MAP$/,'分野マップ'],[/^PRACTICAL SKILL \/ TWO EXAM STAGES$/,'技能・2段階の試験'],[/^PRACTICE PLAN \/ EFFICIENCY FIRST$/,'練習計画'],[/^PRACTICE READINESS$/,'練習の準備度'],[/^ORDINARY AT FIRST-CLASS \/ NATIONAL STANDARD R(\d+)$/,'普通AT一種・全国基準 R$1'],[/^KOUNOSU \/ SKILL LESSON & LICENSE DELIVERY$/,'鴻巣・技能講習と免許交付'],[/^IMPORTANT ROUTE$/,'重要なルート'],[/^ROUTE ([AB])$/,'ルート $1'],[/^FEE COMPARISON \/ PUBLISHED AMOUNTS$/,'費用比較・公表額'],[/^TAIYO GROUP \/ PUBLISHED FEE$/,'太陽グループ・公表料金'],[/^KOUNOSU \/ LOCAL PRACTICE OPTION$/,'鴻巣・近隣の練習先'],[/^A \/ PROVISIONAL$/,'A・仮免'],[/^B \/ MAIN ROAD$/,'B・本免路上'],[/^DEVICE \/ SYNC \/ CONTROLLER$/,'端末・同期・コントローラー']];
+function trText(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const hits=[];let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t.length<3||!/^[A-Z]/.test(t)||/[a-z]/.test(t))continue;for(const[re,to]of TR){if(re.test(t)){hits.push([n,t.replace(re,to)]);break}}}for(const[n,v]of hits){if(v===''){const p=n.parentElement;if(p&&p.textContent.trim()===n.nodeValue.trim()){if(!p.hidden)p.hidden=true;}else n.nodeValue='';}else n.nodeValue=v;}}
+function run(){const root=document.body;if(!root)return;trText();const pn=root.dataset.dlsPane||'';if(pn!==run._pane){run._pane=pn;if(pn==='rms'){const d=document.querySelector('#rms-study details.dls-extra-materials');if(d&&!d.open)d.open=true;}const sb=document.querySelector('.dls-subnav button[aria-pressed="true"]');if(sb&&sb.scrollIntoView)sb.scrollIntoView({block:'nearest',inline:'center'});}root.querySelectorAll('div,span,a,button,p,label,section,article,li,strong,b,em,small,header,details,summary,figure').forEach(el=>{if(SKIP.test(el.tagName)||!el.offsetParent)return;if(el.closest('table,.rms-visuals,svg'))return;const cs=getComputedStyle(el);if(bw(cs)<1||!visibleLine(cs))return;const r=el.getBoundingClientRect();if(r.height<22||r.width<28)return;if(parseFloat(cs.borderTopLeftRadius)<6&&!el.classList.contains('u-boxfix'))el.classList.add('u-boxfix');if(hasText(el)&&!el.classList.contains('u-padfix')&&(parseFloat(cs.paddingLeft)<8||parseFloat(cs.paddingTop)<4))el.classList.add('u-padfix');});}
+let t=0;const sched=()=>{clearTimeout(t);t=setTimeout(run,120)};
+document.addEventListener('DOMContentLoaded',sched);window.addEventListener('load',sched);window.addEventListener('resize',sched);
+new MutationObserver(sched).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','aria-pressed']});})();
 </script>
 </body></html>
