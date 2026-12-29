@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2eb">
+<title>ねこ数独 | Neko Logic</title>
+<style>
+:root{
+  --ink:#24343a;--muted:#617178;--paper:#fbf8f2;--panel:#fffdf9;--line:#e8dfd3;
+  --teal:#287d76;--teal-dark:#1d625c;--shadow:0 12px 32px rgba(65,54,38,.09);
+  --r0:#f1cbd4;--r1:#c8def3;--r2:#f5df9f;--r3:#cfe4c5;--r4:#d9cef0;--r5:#f4d0b7;--r6:#bfe2dc;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 0%,#fffaf1 0,#f7f2eb 45%,#f0eee8 100%);color:var(--ink);font-family:ui-rounded,"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;min-height:100vh}
+button{font:inherit}
+.app{width:min(100%,900px);margin:0 auto;padding:24px 18px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:16px;background:#f3dfcc;display:grid;place-items:center;font-size:29px;box-shadow:inset 0 0 0 1px #ead5c0}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-weight:900;letter-spacing:.02em}
+.sub{margin:5px 0 0;color:var(--muted);font-size:13px;font-weight:650}
+.pill{border:1px solid #d9e7df;background:#edf6ef;color:#386b54;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.75fr);gap:18px;align-items:start}
+.panel{background:rgba(255,253,249,.92);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.board-panel{padding:18px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.panel-head h2{font-size:16px;margin:0;font-weight:900}
+.level{font-size:11px;background:#f4eee4;color:#786b59;padding:6px 9px;border-radius:99px;font-weight:850}
+.board-wrap{width:100%;max-width:520px;margin:0 auto}
+.board-shell{display:grid;grid-template-columns:22px 1fr;grid-template-rows:20px 1fr;gap:5px}
+.col-labels{grid-column:2;display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:#879097;font-size:11px;font-weight:850}
+.row-labels{grid-row:2;display:grid;grid-template-rows:repeat(7,1fr);align-items:center;text-align:center;color:#879097;font-size:11px;font-weight:850}
+.board{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;touch-action:manipulation}
+.cell{position:relative;display:grid;place-items:center;aspect-ratio:1;border:0;border-radius:10px;min-width:0;padding:0;color:#34444a;font-size:clamp(19px,4vw,29px);font-weight:900;cursor:pointer;transition:transform .12s,filter .12s,box-shadow .12s;background:var(--region)}
+.cell:focus-visible{outline:3px solid #287d76;outline-offset:2px;z-index:3}
+.cell:active{transform:scale(.95)}
+.cell:hover{filter:brightness(.97)}
+.cell .mark{font-size:clamp(17px,3.4vw,25px);color:#63727a;opacity:.72;line-height:1}
+.cell.auto .mark{opacity:.4}
+.cell.cat{background:linear-gradient(145deg,#fff6e9,#f7e4d3)!important;box-shadow:inset 0 0 0 2px #d99d69}
+.cell.cat .cat{filter:drop-shadow(0 2px 1px rgba(80,50,20,.12));font-size:clamp(20px,4.2vw,31px)}
+.cell.hint{box-shadow:inset 0 0 0 3px #287d76,0 0 0 3px rgba(40,125,118,.14);z-index:1;animation:pulse 1s ease-in-out infinite alternate}
+.cell.wrong{animation:shake .25s linear}
+@keyframes pulse{to{filter:brightness(1.08)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.legend{display:flex;flex-wrap:wrap;gap:7px 10px;margin:15px 2px 0;justify-content:center}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#53636a;font-weight:750}
+.dot{width:10px;height:10px;border-radius:4px;border:1px solid rgba(60,60,60,.08)}
+.side{display:grid;gap:14px}
+.status-panel{padding:17px}
+.status-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.status-top strong{font-size:14px}
+.hearts{font-size:19px;letter-spacing:2px;white-space:nowrap}
+.progress{height:9px;border-radius:99px;background:#eee8df;overflow:hidden;margin:12px 0 7px}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#7bb7a1,#287d76);border-radius:99px;transition:width .2s}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:750}
+.bubble{margin-top:14px;padding:13px 13px 13px 14px;background:#f5f0e8;border-radius:15px;color:#43545a;font-size:13px;line-height:1.65;min-height:72px;position:relative}
+.bubble:before{content:"🐾";position:absolute;left:12px;top:-12px;font-size:15px;background:var(--panel);border-radius:50%;padding:2px}
+.bubble b{color:#246d66}
+.tools-panel{padding:17px}
+.tools-panel h3{margin:0 0 11px;font-size:14px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-btn,.action-btn{border:1px solid #e2d9cd;background:#fffdf9;color:#42535a;border-radius:13px;padding:11px 9px;font-size:13px;font-weight:850;cursor:pointer;transition:.15s}
+.tool-btn.active{background:#e8f3ef;border-color:#75aca0;color:#1f655d;box-shadow:inset 0 0 0 1px #75aca0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.action-btn.primary{background:var(--teal);border-color:var(--teal);color:white}
+.action-btn.primary:hover{background:var(--teal-dark)}
+.action-btn:disabled{opacity:.42;cursor:not-allowed}
+.help-panel{padding:17px}
+.help-panel h3{margin:0 0 8px;font-size:14px}
+.rules{margin:0;padding-left:18px;color:#5c6b70;font-size:12px;line-height:1.75}
+.rules b{color:#34484e}
+.foot{margin:17px 4px 0;color:#889197;font-size:10px;line-height:1.5;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#253a3c;color:#fff;padding:11px 16px;border-radius:99px;font-size:13px;font-weight:750;box-shadow:0 6px 18px rgba(0,0,0,.2);transition:.2s;z-index:9;max-width:calc(100vw - 30px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:rgba(33,45,46,.44);display:none;place-items:center;padding:20px;z-index:10}
+.overlay.show{display:grid}
+.dialog{width:min(100%,360px);background:#fffdf8;border:1px solid #e7ddd0;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 70px rgba(15,30,30,.24)}
+.dialog .big{font-size:46px}
+.dialog h2{margin:8px 0;font-size:23px}
+.dialog p{color:#627177;font-size:13px;line-height:1.65;margin:0 0 17px}
+.dialog button{width:100%;border:0;border-radius:14px;padding:13px;background:var(--teal);color:white;font-weight:900;cursor:pointer}
+@media(max-width:720px){.app{padding:17px 12px 25px}.layout{grid-template-columns:1fr;gap:12px}.board-panel{padding:14px}.side{grid-template-columns:1fr 1fr}.status-panel{grid-column:1/-1}.help-panel{grid-column:1/-1}.board{gap:3px}.cell{border-radius:8px}.panel{border-radius:20px}}
+@media(max-width:380px){.side{grid-template-columns:1fr}.status-panel,.help-panel{grid-column:auto}.pill{display:none}.board-shell{grid-template-columns:18px 1fr;gap:3px}.board{gap:2px}.cell{border-radius:6px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">🐈</div><div><h1>ねこ数独</h1><p class="sub">Neko Logic · ねこを7匹そろえよう</p></div></div>
+    <div class="pill">ひらめきロジックパズル</div>
+  </header>
+  <div class="layout">
+    <section class="panel board-panel" aria-label="ゲーム盤">
+      <div class="panel-head"><h2>ねこのおひるねマップ</h2><span class="level">LEVEL 01 · 7×7</span></div>
+      <div class="board-wrap">
+        <div class="board-shell">
+          <div class="col-labels" id="colLabels"></div>
+          <div class="row-labels" id="rowLabels"></div>
+          <div class="board" id="board" role="grid" aria-label="7行7列のゲーム盤"></div>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <aside class="side">
+      <section class="panel status-panel">
+        <div class="status-top"><strong>🐾 ねこを集めよう</strong><div class="hearts" id="hearts" aria-label="残りライフ">♥ ♥ ♥</div></div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="progress-meta"><span id="catCount">0 / 7 匹</span><span id="mistakeCount">ミス 0 / 3</span></div>
+        <div class="bubble" id="message" aria-live="polite">色のエリアを見ながら、まずは置けないマスに<strong>×</strong>をつけてみよう。確実な場所にねこを置いてね。</div>
+      </section>
+      <section class="panel tools-panel">
+        <h3>マスの操作</h3>
+        <div class="mode">
+          <button class="tool-btn active" id="xMode" type="button" aria-pressed="true">×　消去マーク</button>
+          <button class="tool-btn" id="catMode" type="button" aria-pressed="false">🐈　ねこを置く</button>
+        </div>
+        <div class="actions">
+          <button class="action-btn primary" id="hintBtn" type="button">💡 ヒント</button>
+          <button class="action-btn" id="undoBtn" type="button">↶ 1手戻す</button>
+          <button class="action-btn" id="resetBtn" type="button">⟲ 最初から</button>
+          <button class="action-btn" id="clearMarksBtn" type="button">×印を消す</button>
+        </div>
+      </section>
+      <section class="panel help-panel">
+        <h3>ルールは3つ</h3>
+        <ol class="rules">
+          <li><b>色エリアに1匹</b>ずつ置く。</li>
+          <li><b>縦・横に1匹まで</b>。同じ行・列には置けない。</li>
+          <li><b>隣り合いは禁止</b>。斜めを含む周囲8マスにも置けない。</li>
+        </ol>
+      </section>
+    </aside>
+  </div>
+  <p class="foot">×はメモなので自由につけたり消したりできます。ねこを置くと、同じ行・列・色エリアと周囲のマスに×が自動でつきます。</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+  <div class="dialog"><div class="big" id="dialogEmoji">😺</div><h2 id="dialogTitle">クリア！</h2><p id="dialogText">7匹のねこが集まったよ。</p><button id="playAgainBtn" type="button">もう一度遊ぶ</button></div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const N = 7;
+  const regions = [
+    [0,0,0,0,1,2,2],
+    [0,1,1,1,1,1,2],
+    [0,0,1,2,2,2,2],
+    [0,0,1,2,2,2,3],
+    [0,4,4,2,2,3,3],
+    [4,4,4,5,3,3,3],
+    [4,4,5,5,6,6,6]
+  ];
+  const regionNames = ['さくら','ソーダ','レモン','ミント','ラベンダー','アプリコット','マリン'];
+  const colors = ['var(--r0)','var(--r1)','var(--r2)','var(--r3)','var(--r4)','var(--r5)','var(--r6)'];
+  const boardEl = document.getElementById('board');
+  const colLabels = document.getElementById('colLabels');
+  const rowLabels = document.getElementById('rowLabels');
+  const legend = document.getElementById('legend');
+  const message = document.getElementById('message');
+  const toast = document.getElementById('toast');
+  const overlay = document.getElementById('overlay');
+  let mode = 'x';
+  let cats = new Set();
+  let manualXs = new Set();
+  let mistakes = 0;
+  let hintCell = -1;
+  let history = [];
+  let gameOver = false;
+  let toastTimer = null;
+
+  const idx = (r,c) => r*N+c;
+  const rc = i => [Math.floor(i/N), i%N];
+  const regionOf = i => { const [r,c] = rc(i); return regions[r][c]; };
+  const save = () => history.push({cats:new Set(cats), manualXs:new Set(manualXs), mistakes, hintCell});
+  const say = html => { message.innerHTML = html; };
+  function notify(text){
+    toast.textContent = text; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>toast.classList.remove('show'),2100);
+  }
+  function setMode(next){
+    mode = next;
+    document.getElementById('xMode').classList.toggle('active',mode==='x');
+    document.getElementById('catMode').classList.toggle('active',mode==='cat');
+    document.getElementById('xMode').setAttribute('aria-pressed',String(mode==='x'));
+    document.getElementById('catMode').setAttribute('aria-pressed',String(mode==='cat'));
+    say(mode==='x' ? '置けないと思うマスを<strong>×</strong>でメモしよう。×は何度でもつけ外しできるよ。' : 'ねこを置くモードだよ。行・列・色エリア・隣接ルールを確認してから置いてね。');
+  }
+  function validPartial(testCats, xs){
+    const rowFixed = Array(N).fill(-1);
+    const fixedCols = new Set();
+    const fixedRegions = new Set();
+    for(const i of testCats){
+      if(xs.has(i)) return false;
+      const [r,c] = rc(i), reg = regionOf(i);
+      if(rowFixed[r] !== -1 || fixedCols.has(c) || fixedRegions.has(reg)) return false;
+      rowFixed[r] = c; fixedCols.add(c); fixedRegions.add(reg);
+    }
+    // DFS by row. The previous row is enough for the 8-neighbour rule.
+    const sol = Array(N).fill(-1);
+    function dfs(r, cols, regs, previousCol){
+      if(r===N) return true;
+      const options = rowFixed[r] === -1 ? [0,1,2,3,4,5,6] : [rowFixed[r]];
+      for(const c of options){
+        const cell = idx(r,c), reg = regionOf(cell);
+        if(xs.has(cell) || cols.has(c) || regs.has(reg)) continue;
+        if(previousCol !== -1 && Math.abs(c-previousCol)<=1) continue;
+        sol[r]=c;
+        const nextCols = new Set(cols); nextCols.add(c);
+        const nextRegs = new Set(regs); nextRegs.add(reg);
+        if(dfs(r+1,nextCols,nextRegs,c)) return true;
+      }
+      sol[r]=-1;
+      return false;
+    }
+    return dfs(0,new Set(),new Set(),-1) ? sol : null;
+  }
+  function directlyBlocked(i){
+    const [r,c] = rc(i);
+    for(const cat of cats){
+      const [cr,cc] = rc(cat);
+      if(r===cr || c===cc || regionOf(i)===regionOf(cat) || (Math.abs(r-cr)<=1 && Math.abs(c-cc)<=1)) return true;
+    }
+    return false;
+  }
+  function autoCross(i){
+    if(cats.has(i)) return false;
+    return directlyBlocked(i);
+  }
+  function render(){
+    boardEl.innerHTML='';
+    for(let r=0;r<N;r++){
+      for(let c=0;c<N;c++){
+        const i=idx(r,c), cell=document.createElement('button');
+        cell.type='button'; cell.className='cell'; cell.style.setProperty('--region',colors[regions[r][c]]);
+        cell.setAttribute('role','gridcell');
+        const name=`${r+1}行${String.fromCharCode(65+c)}列、${regionNames[regions[r][c]]}`;
+        cell.setAttribute('aria-label',name+(cats.has(i)?'、ねこ':manualXs.has(i)||autoCross(i)?'、消去':'、未選択'));
+        if(cats.has(i)){ cell.classList.add('cat'); cell.innerHTML='<span class="cat" aria-hidden="true">🐈</span>'; }
+        else if(autoCross(i)){ cell.classList.add('auto'); cell.innerHTML='<span class="mark" aria-hidden="true">×</span>'; }
+        else if(manualXs.has(i)){ cell.innerHTML='<span class="mark" aria-hidden="true">×</span>'; }
+        if(hintCell===i && !cats.has(i)) cell.classList.add('hint');
+        cell.disabled=gameOver || cats.has(i) || (autoCross(i) && mode==='cat');
+        cell.addEventListener('click',()=>play(i,cell));
+        boardEl.appendChild(cell);
+      }
+    }
+    document.getElementById('catCount').textContent=`${cats.size} / 7 匹`;
+    document.getElementById('progressBar').style.width=`${cats.size/N*100}%`;
+    document.getElementById('hearts').textContent='♥ '.repeat(Math.max(0,3-mistakes)).trim() || '♡ ♡ ♡';
+    document.getElementById('mistakeCount').textContent=`ミス ${mistakes} / 3`;
+    document.getElementById('undoBtn').disabled=history.length===0 || gameOver;
+    document.getElementById('clearMarksBtn').disabled=manualXs.size===0 || gameOver;
+    document.getElementById('hintBtn').disabled=gameOver || cats.size===N;
+    document.getElementById('resetBtn').disabled=false;
+  }
+  function play(i, cell){
+    if(gameOver || cats.has(i)) return;
+    if(mode==='x'){
+      if(autoCross(i)){ notify('ここはすでに消去済みだよ'); return; }
+      save(); hintCell=-1;
+      if(manualXs.has(i)) manualXs.delete(i); else manualXs.add(i);
+      const completion=validPartial(cats,manualXs);
+      if(!completion) say('この×で候補がなくなったかも。別のマスの×を外してみてね。');
+      else say('OK、×をメモしたよ。残った候補を見比べてみよう。');
+      render(); return;
+    }
+    if(directlyBlocked(i)){ notify('そのマスはルール上、ねこを置けないよ'); return; }
+    save(); hintCell=-1;
+    const attempt=new Set(cats); attempt.add(i);
+    const completion=validPartial(attempt,manualXs);
+    if(!completion){
+      mistakes++;
+      cell.classList.add('wrong');
+      if(mistakes>=3){
+        gameOver=true; render();
+        showDialog('🙀','ちょっと休憩！','ミスが3回になったよ。盤面をリセットして、もう一度じっくり挑戦しよう。','リトライ');
+        return;
+      }
+      say(`そこに置くと残りのねこが配置できなくなっちゃう。別の候補を探そう。<strong>残り${3-mistakes}回</strong>だよ。`);
+      render(); return;
+    }
+    cats=attempt;
+    if(cats.size===N){
+      gameOver=true; render();
+      showDialog('😻','ぜんぶそろった！','7匹のねこが、行・列・色エリアに1匹ずつ。しかもお隣同士にならずに集合できたよ。','もう一度遊ぶ');
+      return;
+    }
+    say(`いい場所！ <strong>${regionNames[regionOf(i)]}</strong>エリアにねこが座ったよ。行・列・色エリアと周囲8マスは自動で×になるよ。`);
+    render();
+  }
+  function showDialog(emoji,title,text,button){
+    document.getElementById('dialogEmoji').textContent=emoji;
+    document.getElementById('dialogTitle').textContent=title;
+    document.getElementById('dialogText').textContent=text;
+    document.getElementById('playAgainBtn').textContent=button;
+    overlay.classList.add('show');
+  }
+  function reset(){
+    cats=new Set();manualXs=new Set();mistakes=0;hintCell=-1;history=[];gameOver=false;overlay.classList.remove('show');
+    setMode('x');say('色のエリアを見ながら、まずは置けないマスに<strong>×</strong>をつけてみよう。確実な場所にねこを置いてね。');render();
+  }
+  function hint(){
+    const sol=validPartial(cats,manualXs);
+    if(!sol){say('今の×メモだと解が見つからないよ。いくつか×を外して、候補を戻してみよう。');notify('×のメモを見直してみてね');return;}
+    const row=cats.size<N?sol.findIndex((c,r)=>!Array.from(cats).some(i=>rc(i)[0]===r)):-1;
+    if(row<0)return;
+    const target=idx(row,sol[row]);hintCell=target;
+    const [r,c]=rc(target);
+    say(`ヒント：<strong>${r+1}行 ${String.fromCharCode(65+c)}列</strong>は、今の配置と×メモを守りながら完成できる候補のひとつだよ。光っているマスを確認してね。`);
+    render();
+  }
+  function undo(){
+    if(!history.length || gameOver)return;
+    const prev=history.pop();cats=prev.cats;manualXs=prev.manualXs;mistakes=prev.mistakes;hintCell=prev.hintCell;
+    say('1手戻したよ。');render();
+  }
+  function clearMarks(){
+    if(!manualXs.size || gameOver)return;
+    save();manualXs.clear();hintCell=-1;say('自分でつけた×メモをすべて消したよ。');render();
+  }
+  for(let c=0;c<N;c++){const el=document.createElement('span');el.textContent=String.fromCharCode(65+c);colLabels.appendChild(el);}
+  for(let r=1;r<=N;r++){const el=document.createElement('span');el.textContent=r;rowLabels.appendChild(el);}
+  regionNames.forEach((name,i)=>{const item=document.createElement('span');item.className='legend-item';const dot=document.createElement('i');dot.className='dot';dot.style.background=colors[i];item.append(dot,document.createTextNode(name));legend.appendChild(item);});
+  document.getElementById('xMode').addEventListener('click',()=>setMode('x'));
+  document.getElementById('catMode').addEventListener('click',()=>setMode('cat'));
+  document.getElementById('hintBtn').addEventListener('click',hint);
+  document.getElementById('undoBtn').addEventListener('click',undo);
+  document.getElementById('resetBtn').addEventListener('click',()=>{
+    if(cats.size||manualXs.size||mistakes) showDialog('🐾','最初からやり直す？','今の盤面とメモはリセットされるよ。','リセットする');
+    else reset();
+  });
+  document.getElementById('clearMarksBtn').addEventListener('click',clearMarks);
+  document.getElementById('playAgainBtn').addEventListener('click',reset);
+  render();
+})();
+</script>
+</body>
+</html>
