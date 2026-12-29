@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f2eb">
+<meta name="theme-color" content="#172832">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
+<link rel="shortcut icon" href="favicon.svg?v=1">
+<link rel="apple-touch-icon" href="favicon.svg?v=1">
+<link rel="manifest" href="site.webmanifest">
 <title>ねこ数独 | Neko Logic</title>
 <style>
 :root{
@@ -17,7 +21,8 @@ button{font:inherit}
 .app{width:min(100%,900px);margin:0 auto;padding:24px 18px 34px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:16px;background:#f3dfcc;display:grid;place-items:center;font-size:29px;box-shadow:inset 0 0 0 1px #ead5c0}
+.logo{width:48px;height:48px;border-radius:16px;background:#172832;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 5px 14px rgba(23,40,50,.18)}
+.logo-mark{display:block;width:35px;height:35px;color:#fff}
 h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-weight:900;letter-spacing:.02em}
 .sub{margin:5px 0 0;color:var(--muted);font-size:13px;font-weight:650}
 .pill{border:1px solid #d9e7df;background:#edf6ef;color:#386b54;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}
@@ -39,7 +44,8 @@ h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-weight:900;lette
 .cell .mark{font-size:clamp(17px,3.4vw,25px);color:#63727a;opacity:.72;line-height:1}
 .cell.auto .mark{opacity:.4}
 .cell.cat{background:linear-gradient(145deg,#fff6e9,#f7e4d3)!important;box-shadow:inset 0 0 0 2px #d99d69}
-.cell.cat .cat{filter:drop-shadow(0 2px 1px rgba(80,50,20,.12));font-size:clamp(20px,4.2vw,31px)}
+.cell.cat .cat{display:grid;place-items:center;filter:drop-shadow(0 2px 1px rgba(80,50,20,.12))}
+.cell.cat .cat-mark{display:block;width:1.1em;height:1.1em;color:#34444a}
 .cell.hint{box-shadow:inset 0 0 0 3px #287d76,0 0 0 3px rgba(40,125,118,.14);z-index:1;animation:pulse 1s ease-in-out infinite alternate}
 .cell.wrong{animation:shake .25s linear}
 @keyframes pulse{to{filter:brightness(1.08)}}
@@ -88,7 +94,7 @@ h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-weight:900;lette
 <body>
 <main class="app">
   <header class="top">
-    <div class="brand"><div class="logo">🐈</div><div><h1>ねこ数独</h1><p class="sub">Neko Logic · ねこを7匹そろえよう</p></div></div>
+    <div class="brand"><div class="logo"><svg class="logo-mark" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M162 366C122 352 101 323 105 286C109 250 135 221 164 211C178 206 193 217 190 232C187 246 173 249 162 259C144 275 143 300 154 317C166 339 190 345 211 338C198 309 194 282 198 258C203 231 221 212 242 201V146C242 125 259 140 282 164C297 158 312 157 327 164L350 140C368 125 368 146 368 146V203C385 221 394 247 392 274C389 324 359 357 320 369C289 379 227 379 194 374Z"/><g fill="currentColor"><ellipse cx="423" cy="213" rx="18" ry="24"/><ellipse cx="460" cy="239" rx="17" ry="23"/><ellipse cx="405" cy="256" rx="17" ry="22"/><ellipse cx="443" cy="283" rx="29" ry="22"/></g></svg></div><div><h1>ねこ数独</h1><p class="sub">Neko Logic · ねこを7匹そろえよう</p></div></div>
     <div class="pill">ひらめきロジックパズル</div>
   </header>
   <div class="layout">
@@ -114,7 +120,7 @@ h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-weight:900;lette
         <h3>マスの操作</h3>
         <div class="mode">
           <button class="tool-btn active" id="xMode" type="button" aria-pressed="true">×　消去マーク</button>
-          <button class="tool-btn" id="catMode" type="button" aria-pressed="false">🐈　ねこを置く</button>
+          <button class="tool-btn" id="catMode" type="button" aria-pressed="false"><svg class="cat-mark" style="width:18px;height:18px;vertical-align:-4px" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M162 366C122 352 101 323 105 286C109 250 135 221 164 211C178 206 193 217 190 232C187 246 173 249 162 259C144 275 143 300 154 317C166 339 190 345 211 338C198 309 194 282 198 258C203 231 221 212 242 201V146C242 125 259 140 282 164C297 158 312 157 327 164L350 140C368 125 368 146 368 146V203C385 221 394 247 392 274C389 324 359 357 320 369C289 379 227 379 194 374Z"/></svg>　ねこを置く</button>
         </div>
         <div class="actions">
           <button class="action-btn primary" id="hintBtn" type="button">💡 ヒント</button>
@@ -237,7 +243,7 @@ h1{font-size:clamp(22px,4vw,30px);line-height:1.1;margin:0;font-weight:900;lette
         cell.setAttribute('role','gridcell');
         const name=`${r+1}行${String.fromCharCode(65+c)}列、${regionNames[regions[r][c]]}`;
         cell.setAttribute('aria-label',name+(cats.has(i)?'、ねこ':manualXs.has(i)||autoCross(i)?'、消去':'、未選択'));
-        if(cats.has(i)){ cell.classList.add('cat'); cell.innerHTML='<span class="cat" aria-hidden="true">🐈</span>'; }
+        if(cats.has(i)){ cell.classList.add('cat'); cell.innerHTML='<span class="cat" aria-hidden="true"><svg class="cat-mark" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M162 366C122 352 101 323 105 286C109 250 135 221 164 211C178 206 193 217 190 232C187 246 173 249 162 259C144 275 143 300 154 317C166 339 190 345 211 338C198 309 194 282 198 258C203 231 221 212 242 201V146C242 125 259 140 282 164C297 158 312 157 327 164L350 140C368 125 368 146 368 146V203C385 221 394 247 392 274C389 324 359 357 320 369C289 379 227 379 194 374Z"/></svg></span>'; }
         else if(autoCross(i)){ cell.classList.add('auto'); cell.innerHTML='<span class="mark" aria-hidden="true">×</span>'; }
         else if(manualXs.has(i)){ cell.innerHTML='<span class="mark" aria-hidden="true">×</span>'; }
         if(hintCell===i && !cats.has(i)) cell.classList.add('hint');
