@@ -10,7 +10,7 @@
 <link rel="shortcut icon" href="./favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>普通免許AT 学科・技能マスター v8.0.1</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>普通免許AT 学科・技能マスター v8.0.2</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="./rms-ui.css">
 
 
@@ -1988,7 +1988,7 @@ body.dls-workspace-mode .skip-link:focus-visible{
 /* ===== legacy layout block boundary ===== */
 
 
-/* DLS v8.0.1: targeted contrast for section headings and secondary title labels.
+/* DLS v8.0.2: targeted contrast for section headings and secondary title labels.
    Correct the legacy pale text tokens on the now-light study canvas. */
 body.dls-workspace-mode #main-content#main-content :is(h2,h3,h4,h5,h6){
  color:#17383a!important;
@@ -5916,7 +5916,7 @@ body.dls-workspace-mode #main-content .dls-journey-step.is-current{
 
 
 /* ==========================================================
-   DLS v8.0.1 UNIFIED NAVY / TEAL DESIGN SYSTEM
+   DLS v8.0.2 UNIFIED NAVY / TEAL DESIGN SYSTEM
    Keep the established layout and learning logic. Replace the
    conflicting light/dark legacy color layers with one final palette.
    ========================================================== */
@@ -6353,16 +6353,260 @@ body.dls-workspace-mode .license-sync-overlay{background:rgba(6,16,23,.78)!impor
  }
 }
 
+
+
+/* ==========================================================
+   DLS v8.0.2 LEGACY-CASCADE NORMALIZER
+   Normalize every descendant first. Restore semantic colors and
+   surfaces below. This prevents old component selectors from
+   leaving pale-on-pale or dark-on-dark text combinations.
+   ========================================================== */
+body.dls-workspace-mode #main-content#main-content :where(*) {
+  color:#d8e5e2!important;
+  -webkit-text-fill-color:currentColor!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content#main-content :where(h1,h2,h3,h4,h5,h6,strong,b,summary) {
+  color:#f2f7f6!important;
+  -webkit-text-fill-color:#f2f7f6!important;
+  font-weight:650!important;
+}
+body.dls-workspace-mode #main-content#main-content :where(p,li,dt,dd,label,figcaption,caption,th,td,legend) {
+  color:#d8e5e2!important;
+  -webkit-text-fill-color:#d8e5e2!important;
+}
+body.dls-workspace-mode #main-content#main-content :where(small,.small,.muted,.caption,.note,.help-text,.description,.desc,.dls-subtle,.rms-subtle,.kon-small,.kon-date,.km-point-detail,.km-number-note,.km-actions-caption,.fine-out-of-scope,.rms-disclaimer) {
+  color:#b6cac6!important;
+  -webkit-text-fill-color:#b6cac6!important;
+  opacity:1!important;
+  font-size:13px!important;
+}
+body.dls-workspace-mode #main-content#main-content :where(.eyebrow,.sec-label,.section-title,.dls-kicker,.lesson-kicker,.track-eyebrow,.home-kicker,.rms-kicker,.dls-section-kicker,.dls-daily-meta,.dls-path-eyebrow,.dls-workspace-eyebrow) {
+  color:#79ddd2!important;
+  -webkit-text-fill-color:#79ddd2!important;
+  font-weight:700!important;
+  letter-spacing:.08em!important;
+  opacity:1!important;
+}
+body.dls-workspace-mode #main-content#main-content :where(a:not(.btn):not(.choice)) {
+  color:#8ce5dc!important;
+  -webkit-text-fill-color:#8ce5dc!important;
+  text-decoration-color:#508f88!important;
+}
+body.dls-workspace-mode #main-content#main-content :where(a:not(.btn):not(.choice):hover) {
+  color:#c0fff4!important;
+  -webkit-text-fill-color:#c0fff4!important;
+}
+
+/* Every meaningful content surface uses the same dark neutral family. */
+body.dls-workspace-mode #main-content#main-content :is(
+ .panel,section.panel,.home-dashboard,.card,.stat,.quizbox,.hazard-figure,
+ .hazard-statement,.dls-workspace-header,.dls-habit-main,.dls-habit-insights>div,
+ .dls-habit-streak,.dls-current-card,.dls-priority-card,.dls-daily-board,
+ .dls-session-insight,.dls-phase-sequence,.dls-academic-hub,.dls-rms-guide,
+ .dls-skill-progress,.dls-hub-card,.dls-fine-cell,.learning-grade-block,
+ .lesson-route-card,.skill-plan-card,.dls-rms-guide-grid>div,
+ .dls-skill-progress-item,.dls-session-insight-grid>div,.settings-note-grid>div,
+ .km-memory-card,.km-number-card,.km-path-step,.kon-stage,.reviewitem,
+ .dls-journey-step,.home-shortcut,.home-focus,.home-stat,.dls-trend-col,
+ .fine-purpose-grid>div,.dls-hub-heading,.dls-rms-guide-heading,
+ .dls-session-top,.dls-section-heading,.dls-fine-map-head,
+ .dls-skill-progress-head,.lesson-hero,.lesson-route-head,
+ .lesson-training-principle,.lesson-independent-note,.kon-hero,
+ .rms-launch,.rms-study-panel,.rms-player,.rms-summary,.rms-reference-item,
+ .rms-set-button,.rms-metric,.rms-resume,.rms-visuals,.controller-strip,
+ .sync-strip,.license-sync-dialog
+) {
+  background:#172832!important;
+  background-color:#172832!important;
+  background-image:none!important;
+  color:#d8e5e2!important;
+  border-color:#3a555f!important;
+  box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(
+ .home-dashboard,.dls-habit-main,.dls-current-card,.dls-priority-card,
+ .dls-daily-board,.dls-session-insight,.dls-phase-sequence,.dls-academic-hub,
+ .dls-rms-guide,.dls-skill-progress,.rms-player
+) {
+  background:#1b2f39!important;
+  background-color:#1b2f39!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(
+ .dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,.dls-section-heading,
+ .dls-fine-map-head,.dls-skill-progress-head,.rms-player-top
+) {
+  background:#233b45!important;
+  background-color:#233b45!important;
+}
+
+/* Nested text roles are re-applied after normalization. */
+body.dls-workspace-mode #main-content#main-content :is(
+ .dls-path-heading h2,.dls-habit-copy h3,.dls-current-card h3,
+ .dls-priority-card h3,.dls-hub-heading strong,.dls-rms-guide-heading strong,
+ .dls-hub-card h3,.dls-hub-card h4,.dls-hub-card strong,
+ .dls-fine-cell h3,.dls-fine-cell h4,.dls-fine-cell strong,
+ .km-point h3,.km-point h4,.km-path-step strong,.km-number-card strong,
+ .dls-journey-name,.home-stat strong,.home-focus strong,
+ .rms-qtitle,.rms-summary-score,.resultbig,.timer,.qtext
+) {
+  color:#f2f7f6!important;
+  -webkit-text-fill-color:#f2f7f6!important;
+  text-shadow:none!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(
+ .dls-path-heading p,.dls-habit-copy p,.dls-current-card>p,
+ .dls-priority-card p,.dls-hub-card p,.dls-hub-card small,
+ .dls-fine-cell p,.dls-fine-cell small,.km-point-detail,
+ .home-stat span,.home-stat small,.home-focus small,
+ .rms-launch p,.rms-metric span,.rms-set-button span,
+ .rms-disclaimer,.rms-resume span
+) {
+  color:#b6cac6!important;
+  -webkit-text-fill-color:#b6cac6!important;
+  opacity:1!important;
+}
+body.dls-workspace-mode #main-content#main-content .dls-habit-streak {
+  background:#214b49!important;
+  border:1px solid #4d817b!important;
+  color:#bff3eb!important;
+}
+body.dls-workspace-mode #main-content#main-content .dls-habit-streak :is(span,strong,em,small) {
+  color:#bff3eb!important;
+  -webkit-text-fill-color:#bff3eb!important;
+}
+
+/* Functional controls remain visually obvious and fully legible. */
+body.dls-workspace-mode #main-content#main-content :is(button,.btn,.rms-tab,.rms-small-btn,.choice,.rms-answer-btn) {
+  color:#e5f2ef!important;
+  -webkit-text-fill-color:#e5f2ef!important;
+  background:#263d47!important;
+  background-color:#263d47!important;
+  border:1px solid #4b6870!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(.btn:not(.secondary):not(.red):not(:disabled),.home-primary,.exam-start-btn,.next-btn,.skill-plan-go,.dls-priority-button,.kon-button) {
+  background:#167b74!important;
+  background-color:#167b74!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  border-color:#49a99f!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(button:disabled,.btn:disabled,[aria-disabled="true"]) {
+  opacity:1!important;
+  background:#2a3940!important;
+  background-color:#2a3940!important;
+  color:#b3c3c0!important;
+  -webkit-text-fill-color:#b3c3c0!important;
+  border-color:#455962!important;
+  cursor:not-allowed!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(.choice:has(input:checked),.rms-tab.active,.rms-tab[aria-selected="true"]) {
+  background:#214b49!important;
+  background-color:#214b49!important;
+  color:#d1fff6!important;
+  -webkit-text-fill-color:#d1fff6!important;
+  border:1px solid #69c9bf!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(input,select,textarea,.license-sync-input) {
+  color:#eff7f5!important;
+  -webkit-text-fill-color:#eff7f5!important;
+  background:#1b303a!important;
+  background-color:#1b303a!important;
+  border:1px solid #4a6670!important;
+  color-scheme:dark!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(input,textarea)::placeholder {
+  color:#a9bfba!important;
+  -webkit-text-fill-color:#a9bfba!important;
+  opacity:1!important;
+}
+body.dls-workspace-mode #main-content#main-content select option {
+  background:#1b303a!important;
+  color:#eff7f5!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(input[type="checkbox"],input[type="radio"]) {
+  accent-color:#79ddd2!important;
+}
+
+/* Status feedback: distinct hues on dark surfaces. */
+body.dls-workspace-mode #main-content#main-content :is(.alert,.qfeedback,.instant-feedback,.skill-note,.incomplete-note,.kon-warning,.warning-note,.rms-inline-note,.rms-feedback,.rms-hazard-row) {
+  background:#203b3b!important;
+  background-color:#203b3b!important;
+  color:#d9eeeb!important;
+  border-color:#426a67!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(.alert.warning,.skill-note.caution,.incomplete-note,.kon-warning,.warning-note,.rms-inline-note) {
+  background:#443a28!important;
+  background-color:#443a28!important;
+  color:#f4d18c!important;
+  border-color:#806b45!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(.alert.red,.qfeedback.bad,.instant-feedback.bad,.review-status.bad,.tag.red,.pill.red,.rms-feedback.bad,.rms-hazard-row.bad) {
+  background:#482d32!important;
+  background-color:#482d32!important;
+  color:#ffb8b8!important;
+  border-color:#80535a!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(.alert:not(.red):not(.warning),.qfeedback.good,.instant-feedback.good,.review-status.good,.tag.green,.pill.green,.completed-round-note,.rms-feedback.good,.rms-hazard-row.good) {
+  background:#203c33!important;
+  background-color:#203c33!important;
+  color:#a5e2c1!important;
+  border-color:#4b7864!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(.alert,.qfeedback,.instant-feedback,.skill-note,.incomplete-note,.kon-warning,.warning-note,.rms-inline-note,.rms-feedback,.rms-hazard-row) :is(strong,b,p,span,li,small) {
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+
+/* Tables, SVG labels, progress and focus rings. */
+body.dls-workspace-mode #main-content#main-content th {
+  background:#263d47!important;
+  background-color:#263d47!important;
+  color:#e6f1ee!important;
+  -webkit-text-fill-color:#e6f1ee!important;
+  border-color:#405b64!important;
+}
+body.dls-workspace-mode #main-content#main-content td {
+  background:#1a2c35!important;
+  background-color:#1a2c35!important;
+  color:#d8e5e2!important;
+  -webkit-text-fill-color:#d8e5e2!important;
+  border-color:#354e58!important;
+}
+body.dls-workspace-mode #main-content#main-content svg text {
+  fill:#d8e5e2!important;
+  opacity:1!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(.progress,.bar,.round-progress-track,.dls-meter-track,.dls-trend-track,.dls-fine-cell-meter) {
+  background:#344952!important;
+  background-color:#344952!important;
+}
+body.dls-workspace-mode #main-content#main-content :is(.progress span,.bar i,.round-progress-track span,.dls-meter-fill,.dls-meter i) {
+  background:#55bdb2!important;
+  background-color:#55bdb2!important;
+}
+body.dls-workspace-mode #main-content#main-content :focus-visible {
+  outline:2px solid #79ddd2!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 4px rgba(121,221,210,.18)!important;
+}
+
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
 <header class="hero">
  <div style="display:flex;align-items:center;gap:13px;margin:0 0 12px">
   <img src="./icon-192.png" width="64" height="64" alt="DLS Study: 本から目標へ進む道を描いたアプリアイコン" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(5,23,66,.2);flex:none">
-  <div><div class="eyebrow">DLS STUDY SYSTEM / LEARN · PRACTICE · PASS</div><div class="hero-brandline">普通免許 AT一発試験・鴻巣専用アプリ v8.0.1</div></div>
+  <div><div class="eyebrow">DLS STUDY SYSTEM / LEARN · PRACTICE · PASS</div><div class="hero-brandline">普通免許 AT一発試験・鴻巣専用アプリ v8.0.2</div></div>
  </div>
  <div class="meta"><span class="tag blue">埼玉県・鴻巣一発試験専用 / 2026年12月26日更新</span><span class="tag">普通車 AT限定想定</span><span class="tag">ローカル保存＋クラウド同期</span><span class="tag">学科特化・技能補助</span></div>
- <h1>普通免許 AT一発試験<br>鴻巣ルート・学科マスター v8.0.1</h1>
+ <h1>普通免許 AT一発試験<br>鴻巣ルート・学科マスター v8.0.2</h1>
  <p class="lead">埼玉県警・鴻巣運転免許センターでの普通AT直接受験に特化。仮免・本免の学科演習、危険予測イラスト、公式配分模試、誤答復習に加え、取得ロードマップ、受験予約、持参物、路上練習ログ、費用、鴻巣での技能練習先を一元管理します。問題は公式出題基準に沿ったオリジナル練習問題です。</p>
 </header>
 
