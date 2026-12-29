@@ -21,7 +21,7 @@ tag='<script src="./rms-data.js"></script>'; assert h.count(tag)==1,h.count(tag)
 h=h.replace(tag,'<script data-inlined-asset="rms-assets">window.DLS_ASSETS='+json.dumps(assets)+';</script>\n<script data-inlined-asset="rms-data.js">\n'+data.replace('</script','<\\/script')+'\n</script>',1)
 tag='<script src="./rms-app.js"></script>'; assert h.count(tag)==1
 h=h.replace(tag,'<script data-inlined-asset="rms-app.js">\n'+app.replace('</script','<\\/script')+'\n</script>',1)
-h=h.replace('<!doctype html>','<!doctype html>\n<!-- DLS v8.3.0 single-file export: app, data and all RMS figures embedded. -->',1)
-out=sys.argv[1] if len(sys.argv)>1 else R+"exports/DLS_v8.3.0.html"
+h=h.replace('<!doctype html>','<!doctype html>\n<!-- DLS v8.3.1 single-file export: app, data and all RMS figures embedded. -->',1)
+out=sys.argv[1] if len(sys.argv)>1 else R+"exports/DLS_v8.3.1.html"
 open(out,'w',encoding='utf-8').write(h)
 print(out, len(h.encode())/1e6,'MB', 'remaining ./ refs:', sorted(set(re.findall(r'(?:src|href)="(\./[^"]+)"',h))))
