@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v8.3.0-navy-teal';
+const CACHE_NAME = 'license-study-shell-v8.3.1-navy-teal';
 const REMOTE_FIGURES = [
 "https://upload.wikimedia.org/wikipedia/commons/1/11/Japan_road_sign_321.svg",
 "https://upload.wikimedia.org/wikipedia/commons/1/13/Japan_road_sign_211.svg",

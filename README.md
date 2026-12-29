@@ -43,7 +43,7 @@ GitHub Pages は従来どおりリポジトリのルートを公開対象にし�
 2. 旧版の説明書・更新履歴・監査資料は `docs/` に保管する。過去の記録はGit履歴にも残す。
 3. 変更は作業ブランチで行い、差分と動作確認後にPull Requestで `main` へ統合する。
 4. 学習履歴キー、問題ID、Supabase接続設定、RMS画像の相対パスを無断で変更しない。
-5. 現行のHTML表示バージョンは v8.3.0 です（UIは dls-ui.css）。RMS学習画像は400点（v8.1.0で分割図版2組を結合）＋補助標識SVG 4点＋Wikimedia Commonsの標準標識図37点（パブリックドメイン、Service Workerがキャッシュ）。
+5. 現行のHTML表示バージョンは v8.3.1 です（UIは dls-ui.css）。RMS学習画像は400点（v8.1.0で分割図版2組を結合）＋補助標識SVG 4点＋Wikimedia Commonsの標準標識図37点（パブリックドメイン、Service Workerがキャッシュ）。
 
 ## 教材データと権利
 
@@ -56,6 +56,6 @@ GitHub Pages は従来どおりリポジトリのルートを公開対象にし�
 
 ## 単体HTML
 
-`python3 tools/build_standalone.py` で、図版を内蔵した `exports/DLS_v8.3.0.html` を生成します。
+`python3 tools/build_standalone.py` で、図版を内蔵した `exports/DLS_v8.3.1.html` を生成します。
 
 詳しい整理履歴は [docs/README.md](docs/README.md) を参照してください。

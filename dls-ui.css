@@ -1,6 +1,7 @@
 /* DLS v8.3.0 design layer — loaded last; overrides the legacy layers.
    Prefix P = html[data-ui="v83"] body:not(#_a):not(#_b):not(#_c)  (3 ids of specificity, beats legacy) */
 html[data-ui="v83"]{
+ --dls-font-ui:"Mulish","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;--dls-font-display:"Mulish","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
  --u-r-xs:8px;--u-r-sm:12px;--u-r-md:16px;--u-r-lg:22px;--u-r-pill:999px;
  --u-s1:4px;--u-s2:8px;--u-s3:12px;--u-s4:16px;--u-s5:20px;--u-s6:24px;--u-s8:32px;
  --u-pad-card:clamp(18px,2.4vw,28px);
@@ -9,7 +10,7 @@ html[data-ui="v83"]{
  --u-line:rgba(173,214,214,.16);--u-line-2:rgba(173,214,214,.28);
  --u-accent:#3fc1ad;--u-accent-ink:#06241f;--u-accent-soft:rgba(63,193,173,.14);
  --u-warn:#f0b659;--u-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px -18px rgba(0,0,0,.6);
- --u-font:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+ --u-font:"Mulish","Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
 }
 html[data-ui="v83"] body:not(#_a):not(#_b):not(#_c){font-family:var(--u-font)!important;line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;background:var(--u-bg)!important}
 
@@ -117,3 +118,7 @@ html[data-ui="v83"] body:not(#_a):not(#_b):not(#_c) .rms-player-top #rms-player-
 html[data-ui="v83"] body:not(#_a):not(#_b):not(#_c) .rms-player-top .rms-small-btn{white-space:nowrap;min-height:40px!important;padding:8px 14px!important}
 html[data-ui="v83"] body:not(#_a):not(#_b):not(#_c) .rms-player-top span{font-size:12px;color:var(--u-ink-3)}
 @media (max-width:900px){html[data-ui="v83"] body:not(#_a):not(#_b):not(#_c) .dls-workspace-header{position:relative!important;top:auto!important}}
+
+/* v8.3.1 typeface: Mulish (Latin, digits) + Zen Kaku Gothic New (Japanese), same as TOEIC */
+html[data-ui="v83"] body:not(#_a):not(#_b):not(#_c) :not(code):not(pre):not(kbd):not(samp):not(.mono){font-family:var(--u-font)!important}
+html[data-ui="v83"] body:not(#_a):not(#_b):not(#_c) :is(.rms-player-count,#rms-player-count,.dls-metric-value,.stat-value){font-variant-numeric:tabular-nums}
