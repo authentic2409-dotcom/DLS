@@ -1,25 +1,26 @@
 {
-  "id": "./",
-  "name": "普通免許AT・鴻巣一発試験マスター DLS v8.3.1",
-  "short_name": "DLS 8.0.2",
-  "description": "埼玉県・鴻巣の普通AT直接受験対策。学科演習、模試、教材、技能準備と取得ロードマップを統合した学習アプリ。",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#101a22",
-  "theme_color": "#102d39",
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    }
-  ]
+ "id": "./",
+ "name": "DLS 普通免許マスター（鴻巣・一発試験）",
+ "short_name": "DLS",
+ "description": "普通免許（AT限定）を独学で取るための教材。教科書・標識図鑑・学科問題・模試・技能・手続き。",
+ "lang": "ja",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f5f7",
+ "theme_color": "#0b57b7",
+ "icons": [
+  {
+   "src": "./icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "./icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
 }
