@@ -9,7 +9,7 @@ const qById=new Map(all.map(q=>[q.id,q]));
 const CURRENT_LAW_REVIEW_IDS=new Set(['rms-m02-72','rms-m06-39']);
 const el=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeAsset=p=>typeof p==='string'&&/^assets\/rms\/[A-Za-z0-9_.-]+$/.test(p)?'./'+p:null;
+const safeAsset=p=>{if(typeof p==='string'&&/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/[0-9a-f]\/[0-9a-f]{2}\/[A-Za-z0-9_.%()-]+\.svg$/.test(p))return p;if(typeof p!=='string'||!/^assets\/rms\/[A-Za-z0-9_.-]+$/.test(p))return null;const m=window.DLS_ASSETS;return m&&typeof m[p]==='string'?m[p]:'./'+p;};
 let state={tab:'p',screen:'home',session:null,feedback:null};
 const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const today=()=>dateKey(new Date());
@@ -18,7 +18,8 @@ function progress(){store.rmsProgress=store.rmsProgress&&typeof store.rmsProgres
 function updateMainResume(){if(typeof window.renderStudyDashboard==='function')window.renderStudyDashboard();}
 function sessionSave(){if(state.session){state.session.updatedAt=new Date().toISOString();store.rmsSession=state.session;}saveStore();updateMainResume();}
 function countProgress(){const p=progress(),vals=Object.values(p);return {attempted:vals.filter(x=>(x.attempts||0)>0).length,wrong:vals.filter(x=>(x.wrong||0)>0).length,due:vals.filter(x=>x.nextAt&&x.nextAt<=today()&&x.status!=='mastered').length,mastered:vals.filter(x=>x.status==='mastered').length};}
-function isQuestionScorable(q){return q&&'correct'in q&&!q.referenceOnly&&!CURRENT_LAW_REVIEW_IDS.has(q.id);}
+function isQuestionScorable(q){return q&&'correct'in q&&typeof q.correct==='boolean'&&!q.referenceOnly&&!q.figureMissing&&!CURRENT_LAW_REVIEW_IDS.has(q.id);}
+const FIGURE_MISSING_COUNT=all.filter(q=>q.figureMissing).length;
 function hasUsefulSourceExplanation(q){const x=String(q?.explanation||'').trim();return !!x&&!['項目','配布','解説','説明','答え'].includes(x);}
 function currentSpeedNote(q){
  if(!q)return '';
@@ -79,16 +80,16 @@ function startHazardAll(){
  startSession(qs,{title:'本免・危険予測40場面（RMS教材）',mode:'hazard-all',group:'m'});
 }
 function startRoundabout(){const qs=all.filter(q=>q.group==='環状交差点'&&q.source==='RMS 仮免学科'&&isQuestionScorable(q));startSession(shuffle(qs),{title:'仮免・環状交差点 追加10問',mode:'roundabout',group:'p'});}
-function startFullReference(){const qs=all.filter(q=>q.referenceOnly&&q.source==='RMS 本免学科').sort((a,b)=>String(a.no).localeCompare(String(b.no),'ja'));startSession(qs,{title:'本免・環状交差点 参考問題',mode:'reference',group:'m',reference:true});}
+function startFullReference(){referenceScreen();}
 function getCurrent(){const id=state.session?.queue?.[state.session.index];return id?qById.get(id):null;}
 function activeImages(q){const paths=q.group==='標識・標示'?(q.figureAssets||[]):(q.imageAssets||[]);return paths.map(safeAsset).filter(Boolean);}
 function renderHome(){
  roundStatus();
  const p=countProgress();
  const cat=state.tab;
- const total=cat==='p'?600:cat==='m'?838:52;
+ const total=cat==='p'?getQuestionsFor('p').reduce((n,q)=>n+itemProgressIds(q).length,0):cat==='m'?getQuestionsFor('m').reduce((n,q)=>n+itemProgressIds(q).length,0):getQuestionsFor('s').length;
  const scorable=cat==='p'?getQuestionsFor('p').length:cat==='m'?getQuestionsFor('m').length:getQuestionsFor('s').length;
- const learned=all.filter(q=>cat==='p'?(q.group==='仮免'&&q.type!=='roundabout-extra'&&/^([1-9]|[1-4][0-9]|50)$/.test(q.no)):cat==='m'?(q.group==='本免'&&(isQuestionScorable(q)||q.type==='hazard')):q.group==='標識・標示').reduce((sum,q)=>sum+itemProgressIds(q).filter(id=>(progress()[id]?.attempts||0)>0).length,0);
+ const learned=getQuestionsFor(cat).reduce((sum,q)=>sum+itemProgressIds(q).filter(id=>(progress()[id]?.attempts||0)>0).length,0);
  const setCount=cat==='p'?12:cat==='m'?8:1;
  const countSelect=el('rms-count-select');if(countSelect){countSelect.innerHTML='<option value="10">10問・短時間</option><option value="20" selected>20問・標準</option><option value="all">セット全問</option>';}
  const setList=el('rms-set-list');
@@ -109,8 +110,8 @@ function renderHome(){
  if(el('rms-metric-due'))el('rms-metric-due').textContent=p.due;
  if(el('rms-metric-mastered'))el('rms-metric-mastered').textContent=p.mastered;
  if(el('rms-category-title'))el('rms-category-title').textContent=cat==='p'?'仮免学科':cat==='m'?'本免学科':'標識・標示';
- if(el('rms-category-note'))el('rms-category-note').textContent=cat==='p'?'仮免：全12セット。各50問の正誤問題に加え、環状交差点の追加10問を別メニューで練習できます。':cat==='m'?'本免：全8セット。文章720問と危険予測40場面を収録。うち法改正後の条件に当てはめにくい旧教材2問は採点演習から一時除外しています。危険予測は3判断をまとめて解きます。':'標識・標示：52問。原本の図版を設問に合わせて表示します。';
- if(el('rms-category-count'))el('rms-category-count').textContent=cat==='m'?'718採点文章問題＋40場面／120判断':cat==='p'?'600採点問題':`${scorable.toLocaleString('ja-JP')}問`;
+ if(el('rms-category-note'))el('rms-category-note').textContent=cat==='p'?'仮免：全12セット。正誤問題に加え、環状交差点の追加10問を別メニューで練習できます。':cat==='m'?'本免：全8セット。文章問題と危険予測40場面を収録。法改正後の条件に当てはめにくい旧教材2問は採点演習から除外しています。原本で図版が欠けていた71問は、同一設問の図版または標準の標識図で補っています。危険予測は3判断をまとめて解きます。':'標識・標示：52問。原本の図版を設問に合わせて表示します。';
+ if(el('rms-category-count')){const qs=getQuestionsFor(cat);const tf=qs.filter(q=>q.type!=='hazard').length,hz=qs.filter(q=>q.type==='hazard').length;el('rms-category-count').textContent=cat==='m'?`${tf}採点文章問題＋${hz}場面／${hz*3}判断`:`${qs.length.toLocaleString('ja-JP')}採点問題`;}
  const resume=store.rmsSession;
  const resumeBox=el('rms-resume');
  if(resumeBox){if(resume&&Array.isArray(resume.queue)&&resume.queue.length){resumeBox.hidden=false;const idx=Math.min(resume.index||0,resume.queue.length-1);el('rms-resume-title').textContent=resume.title||'保存した演習';el('rms-resume-sub').textContent=`${idx+1} / ${resume.queue.length} 問目から再開`; }else resumeBox.hidden=true;}
@@ -122,7 +123,7 @@ function renderHome(){
 function setTab(tab){state.tab=tab;renderHome();}
 function renderQuestionBody(q){
  const imgPaths=activeImages(q);
- const images=imgPaths.length?`<div class="rms-visuals ${q.group==='標識・標示'?'sign':''}">${imgPaths.map((src,i)=>`<img src="${src}" alt="${q.group==='標識・標示'?'標識・標示の図版':'問題に付属する図・状況イラスト '+(i+1)}" loading="lazy">`).join('')}</div>`:'';
+ const images=imgPaths.length?`<div class="rms-visuals ${q.group==='標識・標示'?'sign':''}">${imgPaths.map((src,i)=>`<img src="${src}" alt="${q.group==='標識・標示'?'標識・標示の図版':'問題に付属する図・状況イラスト '+(i+1)}" loading="lazy" referrerpolicy="no-referrer">`).join('')}${q.figureSource?`<p class="rms-figure-note">${q.figureSource==='rms-twin'?'図版：原本欠落のため、同一設問のRMS図版を表示':'図版：原本欠落のため、標準の標識図（Wikimedia Commons・パブリックドメイン）で代替'}</p>`:''}</div>`:'';
  const hazard=q.type==='hazard';
  const head=`<div class="rms-qmeta"><span class="rms-chip">${esc(q.displaySet||q.group)}</span><span class="rms-subtle">${hazard?'危険予測・3つの判断':q.group==='標識・標示'?'標識・標示':'正誤問題'}　／　問題 ${esc(q.no)}</span></div>`;
  if(state.session.reference){return `${head}<h3 class="rms-qtitle">${esc(q.text)}</h3>${images}<div class="rms-inline-note">この10問は本免PDFに掲載されていますが、対応する解答キーを確認できないため採点対象にしていません。参考資料として本文と図版を閲覧できます。</div><div class="rms-next-actions"><button class="btn secondary" onclick="rmsReturnHome()">一覧に戻る</button><button class="btn" onclick="rmsReferenceNext()">次の参考問題</button></div>`;}
@@ -160,6 +161,7 @@ function rmsReasoningGuide(text){
  for(const [re,guide,chapter] of rules){if(re.test(t))return {guide,chapter};}
  return {guide:'文の中の条件語（必ず・いつでも・だけ・場合を除き等）を拾い、原則と例外、対象となる道路・車両・人、必要な行動を教則の該当項目で照合する。原本に訂正文がない場合は、断定的な理由を補わず、該当条項を確認する。',chapter:'教則の該当項目を確認'};
 }
+function explainHtml(q){const src=hasUsefulSourceExplanation(q)?`<p><span class="rms-chip">原本の訂正文</span> ${esc(q.explanation)}</p>`:'';const g=q.guideExplanation?`<p class="rms-guide-explain"><span class="rms-chip">解説</span> ${esc(q.guideExplanation)}</p>`:'';return (src||g)?src+g:rmsExplainHtml(q.text);}
 function rmsExplainHtml(text){const x=rmsReasoningGuide(text);return `<div class="rms-inline-note"><strong>理解補助 / ${esc(x.chapter)}</strong><br>${esc(x.guide)}<p class="rms-subtle">これはRMS原本に記載された訂正文ではなく、設問テーマに沿った確認ガイドです。正答キーは提供された原本の解答表に基づきます。</p></div>`;}
 
 function renderFeedback(q){
@@ -168,10 +170,10 @@ function renderFeedback(q){
  let html='';
  if(hazard){
   const correctCount=(q.options||[]).filter(o=>pending.answers?.[o.no]===o.correct).length;
-  html+=`<div class="rms-feedback ${correctCount===3?'good':'bad'}"><h4>${correctCount===3?'3つとも正解':'正解 '+correctCount+' / 3'}</h4><p>正答と照合しました。各判断の正誤を確認し、理由が説明できるかチェックしてください。</p><div class="rms-answer-explain">${(q.options||[]).map(o=>`<p><strong>判断${o.no}：${o.correct?'○ 正しい':'× 誤り'}</strong><br>${esc(o.text)}</p>${rmsExplainHtml(o.text)}`).join('')}</div></div>`;
+  html+=`<div class="rms-feedback ${correctCount===3?'good':'bad'}"><h4>${correctCount===3?'3つとも正解':'正解 '+correctCount+' / 3'}</h4><p>正答と照合しました。各判断の正誤を確認し、理由が説明できるかチェックしてください。</p><div class="rms-answer-explain">${(q.options||[]).map(o=>`<p><strong>判断${o.no}：${o.correct?'○ 正しい':'× 誤り'}${Object.prototype.hasOwnProperty.call(pending.answers||{},o.no)?(pending.answers[o.no]===o.correct?'（あなた：正解）':'（あなた：不正解）'):''}</strong><br>${esc(o.text)}</p>${o.guideExplanation?`<p class="rms-guide-explain"><span class="rms-chip">解説</span> ${esc(o.guideExplanation)}</p>`:rmsExplainHtml(o.text)}`).join('')}</div></div>`;
  }else{
   const ok=!!pending.correct;
-  html+=`<div class="rms-feedback ${ok?'good':'bad'}"><h4>${ok?'正解です':'不正解です'}</h4><p>正答：<strong>${q.correct?'○ 正しい':'× 誤り'}</strong></p><div class="rms-answer-explain">${currentSpeedNote(q)?`<div class="rms-inline-note"><strong>2026年法改正に関する補足</strong><br>${esc(currentSpeedNote(q))}</div>`:hasUsefulSourceExplanation(q)?`<p>${esc(q.explanation)}</p>`:rmsExplainHtml(q.text)}${q.lesson?`<p><strong>${q.source==='RMS 本免学科'?'履修番号':'教習項目'}：${esc(q.lesson)}</strong></p>`:''}</div></div>`;
+  html+=`<div class="rms-feedback ${ok?'good':'bad'}"><h4>${ok?'正解です':'不正解です'}</h4><p>正答：<strong>${q.correct?'○ 正しい':'× 誤り'}</strong></p><div class="rms-answer-explain">${currentSpeedNote(q)?`<div class="rms-inline-note"><strong>2026年法改正に関する補足</strong><br>${esc(currentSpeedNote(q))}</div>`:explainHtml(q)}${q.lesson?`<p><strong>${q.source==='RMS 本免学科'?'履修番号':'教習項目'}：${esc(q.lesson)}</strong></p>`:''}</div></div>`;
  }
  html+=`<div class="rms-next-actions"><button class="btn secondary" onclick="rmsAdvance(false)">まだ不安・復習に回す</button><button class="btn" onclick="rmsAdvance(true)">理解した・次へ</button></div>`;
  return html;
@@ -251,7 +253,7 @@ function reviewWrongFromLast(){
 function returnHome(){state.screen='home';state.session=null;store.rmsSession=null;saveStore();updateMainResume();render();el('rms-study').scrollIntoView({behavior:'smooth',block:'start'});}
 function resumeSession(){const s=store.rmsSession;if(!s||!Array.isArray(s.queue)||!s.queue.length)return;const section=el('rms-study');if(section?._dlsFold)section._dlsFold.set(true,true);state.session=s;state.screen='active';updateMainResume();render();el('rms-player').scrollIntoView({behavior:'smooth',block:'start'});}
 function exitSession(){if(!confirm('演習を中断して保存します。あとで続きから再開できます。'))return;store.rmsSession=state.session;saveStore();state.screen='home';state.session=null;updateMainResume();render();el('rms-study').scrollIntoView({behavior:'smooth',block:'start'});}
-function referenceScreen(){const qs=all.filter(q=>q.referenceOnly&&q.source==='RMS 本免学科');startSession(qs.sort((a,b)=>Number(a.no.replace(/[^0-9]/g,''))-Number(b.no.replace(/[^0-9]/g,''))),{title:'本免・環状交差点 参考問題（採点対象外）',mode:'reference',group:'m',reference:true});}
+function referenceScreen(){const qs=all.filter(q=>q.source==='RMS 本免学科'&&q.type==='roundabout-extra'&&isQuestionScorable(q));startSession(shuffle(qs),{title:'本免・環状交差点 10問',mode:'roundabout',group:'m'});}
 function refresh(){if(el('rms-study'))render();}
 window.rmsSetTab=setTab;
 window.rmsStartDaily=startDaily;

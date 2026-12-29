@@ -43,7 +43,7 @@ GitHub Pages は従来どおりリポジトリのルートを公開対象にし�
 2. 旧版の説明書・更新履歴・監査資料は `docs/` に保管する。過去の記録はGit履歴にも残す。
 3. 変更は作業ブランチで行い、差分と動作確認後にPull Requestで `main` へ統合する。
 4. 学習履歴キー、問題ID、Supabase接続設定、RMS画像の相対パスを無断で変更しない。
-5. 現行のHTML表示バージョンは v6.6.1 です。アプリ本体、PWA設定、RMS学習画像402点はGitHub `main` に統合されています。
+5. 現行のHTML表示バージョンは v8.2.0 です。RMS学習画像は400点（v8.1.0で分割図版2組を結合）＋補助標識SVG 4点＋Wikimedia Commonsの標準標識図37点（パブリックドメイン、Service Workerがキャッシュ）。
 
 ## 教材データと権利
 
@@ -52,5 +52,10 @@ GitHub Pages は従来どおりリポジトリのルートを公開対象にし�
 ## 現在確認されている未解決事項
 
 - 公開環境でPWAの初回読み込み、Service Workerの更新、RMS画像の表示を最終確認してください。
+- 原本で図版が欠落していた71問は v8.2.0 で全問復帰。14問は同一設問のRMS図版を流用、57問は設問文と正答に合う標準標識図で代替（画面に「代替」と表示、docs/audits/AUDIT_v8.1.0_rms-data.md）。
+
+## 単体HTML
+
+`python3 tools/build_standalone.py` で、図版を内蔵した `exports/DLS_v8.2.0.html` を生成します。
 
 詳しい整理履歴は [docs/README.md](docs/README.md) を参照してください。
