@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="普通車AT限定の運転免許試験、一発試験の独学用教材。仮免・本免学科と技能の模試・練習・進捗管理を一つのHTMLに収録。"><meta name="theme-color" content="#10373c">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="普通車AT限定の運転免許試験、一発試験の独学用教材。仮免・本免学科と技能の模試・練習・進捗管理を一つのHTMLに収録。"><meta name="theme-color" content="#102d39">
 <meta name="application-name" content="DLS鴻巣">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -10,7 +10,7 @@
 <link rel="shortcut icon" href="./favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>普通免許AT 学科・技能マスター v8.0.0</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>普通免許AT 学科・技能マスター v8.0.1</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="./rms-ui.css">
 
 
@@ -1988,7 +1988,7 @@ body.dls-workspace-mode .skip-link:focus-visible{
 /* ===== legacy layout block boundary ===== */
 
 
-/* DLS v8.0.0: targeted contrast for section headings and secondary title labels.
+/* DLS v8.0.1: targeted contrast for section headings and secondary title labels.
    Correct the legacy pale text tokens on the now-light study canvas. */
 body.dls-workspace-mode #main-content#main-content :is(h2,h3,h4,h5,h6){
  color:#17383a!important;
@@ -5914,456 +5914,455 @@ body.dls-workspace-mode #main-content .dls-journey-step.is-current{
 
 
 
+
 /* ==========================================================
-   DLS v8.0.0 DESIGN SYSTEM
-   Legacy CSS is retained for layout compatibility above this
-   final layer. All visual tokens and component states are
-   defined here, after every legacy rule.
+   DLS v8.0.1 UNIFIED NAVY / TEAL DESIGN SYSTEM
+   Keep the established layout and learning logic. Replace the
+   conflicting light/dark legacy color layers with one final palette.
    ========================================================== */
 :root{
- color-scheme:light;
- --dls-bg:#f4f7f6;
- --dls-surface:#ffffff;
- --dls-surface-soft:#f0f6f4;
- --dls-surface-raised:#e8f1ee;
- --dls-border:#d3dfdb;
- --dls-border-strong:#b9cbc5;
- --dls-text:#19383a;
- --dls-text-secondary:#344f51;
- --dls-muted:#53696a;
- --dls-accent:#176f68;
- --dls-accent-strong:#115650;
- --dls-accent-soft:#e5f1ed;
- --dls-success:#15594e;
- --dls-success-bg:#e8f4f0;
- --dls-warning:#76531c;
- --dls-warning-bg:#fbf4e7;
- --dls-danger:#87383d;
- --dls-danger-bg:#faeeee;
- --dls-sidebar:#10383d;
- --dls-shadow:0 3px 14px rgba(20,55,54,.055);
+ color-scheme:dark!important;
+ --dls-bg:#101a22!important;
+ --dls-surface:#172832!important;
+ --dls-surface-soft:#1d303a!important;
+ --dls-surface-raised:#253b44!important;
+ --dls-border:#3a555f!important;
+ --dls-border-strong:#54727b!important;
+ --dls-text:#f2f7f6!important;
+ --dls-text-secondary:#d8e5e2!important;
+ --dls-muted:#b6cac6!important;
+ --dls-accent:#79ddd2!important;
+ --dls-accent-strong:#9aeee4!important;
+ --dls-accent-action:#167b74!important;
+ --dls-accent-soft:#214743!important;
+ --dls-success:#a5e2c1!important;
+ --dls-success-bg:#203c33!important;
+ --dls-warning:#f4d18c!important;
+ --dls-warning-bg:#443a28!important;
+ --dls-danger:#ffb8b8!important;
+ --dls-danger-bg:#482d32!important;
+ --dls-sidebar:#0d2934!important;
+ --dls-shadow:0 8px 24px rgba(0,0,0,.20)!important;
+ --bg:var(--dls-bg)!important;
+ --paper:var(--dls-surface)!important;
+ --ink:var(--dls-text)!important;
+ --muted:var(--dls-muted)!important;
+ --line:var(--dls-border)!important;
+ --blue:var(--dls-accent)!important;
+ --bluebg:var(--dls-accent-soft)!important;
+ --green:var(--dls-success)!important;
+ --greenbg:var(--dls-success-bg)!important;
+ --red:var(--dls-danger)!important;
+ --redbg:var(--dls-danger-bg)!important;
+ --amber:var(--dls-warning)!important;
+ --amberbg:var(--dls-warning-bg)!important;
+ --shadow:var(--dls-shadow)!important;
 }
-html{color-scheme:light!important;background:var(--dls-bg)!important}
-body{
+html,html:root{
+ background:var(--dls-bg)!important;
+ color-scheme:dark!important;
+ color:var(--dls-text)!important;
+}
+body,body.dls-workspace-mode{
  background:var(--dls-bg)!important;
  color:var(--dls-text)!important;
- font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif!important;
- font-size:15px!important;
- line-height:1.65!important;
+ color-scheme:dark!important;
+ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif!important;
+ font-size:15.5px!important;
+ line-height:1.72!important;
  text-shadow:none!important;
 }
 body.dls-workspace-mode{
- --dls-bg:#f4f7f6!important;
- --dls-surface:#fff!important;
- --dls-surface-soft:#f0f6f4!important;
- --dls-surface-raised:#e8f1ee!important;
- --dls-border:#d3dfdb!important;
- --dls-border-strong:#b9cbc5!important;
- --dls-text:#19383a!important;
- --dls-text-secondary:#344f51!important;
- --dls-muted:#53696a!important;
- --dls-accent:#176f68!important;
- --dls-accent-strong:#115650!important;
- --dls-accent-soft:#e5f1ed!important;
- --dls-success:#15594e!important;
- --dls-success-bg:#e8f4f0!important;
- --dls-warning:#76531c!important;
- --dls-warning-bg:#fbf4e7!important;
- --dls-danger:#87383d!important;
- --dls-danger-bg:#faeeee!important;
+ --dls-bg:#101a22!important;
+ --dls-surface:#172832!important;
+ --dls-surface-soft:#1d303a!important;
+ --dls-surface-raised:#253b44!important;
+ --dls-border:#3a555f!important;
+ --dls-border-strong:#54727b!important;
+ --dls-text:#f2f7f6!important;
+ --dls-text-secondary:#d8e5e2!important;
+ --dls-muted:#b6cac6!important;
+ --dls-accent:#79ddd2!important;
+ --dls-accent-strong:#9aeee4!important;
+ --dls-accent-action:#167b74!important;
+ --dls-accent-soft:#214743!important;
+ --dls-success:#a5e2c1!important;
+ --dls-success-bg:#203c33!important;
+ --dls-warning:#f4d18c!important;
+ --dls-warning-bg:#443a28!important;
+ --dls-danger:#ffb8b8!important;
+ --dls-danger-bg:#482d32!important;
+ --dls-sidebar:#0d2934!important;
+ --dls-shadow:0 8px 24px rgba(0,0,0,.20)!important;
 }
-.wrap{background:transparent!important;color:var(--dls-text)!important}
-.hero{
- background:#fff!important;
+body.dls-workspace-mode .wrap{background:transparent!important;color:var(--dls-text)!important}
+body.dls-workspace-mode :is(.hero,.dls-workspace-header){
+ background:linear-gradient(135deg,#102633 0%,#123a43 58%,#174b4a 100%)!important;
  color:var(--dls-text)!important;
- border:1px solid var(--dls-border)!important;
+ border:1px solid #365761!important;
  border-radius:16px!important;
  box-shadow:var(--dls-shadow)!important;
 }
-.hero :is(h1,h2,h3,.hero-brandline){color:#17383a!important;-webkit-text-fill-color:#17383a!important;text-shadow:none!important}
-.hero .eyebrow,.hero .meta,.hero .lead{color:#455e60!important;-webkit-text-fill-color:#455e60!important}
-.hero .tag{background:#f0f6f4!important;color:#344f51!important;border-color:#d3dfdb!important}
-.hero .tag.blue{background:#e5f1ed!important;color:#155d57!important;border-color:#c7ddd5!important}
-
-/* Primary navigation remains the one dark, high-contrast navigation surface. */
-.primary-nav,.nav.primary-nav{
- background:#10383d!important;
- border:1px solid #24545a!important;
- box-shadow:0 3px 12px rgba(13,48,51,.12)!important;
+body.dls-workspace-mode .hero :is(h1,h2,h3,h4,.hero-brandline){
+ color:#f5fbfa!important;
+ -webkit-text-fill-color:#f5fbfa!important;
+ text-shadow:none!important;
 }
-.primary-nav a{
- color:#e3efed!important;
- border-color:transparent!important;
+body.dls-workspace-mode .hero :is(.eyebrow,.lead,.meta,p){
+ color:#d4e6e3!important;
+ -webkit-text-fill-color:#d4e6e3!important;
+}
+body.dls-workspace-mode .hero .eyebrow{color:#8de3d9!important;-webkit-text-fill-color:#8de3d9!important}
+body.dls-workspace-mode .hero .tag{
+ background:#23404a!important;color:#e3f0ee!important;border-color:#48646c!important;
+}
+body.dls-workspace-mode .hero .tag.blue{
+ background:#24534f!important;color:#c8f4ec!important;border-color:#4a8079!important;
+}
+
+/* Primary navigation: one dark rail, one teal active state. */
+body.dls-workspace-mode :is(.primary-nav,.nav.primary-nav){
+ background:#0d2934!important;
+ border:1px solid #31535c!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.20)!important;
+}
+body.dls-workspace-mode .primary-nav a{
+ color:#d8e7e4!important;
  background:transparent!important;
+ border-color:transparent!important;
 }
-.primary-nav a:hover{background:#1b4c50!important;color:#fff!important}
-.primary-nav a.active,.primary-nav a[aria-current="page"]{
- background:#e5f1ed!important;
- color:#164e4a!important;
- border-color:#c3d9d1!important;
+body.dls-workspace-mode .primary-nav a:hover{
+ color:#fff!important;background:#1a4149!important;
 }
-.primary-nav a:focus-visible,.mobile-dock a:focus-visible,
-body :focus-visible{
- outline:2px solid #16877f!important;
- outline-offset:3px!important;
- box-shadow:0 0 0 4px rgba(22,135,127,.14)!important;
+body.dls-workspace-mode .primary-nav a.active,
+body.dls-workspace-mode .primary-nav a[aria-current="page"]{
+ color:#f1fffc!important;
+ background:#1b5550!important;
+ border-color:#3f8178!important;
 }
-
-/* Workspace heading and its single sub-navigation row. */
-body.dls-workspace-mode .dls-workspace-header{
- background:#fff!important;
- color:#19383a!important;
- border:1px solid #d3dfdb!important;
- border-bottom:2px solid #b9d3cb!important;
- border-radius:13px!important;
- box-shadow:var(--dls-shadow)!important;
-}
+body.dls-workspace-mode .dls-nav-icon{color:#85ded4!important}
 body.dls-workspace-mode .dls-workspace-title{
- color:#17383a!important;
- -webkit-text-fill-color:#17383a!important;
- font-size:clamp(21px,2vw,25px)!important;
- font-weight:800!important;
- line-height:1.3!important;
+ color:#f2f7f6!important;-webkit-text-fill-color:#f2f7f6!important;
 }
-body.dls-workspace-mode .dls-workspace-eyebrow,
-body.dls-workspace-mode .dls-path-eyebrow{
- color:#245f5b!important;
- -webkit-text-fill-color:#245f5b!important;
- font-size:11px!important;
- font-weight:750!important;
- letter-spacing:.1em!important;
+body.dls-workspace-mode :is(.dls-workspace-eyebrow,.dls-path-eyebrow){
+ color:#86ded4!important;-webkit-text-fill-color:#86ded4!important;
 }
-body.dls-workspace-mode .dls-workspace-description,
-body.dls-workspace-mode .dls-path-heading p{
- color:#53696a!important;
- -webkit-text-fill-color:#53696a!important;
+body.dls-workspace-mode :is(.dls-workspace-description,.dls-path-heading p){
+ color:#c0d3cf!important;-webkit-text-fill-color:#c0d3cf!important;
 }
 body.dls-workspace-mode .dls-subnav{
- background:transparent!important;
- border:0!important;
- border-bottom:1px solid #d3dfdb!important;
+ background:transparent!important;border-color:#3a555f!important;
 }
 body.dls-workspace-mode .dls-subnav button{
- color:#425e5e!important;
- background:transparent!important;
- border:0!important;
- border-bottom:2px solid transparent!important;
- box-shadow:none!important;
+ color:#c3d5d1!important;background:transparent!important;border-color:transparent!important;
 }
 body.dls-workspace-mode .dls-subnav button[aria-pressed="true"]{
- color:#115c56!important;
- border-bottom:3px solid #176f68!important;
+ color:#91e7dc!important;border-bottom-color:#79ddd2!important;
  background:transparent!important;
 }
+body.dls-workspace-mode .mobile-dock{
+ background:rgba(13,29,38,.97)!important;
+ border-color:#3a555f!important;
+ box-shadow:0 -7px 24px rgba(0,0,0,.22)!important;
+}
+body.dls-workspace-mode .mobile-dock button{
+ color:#d8e7e4!important;background:#1d3842!important;
+ border:1px solid #3c5962!important;
+}
 
-/* Main work canvas and first-level sections. */
-#main-content{
- color:#19383a!important;
- background:transparent!important;
+/* Main canvas and the primary surface hierarchy. */
+body.dls-workspace-mode #main-content{
+ color:var(--dls-text)!important;background:transparent!important;
 }
 body.dls-workspace-mode #main-content>.panel,
-body.dls-workspace-mode #main-content>section.panel{
- background:#fff!important;
- color:#19383a!important;
- border:1px solid #d3dfdb!important;
- border-radius:15px!important;
+body.dls-workspace-mode #main-content>section.panel,
+body.dls-workspace-mode #main-content :is(.panel,.home-dashboard,.sync-strip,.controller-strip,.license-sync-dialog,.dls-workspace-header){
+ background:var(--dls-surface)!important;
+ background-image:none!important;
+ color:var(--dls-text)!important;
+ border:1px solid var(--dls-border)!important;
  box-shadow:var(--dls-shadow)!important;
 }
-#main-content .panel,
-#main-content .card,
-#main-content .stat,
-#main-content .tablewrap{
- background:#fff!important;
- color:#19383a!important;
- border-color:#d3dfdb!important;
- box-shadow:none!important;
-}
-
-/* One heading scale, one heading colour. */
-#main-content :is(h1,h2,h3,h4,h5,h6),
-body.dls-workspace-mode #main-content :is(h1,h2,h3,h4,h5,h6){
- color:#17383a!important;
- -webkit-text-fill-color:#17383a!important;
- text-shadow:none!important;
- opacity:1!important;
-}
-#main-content h1{font-size:clamp(25px,2.2vw,32px)!important;font-weight:800!important;line-height:1.28!important}
-#main-content h2{font-size:clamp(21px,1.9vw,25px)!important;font-weight:800!important;line-height:1.34!important}
-#main-content h3{font-size:18px!important;font-weight:750!important;line-height:1.4!important}
-#main-content h4{font-size:16px!important;font-weight:750!important;line-height:1.4!important}
-#main-content h5,#main-content h6{font-size:14px!important;font-weight:750!important;line-height:1.4!important}
-#main-content :is(.dls-section-kicker,.dls-kicker,.rms-kicker,.eyebrow,.sec-label,.section-title,.lesson-kicker,.track-eyebrow,.home-kicker,.dls-daily-meta){
- color:#245f5b!important;
- -webkit-text-fill-color:#245f5b!important;
- font-size:11px!important;
- font-weight:800!important;
- letter-spacing:.08em!important;
- text-shadow:none!important;
- opacity:1!important;
-}
-
-/* All ordinary copy uses a dark readable ink. */
-#main-content :is(p,li,dt,dd,label,summary,figcaption,caption,th,td,legend),
-body.dls-workspace-mode #main-content :is(p,li,dt,dd,label,summary,figcaption,caption,th,td,legend){
- color:#344f51!important;
- -webkit-text-fill-color:#344f51!important;
- text-shadow:none!important;
-}
-#main-content :is(small,.small,.muted,.caption,.note,.help-text,.description,.desc,.dls-subtle,.rms-subtle,.kon-small,.kon-date,.km-point-detail,.km-number-note,.km-actions-caption,.fine-out-of-scope){
- color:#53696a!important;
- -webkit-text-fill-color:#53696a!important;
- opacity:1!important;
-}
-#main-content a:not(.btn):not(.choice):not(.primary-nav a){
- color:#145f59!important;
- -webkit-text-fill-color:#145f59!important;
- text-decoration-color:#9bbdb4!important;
-}
-#main-content a:not(.btn):not(.choice):hover{color:#0d4d48!important}
-
-/* Section headers, learning-flow headings and secondary title rows. */
-#main-content :is(.dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,.dls-section-heading,.dls-fine-map-head,.dls-skill-progress-head){
- background:#f0f6f4!important;
+body.dls-workspace-mode #main-content :is(.card,.stat,.quizbox,.hazard-figure,.hazard-statement,.dls-hub-card,.dls-fine-cell,.learning-grade-block,.lesson-route-card,.skill-plan-card,.dls-rms-guide-grid>div,.dls-skill-progress-item,.dls-session-insight-grid>div,.settings-note-grid>div,.dls-habit-insights>div,.km-point,.km-path-step,.km-number-card,.kon-stage,.reviewitem,.dls-journey-step,.home-shortcut,.home-focus,.home-stat,.dls-trend-col,.fine-purpose-grid>div,.rms-study-panel,.rms-metric,.rms-reference-item,.rms-set-button,.rms-resume,.rms-summary){
+ background:var(--dls-surface-soft)!important;
  background-image:none!important;
- color:#19383a!important;
- border-color:#d3dfdb!important;
+ color:var(--dls-text-secondary)!important;
+ border-color:var(--dls-border)!important;
  box-shadow:none!important;
 }
-#main-content :is(.dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,.dls-section-heading,.dls-fine-map-head,.dls-skill-progress-head) :is(strong,b,h2,h3,h4){
- color:#17383a!important;
- -webkit-text-fill-color:#17383a!important;
-}
-#main-content :is(.dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,.dls-section-heading,.dls-fine-map-head,.dls-skill-progress-head) :is(small,p,span:not(.dls-kicker)){
- color:#53696a!important;
- -webkit-text-fill-color:#53696a!important;
-}
-#main-content :is(.dls-hub-card,.dls-fine-cell,.learning-grade-block,.lesson-route-card,.skill-plan-card,.dls-rms-guide-grid>div,.dls-skill-progress-item,.dls-session-insight-grid>div,.settings-note-grid>div,.dls-habit-insights>div,.km-point,.km-path-step,.km-number-card,.kon-stage,.reviewitem,.dls-journey-step,.home-shortcut,.home-focus,.home-stat,.dls-trend-col,.fine-purpose-grid>div){
- background:#fff!important;
- color:#19383a!important;
- border-color:#d3dfdb!important;
- box-shadow:none!important;
-}
-#main-content :is(.dls-hub-card,.dls-fine-cell,.learning-grade-block,.lesson-route-card,.skill-plan-card,.dls-rms-guide-grid>div,.dls-skill-progress-item,.dls-session-insight-grid>div,.settings-note-grid>div,.dls-habit-insights>div,.km-point,.km-path-step,.km-number-card,.kon-stage,.reviewitem,.dls-journey-step,.home-shortcut,.home-focus,.home-stat,.dls-trend-col,.fine-purpose-grid>div) :is(h2,h3,h4,h5,h6,strong,b,.dls-hub-title,.dls-journey-name,.km-point-lead){
- color:#17383a!important;
- -webkit-text-fill-color:#17383a!important;
- text-shadow:none!important;
-}
-#main-content :is(.dls-hub-card,.dls-fine-cell,.learning-grade-block,.lesson-route-card,.skill-plan-card,.dls-rms-guide-grid>div,.dls-skill-progress-item,.dls-session-insight-grid>div,.settings-note-grid>div,.dls-habit-insights>div,.km-point,.km-path-step,.km-number-card,.kon-stage,.reviewitem,.dls-journey-step,.home-shortcut,.home-focus,.home-stat,.dls-trend-col,.fine-purpose-grid>div) :is(small,p,.muted,.description,.desc){
- color:#53696a!important;
- -webkit-text-fill-color:#53696a!important;
-}
-
-/* Keep special explanatory panels light too, so their heading ink stays consistent. */
-#main-content :is(.kon-hero,.lesson-hero,.lesson-route-head,.lesson-training-principle,.lesson-independent-note,.dls-daily-board,.dls-current-card,.dls-deadline-panel,.dls-priority-card,.dls-habit-main,.dls-session-insight,.dls-phase-sequence,.dls-journey-step){
- background:#f0f6f4!important;
+body.dls-workspace-mode #main-content :is(.dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,.dls-section-heading,.dls-fine-map-head,.dls-skill-progress-head,.rms-player-top){
+ background:var(--dls-surface-raised)!important;
  background-image:none!important;
- color:#19383a!important;
- border-color:#d3dfdb!important;
-}
-#main-content :is(.kon-hero,.lesson-hero,.lesson-route-head,.lesson-training-principle,.lesson-independent-note,.dls-daily-board,.dls-current-card,.dls-deadline-panel,.dls-priority-card,.dls-habit-main,.dls-session-insight,.dls-phase-sequence,.dls-journey-step) :is(h1,h2,h3,h4,h5,h6,strong,b,p,span,small){
- color:#344f51!important;
- -webkit-text-fill-color:#344f51!important;
- text-shadow:none!important;
-}
-#main-content :is(.kon-hero,.lesson-hero,.lesson-route-head,.lesson-training-principle,.lesson-independent-note,.dls-daily-board,.dls-current-card,.dls-deadline-panel,.dls-priority-card,.dls-habit-main,.dls-session-insight,.dls-phase-sequence,.dls-journey-step) :is(h1,h2,h3,h4,h5,h6,strong,b){
- color:#17383a!important;
- -webkit-text-fill-color:#17383a!important;
-}
-
-/* Semantic feedback: dark foreground on pale surface, never pale-on-pale. */
-#main-content :is(.alert,.qfeedback,.instant-feedback,.skill-note,.incomplete-note,.kon-warning,.warning-note){
- background:#f0f6f4!important;
- color:#344f51!important;
- border-color:#cbdcd6!important;
-}
-#main-content :is(.alert,.qfeedback,.instant-feedback,.skill-note,.incomplete-note,.kon-warning,.warning-note) :is(strong,b,p,span,li,small){
- color:#344f51!important;
- -webkit-text-fill-color:#344f51!important;
-}
-#main-content :is(.alert.warning,.skill-note.caution,.incomplete-note,.kon-warning,.warning-note){
- background:#fbf4e7!important;
- color:#76531c!important;
- border-color:#e7d7b5!important;
-}
-#main-content :is(.alert.warning,.skill-note.caution,.incomplete-note,.kon-warning,.warning-note) :is(strong,b,p,span,li,small){
- color:#76531c!important;
- -webkit-text-fill-color:#76531c!important;
-}
-#main-content :is(.alert.red,.qfeedback.bad,.instant-feedback.bad,.review-status.bad,.tag.red,.pill.red){
- background:#faeeee!important;
- color:#87383d!important;
- border-color:#e8c9cb!important;
-}
-#main-content :is(.alert.red,.qfeedback.bad,.instant-feedback.bad,.review-status.bad,.tag.red,.pill.red) :is(strong,b,p,span,li,small){
- color:#87383d!important;
- -webkit-text-fill-color:#87383d!important;
-}
-#main-content :is(.alert:not(.red):not(.warning),.qfeedback.good,.instant-feedback.good,.review-status.good,.tag.green,.pill.green,.completed-round-note){
- background:#e8f4f0!important;
- color:#15594e!important;
- border-color:#c5ded4!important;
-}
-#main-content :is(.alert:not(.red):not(.warning),.qfeedback.good,.instant-feedback.good,.review-status.good,.tag.green,.pill.green,.completed-round-note) :is(strong,b,p,span,li,small){
- color:#15594e!important;
- -webkit-text-fill-color:#15594e!important;
-}
-
-/* Buttons and answer controls. */
-#main-content button,#main-content .btn{
- color:#174d49!important;
- -webkit-text-fill-color:#174d49!important;
- border-color:#c7d9d3!important;
- background:#eaf3f0!important;
+ color:var(--dls-text)!important;
+ border-color:var(--dls-border-strong)!important;
  box-shadow:none!important;
 }
-#main-content .btn:not(.secondary):not(.red):not(:disabled),
-#main-content .home-primary,#main-content .exam-start-btn,
-#main-content .next-btn,#main-content .skill-plan-go,
-#main-content .dls-priority-button,#main-content .kon-button{
- background:#176f68!important;
- color:#fff!important;
- -webkit-text-fill-color:#fff!important;
- border-color:#176f68!important;
+body.dls-workspace-mode #main-content :is(.home-dashboard,.dls-daily-board,.dls-current-card,.dls-priority-card,.dls-habit-main,.dls-session-insight,.dls-phase-sequence,.dls-academic-hub,.km-learning-path,.km-number-board,.dls-fine-learning-map){
+ background:var(--dls-surface)!important;
+ background-image:none!important;
+ color:var(--dls-text)!important;
+ border-color:var(--dls-border)!important;
 }
-#main-content .btn.red{background:#87383d!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#87383d!important}
-#main-content button:disabled,#main-content .btn:disabled{opacity:.55!important}
-#main-content .choice{
- background:#fff!important;
- color:#263f41!important;
- -webkit-text-fill-color:#263f41!important;
- border:1px solid #cbdcd6!important;
-}
-#main-content .choice :is(span,strong,b,small){color:#263f41!important;-webkit-text-fill-color:#263f41!important}
-#main-content .choice:has(input:checked){
- background:#e5f1ed!important;
- border:2px solid #176f68!important;
- box-shadow:inset 3px 0 0 #176f68!important;
-}
-#main-content :is(input,select,textarea,.license-sync-input){
- color:#19383a!important;
- -webkit-text-fill-color:#19383a!important;
- background:#fff!important;
- border-color:#b9cbc5!important;
- color-scheme:light!important;
-}
-#main-content :is(input,textarea)::placeholder{color:#718585!important;-webkit-text-fill-color:#718585!important;opacity:1!important}
-#main-content select option{background:#fff!important;color:#19383a!important}
 
-/* Tables, progress and status markers. */
-#main-content th{background:#eaf2ef!important;color:#244747!important;-webkit-text-fill-color:#244747!important}
-#main-content td{background:#fff!important;color:#344f51!important;-webkit-text-fill-color:#344f51!important;border-color:#e0e9e5!important}
-#main-content .progress{background:#e2ece8!important}
-#main-content .progress span,#main-content .dls-meter i{background:#176f68!important}
-#main-content :is(.pill,.tag,.kon-pill,.rms-chip,.skill-plan-tag,.dls-habit-status,.review-status,.dls-trend-delta,.dls-journey-no,.km-point-index,.km-chapter-badge,.km-point-kind){
- background:#e5f1ed!important;
- color:#155b55!important;
- -webkit-text-fill-color:#155b55!important;
- border-color:#c6dcd4!important;
+/* Type system. Every title and subtitle uses a known contrast level. */
+body.dls-workspace-mode #main-content :is(h1,h2,h3,h4,h5,h6,.home-main h2,.dls-hub-title,.dls-journey-name,.km-point-lead,.rms-qtitle,.qtext){
+ color:var(--dls-text)!important;
+ -webkit-text-fill-color:var(--dls-text)!important;
+ text-shadow:none!important;
+ opacity:1!important;
 }
-#main-content :is(.dls-legend-dot,.km-chapter-badge,.km-point-index){box-shadow:none!important}
+body.dls-workspace-mode #main-content :is(p,li,dt,dd,label,summary,figcaption,caption,th,td,legend,.lead,.description,.desc,.home-main p,.controller-copy span,.sync-copy span,.rms-launch p,.rms-resume span){
+ color:var(--dls-text-secondary)!important;
+ -webkit-text-fill-color:var(--dls-text-secondary)!important;
+ text-shadow:none!important;
+ opacity:1!important;
+}
+body.dls-workspace-mode #main-content :is(small,.small,.muted,.caption,.note,.help-text,.dls-subtle,.rms-subtle,.kon-small,.kon-date,.km-point-detail,.km-number-note,.km-actions-caption,.fine-out-of-scope,.rms-disclaimer,.rms-metric span,.rms-set-button span){
+ color:var(--dls-muted)!important;
+ -webkit-text-fill-color:var(--dls-muted)!important;
+ opacity:1!important;
+}
+body.dls-workspace-mode #main-content :is(.dls-section-kicker,.dls-kicker,.rms-kicker,.eyebrow,.sec-label,.section-title,.lesson-kicker,.track-eyebrow,.home-kicker,.dls-daily-meta,.dls-workspace-eyebrow,.dls-path-eyebrow){
+ color:#87e0d6!important;
+ -webkit-text-fill-color:#87e0d6!important;
+ text-shadow:none!important;
+ opacity:1!important;
+}
+body.dls-workspace-mode #main-content a:not(.btn):not(.choice){
+ color:#8ce5dc!important;
+ -webkit-text-fill-color:#8ce5dc!important;
+ text-decoration-color:#508f88!important;
+}
+body.dls-workspace-mode #main-content a:not(.btn):not(.choice):hover{
+ color:#c0fff4!important;-webkit-text-fill-color:#c0fff4!important;
+}
 
-/* Hover and keyboard focus are teal, never orange or yellow. */
+/* Home dashboard and data cards. */
+body.dls-workspace-mode #main-content .home-dashboard{
+ background:linear-gradient(135deg,#172d37 0%,#1a343b 100%)!important;
+ border:1px solid #3a5961!important;
+}
+body.dls-workspace-mode #main-content .home-stat{
+ background:#203640!important;border-color:#3b5a62!important;
+}
+body.dls-workspace-mode #main-content .home-stat span,
+body.dls-workspace-mode #main-content .home-stat small,
+body.dls-workspace-mode #main-content .home-focus small{
+ color:#bed0cc!important;-webkit-text-fill-color:#bed0cc!important;
+}
+body.dls-workspace-mode #main-content .home-stat strong{
+ color:#e9f8f5!important;-webkit-text-fill-color:#e9f8f5!important;
+}
+body.dls-workspace-mode #main-content .home-stat small{color:#b6cac6!important}
+body.dls-workspace-mode #main-content .focus-number,
+body.dls-workspace-mode #main-content .home-focus .focus-number{
+ background:#214b49!important;color:#a8eee4!important;
+}
+body.dls-workspace-mode #main-content .home-bottom{border-color:#3a555f!important}
+body.dls-workspace-mode #main-content .home-primary{
+ background:#167b74!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;border-color:#45aaa0!important;
+}
+
+/* Semantic states are distinct, but never use pale text on pale surfaces. */
+body.dls-workspace-mode #main-content :is(.alert,.qfeedback,.instant-feedback,.skill-note,.incomplete-note,.kon-warning,.warning-note,.rms-inline-note){
+ background:#203b3b!important;color:#d9eeeb!important;border-color:#426a67!important;
+}
+body.dls-workspace-mode #main-content :is(.alert,.qfeedback,.instant-feedback,.skill-note,.incomplete-note,.kon-warning,.warning-note,.rms-inline-note) :is(strong,b,p,span,li,small){
+ color:#d9eeeb!important;-webkit-text-fill-color:#d9eeeb!important;
+}
+body.dls-workspace-mode #main-content :is(.alert.warning,.skill-note.caution,.incomplete-note,.kon-warning,.warning-note,.rms-inline-note){
+ background:var(--dls-warning-bg)!important;color:var(--dls-warning)!important;border-color:#806b45!important;
+}
+body.dls-workspace-mode #main-content :is(.alert.warning,.skill-note.caution,.incomplete-note,.kon-warning,.warning-note,.rms-inline-note) :is(strong,b,p,span,li,small){
+ color:var(--dls-warning)!important;-webkit-text-fill-color:var(--dls-warning)!important;
+}
+body.dls-workspace-mode #main-content :is(.alert.red,.qfeedback.bad,.instant-feedback.bad,.review-status.bad,.tag.red,.pill.red,.rms-feedback.bad,.rms-hazard-row.bad){
+ background:var(--dls-danger-bg)!important;color:var(--dls-danger)!important;border-color:#80535a!important;
+}
+body.dls-workspace-mode #main-content :is(.alert.red,.qfeedback.bad,.instant-feedback.bad,.review-status.bad,.tag.red,.pill.red,.rms-feedback.bad,.rms-hazard-row.bad) :is(strong,b,p,span,li,small){
+ color:var(--dls-danger)!important;-webkit-text-fill-color:var(--dls-danger)!important;
+}
+body.dls-workspace-mode #main-content :is(.alert:not(.red):not(.warning),.qfeedback.good,.instant-feedback.good,.review-status.good,.tag.green,.pill.green,.completed-round-note,.rms-feedback.good,.rms-hazard-row.good){
+ background:var(--dls-success-bg)!important;color:var(--dls-success)!important;border-color:#4b7864!important;
+}
+body.dls-workspace-mode #main-content :is(.alert:not(.red):not(.warning),.qfeedback.good,.instant-feedback.good,.review-status.good,.tag.green,.pill.green,.completed-round-note,.rms-feedback.good,.rms-hazard-row.good) :is(strong,b,p,span,li,small){
+ color:var(--dls-success)!important;-webkit-text-fill-color:var(--dls-success)!important;
+}
+body.dls-workspace-mode #main-content :is(.pill,.tag,.kon-pill,.rms-chip,.skill-plan-tag,.dls-habit-status,.review-status,.dls-trend-delta,.dls-journey-no,.km-point-index,.km-chapter-badge,.km-point-kind){
+ background:#244746!important;color:#c5f1eb!important;
+ -webkit-text-fill-color:#c5f1eb!important;border-color:#48736d!important;
+}
+
+/* Buttons, answers and form controls. */
+body.dls-workspace-mode #main-content button,
+body.dls-workspace-mode #main-content .btn,
+body.dls-workspace-mode #main-content .rms-tab,
+body.dls-workspace-mode #main-content .rms-small-btn{
+ color:#e5f2ef!important;-webkit-text-fill-color:#e5f2ef!important;
+ background:#263d47!important;border:1px solid #4b6870!important;
+ box-shadow:none!important;text-shadow:none!important;
+}
+body.dls-workspace-mode #main-content .btn:not(.secondary):not(.red):not(:disabled),
+body.dls-workspace-mode #main-content :is(.home-primary,.exam-start-btn,.next-btn,.skill-plan-go,.dls-priority-button,.kon-button){
+ background:#167b74!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border-color:#49a99f!important;
+}
+body.dls-workspace-mode #main-content .btn.secondary,
+body.dls-workspace-mode #main-content .rms-small-btn{
+ background:#263d47!important;color:#c4e8e2!important;
+ -webkit-text-fill-color:#c4e8e2!important;border-color:#4b6870!important;
+}
+body.dls-workspace-mode #main-content .btn.red{
+ background:#843d45!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border-color:#a96a70!important;
+}
+body.dls-workspace-mode #main-content button:disabled,
+body.dls-workspace-mode #main-content .btn:disabled,
+body.dls-workspace-mode #main-content [aria-disabled="true"]{
+ opacity:1!important;filter:none!important;
+ background:#2a3940!important;color:#b3c3c0!important;
+ -webkit-text-fill-color:#b3c3c0!important;border-color:#455962!important;
+ cursor:not-allowed!important;
+}
+body.dls-workspace-mode #main-content .choice,
+body.dls-workspace-mode #main-content .rms-answer-btn{
+ background:#20343e!important;color:#e8f2f0!important;
+ -webkit-text-fill-color:#e8f2f0!important;border:1px solid #49636c!important;
+}
+body.dls-workspace-mode #main-content .choice :is(span,strong,b,small),
+body.dls-workspace-mode #main-content .rms-answer-btn :is(span,strong,b,small){
+ color:#e8f2f0!important;-webkit-text-fill-color:#e8f2f0!important;
+}
+body.dls-workspace-mode #main-content .choice:has(input:checked),
+body.dls-workspace-mode #main-content .rms-tab.active,
+body.dls-workspace-mode #main-content .rms-tab[aria-selected="true"]{
+ background:#214b49!important;color:#d1fff6!important;
+ -webkit-text-fill-color:#d1fff6!important;border-color:#69c9bf!important;
+ box-shadow:inset 0 0 0 1px rgba(121,221,210,.25)!important;
+}
+body.dls-workspace-mode #main-content :is(input,select,textarea,.license-sync-input){
+ color:#eff7f5!important;-webkit-text-fill-color:#eff7f5!important;
+ background:#1b303a!important;border:1px solid #4a6670!important;
+ color-scheme:dark!important;border-radius:9px!important;
+}
+body.dls-workspace-mode #main-content :is(input,textarea)::placeholder{
+ color:#a9bfba!important;-webkit-text-fill-color:#a9bfba!important;opacity:1!important;
+}
+body.dls-workspace-mode #main-content select option{
+ background:#1b303a!important;color:#eff7f5!important;
+}
+body.dls-workspace-mode #main-content input[type="checkbox"],
+body.dls-workspace-mode #main-content input[type="radio"]{accent-color:#79ddd2!important}
+
+/* Tables, progress bars and data visualizations. */
+body.dls-workspace-mode #main-content .tablewrap{
+ background:#172832!important;border-color:#3a555f!important;
+}
+body.dls-workspace-mode #main-content th{
+ background:#263d47!important;color:#e6f1ee!important;
+ -webkit-text-fill-color:#e6f1ee!important;border-color:#405b64!important;
+}
+body.dls-workspace-mode #main-content td{
+ background:#1a2c35!important;color:#d8e5e2!important;
+ -webkit-text-fill-color:#d8e5e2!important;border-color:#354e58!important;
+}
+body.dls-workspace-mode #main-content :is(.progress,.bar,.round-progress-track,.dls-meter-track,.dls-trend-track,.dls-fine-cell-meter){
+ background:#344952!important;
+}
+body.dls-workspace-mode #main-content :is(.progress span,.bar i,.round-progress-track span,.dls-meter-fill,.dls-meter i){
+ background:#55bdb2!important;
+}
+
+/* RMS study center inherits the same surfaces and typography. */
+body.dls-workspace-mode #main-content :is(.rms-launch,.rms-study-panel,.rms-player,.rms-summary,.rms-reference-item,.rms-set-button,.rms-metric,.rms-visuals,.rms-resume){
+ background:#1d303a!important;background-image:none!important;
+ color:#d8e5e2!important;border-color:#3a555f!important;box-shadow:none!important;
+}
+body.dls-workspace-mode #main-content .rms-launch h2,
+body.dls-workspace-mode #main-content .rms-launch strong,
+body.dls-workspace-mode #main-content .rms-qtitle,
+body.dls-workspace-mode #main-content .rms-summary-score{
+ color:#f2f7f6!important;-webkit-text-fill-color:#f2f7f6!important;
+}
+body.dls-workspace-mode #main-content .rms-today{
+ background:linear-gradient(130deg,#102d39,#14554f)!important;
+ border:1px solid #38736c!important;color:#f2f7f6!important;
+}
+body.dls-workspace-mode #main-content .rms-today :is(h3,p,.rms-kicker){color:#eaf8f5!important;-webkit-text-fill-color:#eaf8f5!important}
+body.dls-workspace-mode #main-content .rms-player-top{
+ background:#243943!important;border-color:#3a555f!important;
+}
+body.dls-workspace-mode #main-content .rms-player-top :is(strong,span,small){
+ color:#d8e5e2!important;-webkit-text-fill-color:#d8e5e2!important;
+}
+body.dls-workspace-mode #main-content .rms-player-progress,
+body.dls-workspace-mode #main-content .rms-set-progress{background:#344952!important}
+body.dls-workspace-mode #main-content :is(.rms-player-progress i,.rms-set-progress i){
+ background:#55bdb2!important;
+}
+body.dls-workspace-mode #main-content .rms-qmeta .rms-chip{
+ background:#244746!important;color:#c5f1eb!important;
+}
+body.dls-workspace-mode #main-content .rms-feedback{
+ background:#20343d!important;color:#d8e5e2!important;border-color:#3a555f!important;
+}
+body.dls-workspace-mode #main-content .rms-feedback :is(h4,p){color:#e8f2f0!important;-webkit-text-fill-color:#e8f2f0!important}
+body.dls-workspace-mode #main-content .rms-hazard-choices button{
+ background:#20343e!important;color:#e8f2f0!important;border-color:#49636c!important;
+}
+body.dls-workspace-mode #main-content .rms-hazard-choices button.selected.true{
+ background:#203c33!important;color:#a5e2c1!important;border-color:#4b7864!important;
+}
+body.dls-workspace-mode #main-content .rms-hazard-choices button.selected.false{
+ background:#482d32!important;color:#ffb8b8!important;border-color:#80535a!important;
+}
+body.dls-workspace-mode #main-content .rms-back-btn{
+ color:#b6e9e2!important;
+}
+body.dls-workspace-mode #main-content .rms-visuals img{
+ background:#263b44!important;border-color:#506a72!important;
+}
+
+/* Hover and focus are consistently teal. No orange/yellow focus frame. */
 @media(hover:hover) and (pointer:fine){
- #main-content :is(.card,.home-shortcut,.km-chapter-map a,.dls-hub-card,.dls-fine-cell,.skill-route-card,.skill-plan-card,.dls-main-area,.dls-journey-step,.lesson-route-card,.lesson-flow li,.kon-stage,.dls-key-term,.choice):hover{
-  border-color:#83b9ae!important;
-  box-shadow:0 0 0 3px rgba(23,111,104,.09)!important;
-  outline:0!important;
+ body.dls-workspace-mode #main-content :is(button,.btn,.choice,.card,.home-shortcut,.km-chapter-map a,.dls-hub-card,.dls-fine-cell,.skill-route-card,.skill-plan-card,.dls-main-area,.dls-journey-step,.lesson-route-card,.kon-stage,.rms-tab,.rms-answer-btn):hover{
+  border-color:#70cfc4!important;
  }
 }
-#main-content :focus-visible,.primary-nav :focus-visible,.mobile-dock :focus-visible{
- outline:2px solid #16877f!important;
+body.dls-workspace-mode :focus-visible,
+body.dls-workspace-mode #main-content :focus-visible,
+body.dls-workspace-mode .primary-nav :focus-visible,
+body.dls-workspace-mode .mobile-dock :focus-visible{
+ outline:2px solid #79ddd2!important;
  outline-offset:3px!important;
- box-shadow:0 0 0 4px rgba(22,135,127,.14)!important;
+ box-shadow:0 0 0 4px rgba(121,221,210,.18)!important;
+}
+body.dls-workspace-mode ::selection{background:#27635e!important;color:#fff!important}
+body.dls-workspace-mode :is(.small,.muted,small){opacity:1!important}
+body.dls-workspace-mode .license-sync-overlay{background:rgba(6,16,23,.78)!important}
+@media(max-width:700px){
+ body.dls-workspace-mode #main-content h2{font-size:21px!important}
+ body.dls-workspace-mode #main-content h3{font-size:17px!important}
+ body.dls-workspace-mode #main-content h4{font-size:15px!important}
+ body.dls-workspace-mode #main-content :is(small,.small,.muted,.caption,.note,.help-text){font-size:13px!important}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
-}
-@media(max-width:700px){
- #main-content h2{font-size:21px!important}
- #main-content h3{font-size:17px!important}
- #main-content h4{font-size:15px!important}
- #main-content :is(small,.small,.muted,.caption,.note,.help-text){font-size:13px!important}
+ body.dls-workspace-mode *,body.dls-workspace-mode *::before,body.dls-workspace-mode *::after{
+  transition:none!important;animation:none!important;
+ }
 }
 
-/* Final specificity pass: match the legacy workspace selectors exactly or exceed them. */
-body.dls-workspace-mode #main-content :is(
- h1,h2,h3,h4,h5,h6,
- .dls-hub-heading strong,.dls-rms-guide-heading strong,
- .dls-skill-progress-head strong,.dls-session-insight-head strong,
- .dls-hub-card h3,.dls-hub-card h4,.dls-hub-card strong,
- .dls-fine-cell h3,.dls-fine-cell h4,.dls-fine-cell strong,
- .learning-grade-block h3,.learning-grade-block h4,
- .lesson-route-card h3,.lesson-route-card h4,
- .skill-plan-card h3,.skill-plan-card h4,
- .dls-rms-guide-grid>div strong,.dls-skill-progress-item strong,
- .dls-session-insight-grid>div strong,.settings-note-grid>div strong,
- .dls-habit-insights>div strong,.km-point h3,.km-point h4,.km-point-lead,
- .km-path-step strong,.km-number-card strong,.kon-stage strong,
- .reviewitem strong,.dls-journey-name,.home-shortcut strong,
- .home-focus strong,.home-stat strong,.dls-daily-board-copy strong,
- .dls-priority-card h3,.dls-priority-card strong,.dls-habit-copy h3
-){
- color:#17383a!important;
- -webkit-text-fill-color:#17383a!important;
- text-shadow:none!important;
- opacity:1!important;
-}
-body.dls-workspace-mode #main-content :is(
- .dls-section-kicker,.dls-kicker,.rms-kicker,.eyebrow,.sec-label,
- .section-title,.lesson-kicker,.track-eyebrow,.home-kicker,.dls-daily-meta,
- .dls-hub-heading .dls-kicker,.dls-rms-guide-heading .dls-kicker,
- .dls-skill-progress-head .dls-kicker,.dls-session-insight-head .dls-kicker
-){
- color:#245f5b!important;
- -webkit-text-fill-color:#245f5b!important;
- opacity:1!important;
-}
-body.dls-workspace-mode #main-content :is(
- .dls-hub-heading small,.dls-rms-guide-heading small,
- .dls-skill-progress-head small,.dls-session-insight-head small,
- .dls-hub-card small,.dls-fine-cell small,.learning-grade-block small,
- .lesson-route-card small,.skill-plan-card small,.dls-rms-guide-grid>div small,
- .dls-skill-progress-item small,.dls-session-insight-grid>div small,
- .settings-note-grid>div small,.dls-habit-insights>div small,
- .km-point small,.km-path-step small,.km-number-card small,
- .kon-stage small,.reviewitem small,.dls-journey-step small,
- .home-shortcut small,.home-focus small,.home-stat small
-){
- color:#53696a!important;
- -webkit-text-fill-color:#53696a!important;
- opacity:1!important;
-}
-body.dls-workspace-mode #main-content :is(
- .dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,
- .dls-section-heading,.dls-fine-map-head,.dls-skill-progress-head,
- .dls-hub-card,.dls-fine-cell,.learning-grade-block,.lesson-route-card,
- .skill-plan-card,.dls-rms-guide-grid>div,.dls-skill-progress-item,
- .dls-session-insight-grid>div,.settings-note-grid>div,
- .dls-habit-insights>div,.km-point,.km-path-step,.km-number-card,
- .kon-stage,.reviewitem,.dls-journey-step,.home-shortcut,.home-focus,
- .home-stat,.dls-trend-col,.fine-purpose-grid>div
-){
- background-color:#fff!important;
- background-image:none!important;
- border-color:#d3dfdb!important;
- box-shadow:none!important;
-}
-body.dls-workspace-mode #main-content :is(
- .dls-hub-heading,.dls-rms-guide-heading,.dls-session-top,
- .dls-section-heading,.dls-fine-map-head,.dls-skill-progress-head
-){
- background-color:#f0f6f4!important;
-}
 </style>
 </head>
 <body><a class="skip-link" href="#main-content">本文へスキップ</a><div class="wrap">
 <header class="hero">
  <div style="display:flex;align-items:center;gap:13px;margin:0 0 12px">
   <img src="./icon-192.png" width="64" height="64" alt="DLS Study: 本から目標へ進む道を描いたアプリアイコン" style="display:block;width:64px;height:64px;object-fit:cover;border-radius:16px;box-shadow:0 6px 18px rgba(5,23,66,.2);flex:none">
-  <div><div class="eyebrow">DLS STUDY SYSTEM / LEARN · PRACTICE · PASS</div><div class="hero-brandline">普通免許 AT一発試験・鴻巣専用アプリ v8.0.0</div></div>
+  <div><div class="eyebrow">DLS STUDY SYSTEM / LEARN · PRACTICE · PASS</div><div class="hero-brandline">普通免許 AT一発試験・鴻巣専用アプリ v8.0.1</div></div>
  </div>
  <div class="meta"><span class="tag blue">埼玉県・鴻巣一発試験専用 / 2026年12月26日更新</span><span class="tag">普通車 AT限定想定</span><span class="tag">ローカル保存＋クラウド同期</span><span class="tag">学科特化・技能補助</span></div>
- <h1>普通免許 AT一発試験<br>鴻巣ルート・学科マスター v8.0.0</h1>
+ <h1>普通免許 AT一発試験<br>鴻巣ルート・学科マスター v8.0.1</h1>
  <p class="lead">埼玉県警・鴻巣運転免許センターでの普通AT直接受験に特化。仮免・本免の学科演習、危険予測イラスト、公式配分模試、誤答復習に加え、取得ロードマップ、受験予約、持参物、路上練習ログ、費用、鴻巣での技能練習先を一元管理します。問題は公式出題基準に沿ったオリジナル練習問題です。</p>
 </header>
 
