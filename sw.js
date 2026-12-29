@@ -1,4 +1,4 @@
-const CACHE_NAME = 'license-study-shell-v8.0.0-design-system';
+const CACHE_NAME = 'license-study-shell-v8.0.1-navy-teal';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './rms-ui.css',
   './rms-app.js', './rms-data.js',
