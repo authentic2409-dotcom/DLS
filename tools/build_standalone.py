@@ -1,27 +1,16 @@
-import base64,json,re,mimetypes,sys
-import os
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')+'/'
-h=open(R+'index.html',encoding='utf-8').read()
-def datauri(p):
-    mt={'png':'image/png','jpeg':'image/jpeg','jpg':'image/jpeg','svg':'image/svg+xml','ico':'image/x-icon'}[p.rsplit('.',1)[1].lower()]
-    return f'data:{mt};base64,'+base64.b64encode(open(R+p,'rb').read()).decode()
-# icons
-for f in ['favicon.svg','favicon-16.png','favicon-32.png','favicon.ico','apple-touch-icon.png']:
-    h=h.replace(f'href="./{f}"',f'href="{datauri(f)}"')
-h=h.replace('src="./icon-192.png"','src="'+datauri('icon-192.png')+'"')
-h=re.sub(r'<link rel="manifest" href="\./manifest\.webmanifest">\n?','',h)
-css=open(R+'rms-ui.css',encoding='utf-8').read()
-h=h.replace('<link rel="stylesheet" href="./rms-ui.css">',f'<style id="rms-ui-inlined">\n{css}\n</style>',1)
-h=h.replace('<link rel="stylesheet" href="./dls-ui.css">','<style id="dls-ui-inlined">\n'+open(R+'dls-ui.css',encoding='utf-8').read()+'\n</style>',1)
-refs=sorted(set(re.findall(r'assets/rms/[A-Za-z0-9_.-]+',open(R+'rms-data.js',encoding='utf-8').read())))
-assets={r:datauri(r) for r in refs}
-data=open(R+'rms-data.js',encoding='utf-8').read()
-app=open(R+'rms-app.js',encoding='utf-8').read()
-tag='<script src="./rms-data.js"></script>'; assert h.count(tag)==1,h.count(tag)
-h=h.replace(tag,'<script data-inlined-asset="rms-assets">window.DLS_ASSETS='+json.dumps(assets)+';</script>\n<script data-inlined-asset="rms-data.js">\n'+data.replace('</script','<\\/script')+'\n</script>',1)
-tag='<script src="./rms-app.js"></script>'; assert h.count(tag)==1
-h=h.replace(tag,'<script data-inlined-asset="rms-app.js">\n'+app.replace('</script','<\\/script')+'\n</script>',1)
-h=h.replace('<!doctype html>','<!doctype html>\n<!-- DLS v8.3.1 single-file export: app, data and all RMS figures embedded. -->',1)
-out=sys.argv[1] if len(sys.argv)>1 else R+"exports/DLS_v8.3.1.html"
-open(out,'w',encoding='utf-8').write(h)
-print(out, len(h.encode())/1e6,'MB', 'remaining ./ refs:', sorted(set(re.findall(r'(?:src|href)="(\./[^"]+)"',h))))
+#!/usr/bin/env python3
+"""1ファイル版HTMLを作る（図版は公開ページのURLを参照）。 python3 tools/build_standalone.py 出力先.html"""
+import re, sys, pathlib
+R = pathlib.Path(__file__).resolve().parent.parent
+BASE = 'https://authentic2409-dotcom.github.io/DLS/'
+h = (R / 'index.html').read_text(encoding='utf-8')
+h = re.sub(r'<link rel="stylesheet" href="\./app\.css[^>]*>', lambda m: '<style>' + (R / 'app.css').read_text(encoding='utf-8') + '</style>', h)
+h = re.sub(r'<link rel="manifest"[^>]*>\n', '', h)
+js = []
+def take(m):
+    js.append((R / m.group(1)).read_text(encoding='utf-8').replace('</script', '<\\/script').replace("'./assets/rms/", "'" + BASE + "assets/rms/").replace("'assets/rms/", "'" + BASE + "assets/rms/").replace('./icon-192.png', BASE + 'icon-192.png'))
+    return ''
+h = re.sub(r'<script defer src="\./([^"?]+)[^>]*></script>\n?', take, h)
+h = h.replace('</body>', ''.join('<script>' + j + '</script>\n' for j in js) + '</body>').replace('href="./', 'href="' + BASE)
+pathlib.Path(sys.argv[1]).write_text(h, encoding='utf-8')
+print(sys.argv[1], len(h) // 1024, 'KB')
