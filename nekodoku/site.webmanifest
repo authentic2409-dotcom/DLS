@@ -1,0 +1,17 @@
+{
+  "name": "ねこ数独",
+  "short_name": "ねこ数独",
+  "description": "猫のシルエットが目印のロジックパズル",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#172832",
+  "theme_color": "#172832",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
