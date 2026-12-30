@@ -1,7 +1,7 @@
 /* DLS v9 本体。データは content/*.js、同期は sync.js */
 (()=>{
 'use strict';
-const VER='9.1.0',KEY='license_at_study_v3';
+const VER='9.1.1',KEY='license_at_study_v3';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -43,7 +43,12 @@ function migrate(st){ // v8までの記録 → v9.qp
  ev.sort((a,b)=>a[0]-b[0]).forEach(([t,id,ok])=>{if(!Q.has(id))return;id=canon(id);v.qp[id]=grade(v.qp[id],ok,false,t)});
  const wm=st.wrongMarks||{};(Array.isArray(st.wrongs)?st.wrongs:[]).forEach(w=>{const id=canon(oid(w));if(!Q.has(id)||(wm[w]&&wm[w].w===false))return;const p=v.qp[id];if(!p||p[3])v.qp[id]=grade(p,false,false,Math.max(p?p[4]:0,Math.floor(Date.parse(wm[w]&&wm[w].at)/1000)||1))});
  st.v9=v;return st}
-function fill(st){st=st&&typeof st==='object'?st:{};GROUPS.forEach(g=>{if(!st[g]||typeof st[g]!=='object')st[g]={}});st._versions=st._versions||{};migrate(st);const v=st.v9;v.qp=v.qp||{};v.les=v.les||{};v.log=v.log||[];v.ps=v.ps||{};return st}
+function fill(st){st=st&&typeof st==='object'?st:{};GROUPS.forEach(g=>{if(!st[g]||typeof st[g]!=='object')st[g]={}});st._versions=st._versions||{};migrate(st);const v=st.v9;v.qp=v.qp||{};v.les=v.les||{};v.log=v.log||[];v.ps=v.ps||{};if(!(v.mig>=2)){oldSes(st,v);v.mig=2}return st}
+/* v8で中断したままの演習を「途中の学習」へ移す（30日以内・1問以上解いたもの） */
+function oldSes(st,v){const add=(id,title,ids,ans,at)=>{const t=Date.parse(at)||0;if(!id||Date.now()-t>30*864e5||v.ps[id])return;const x={id,t,kind:'old',title,ids:[],a:{},g:{},f:{},i:0,sec:0};
+  ids.forEach((k,j)=>{const q=Q.get(k);if(!q||q.o||q.mc)return;const r=ans(k,j,q),n=x.ids.push(k)-1;if(r===0||r===1){x.a[n]=r?q.a:1-q.a;x.g[n]=r}});const n=Object.keys(x.g).length;if(!n||n===x.ids.length)return;x.i=x.ids.findIndex((_,j)=>x.g[j]==null);v.ps[id]=x};
+ const r=st.rmsSession;if(r&&Array.isArray(r.queue))add(r.id,r.title||'RMS演習',r.queue,k=>{const z=(r.answers||{})[k];return z?(z.correct===z.total?1:0):null},r.updatedAt);
+ const o=st.activeAttempt;if(o&&Array.isArray(o.items)&&!/mock/.test(o.mode||''))add('v8-'+o.updatedAt,o.title||'学科の演習',o.items.map(z=>z.id),(k,j,q)=>{const z=(o.answers||{})[j];return typeof z==='boolean'?(z===!!q.a?1:0):null},o.updatedAt)}
 function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}S=fill(r)}
 let saveErr=false;
 function save(quiet){S._updatedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(S));saveErr=false}catch(e){if(!saveErr)toast('この端末に保存できませんでした。空き容量を確認してください');saveErr=true}if(!quiet&&window.DLS_SYNC)window.DLS_SYNC.push()}
@@ -53,7 +58,7 @@ function merge(local,rows){ // 端末ごとの記録を、項目単位で新し�
  const out=clone(local),E='1970';
  for(const st of src.slice(1))for(const k of Object.keys(st))if(!(k in out)&&k!=='__u')out[k]=st[k];
  for(const g of GROUPS){const val={},ver={};for(const st of src)for(const[k,v]of Object.entries(st[g]||{})){const t=String((g==='rmsProgress'&&v&&v.updatedAt)||st._versions?.[g]?.[k]||st._updatedAt||st.__u||E);if(!(k in ver)||t>ver[k]){ver[k]=t;val[k]=v}}out[g]=val;out._versions[g]=ver}
- const v={mig:1,qp:{},les:{},log:[],sess:null,ps:{},rd:null},lg=new Map();let cs=null;const put=x=>{if(x&&x.id&&(!v.ps[x.id]||x.t>v.ps[x.id].t||(x.t===v.ps[x.id].t&&x.end)))v.ps[x.id]=x};
+ const v={mig:2,qp:{},les:{},log:[],sess:null,ps:{},rd:null},lg=new Map();let cs=null;const put=x=>{if(x&&x.id&&(!v.ps[x.id]||x.t>v.ps[x.id].t||(x.t===v.ps[x.id].t&&x.end)))v.ps[x.id]=x};
  for(const st of src){const w=st.v9||{};for(const[k,p]of Object.entries(w.qp||{})){const o=v.qp[k];if(!o||p[4]>o[4]||(p[4]===o[4]&&p[0]>o[0]))v.qp[k]=p}
   for(const[k,p]of Object.entries(w.les||{})){const o=v.les[k];if(!o)v.les[k]={...p};else v.les[k]={r:Math.max(o.r||0,p.r||0),b:Math.max(o.b||0,p.b||0)}}
   (w.log||[]).forEach(l=>lg.set(l.id,l));Object.values(w.ps||{}).forEach(put);if(w.sess&&!w.sess.end&&hasAns(w.sess))put(w.sess);if(w.sess&&(!cs||w.sess.t>cs.t))cs=w.sess;if(w.rd&&(!v.rd||w.rd.t>v.rd.t))v.rd=w.rd}
