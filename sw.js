@@ -1,6 +1,6 @@
 /* DLS v9 Service Worker：本体は通信優先（更新がすぐ出る）、図版とフォントは保存優先（オフラインでも出る） */
-const V='dls-v9.1.1',IMG='dls-img-1';
-const CORE=['./','./index.html','./app.css?v=9.1.1','./app.js?v=9.1.1','./sync.js?v=9.1.1','./manifest.webmanifest','./icon-192.png','./favicon.svg',...['bank','lessons-1','lessons-2','figures','signs','numbers','skills','roadmap'].map(f=>`./content/${f}.js?v=9.1.1`)];
+const V='dls-v9.2.0',IMG='dls-img-1';
+const CORE=['./','./index.html','./app.css?v=9.2.0','./app.js?v=9.2.0','./sync.js?v=9.2.0','./manifest.webmanifest','./icon-192.png','./favicon.svg',...['bank','lessons-1','lessons-2','figures','signs','numbers','skills','roadmap'].map(f=>`./content/${f}.js?v=9.2.0`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'reload'}))))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const k=await caches.keys(),old=k.some(n=>/^license-study-shell/.test(n));
  await Promise.all(k.filter(n=>(/^license-study-shell/.test(n)||/^dls-/.test(n))&&n!==V&&n!==IMG).map(n=>caches.delete(n)));await self.clients.claim();
