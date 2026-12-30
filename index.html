@@ -16,12 +16,12 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>
 /* 描画前にテーマと文字サイズを決める（ちらつき防止） */
-(function(){try{var d=document.documentElement,t=localStorage.getItem('dls_theme'),z=localStorage.getItem('dls_size');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(z==='l')d.setAttribute('data-size','l')}catch(e){}})();
+(function(){try{var d=document.documentElement,t=localStorage.getItem('dls_theme'),z=localStorage.getItem('dls_size');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(z==='l'||z==='s')d.setAttribute('data-size',z)}catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="./app.css?v=9.0.0">
+<link rel="stylesheet" href="./app.css?v=9.1.0">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -30,18 +30,18 @@
   <nav class="nav" id="nav" aria-label="メニュー"></nav>
   <main id="main" tabindex="-1"><noscript>この教材はJavaScriptを使います。ブラウザの設定で有効にしてください。</noscript><p class="boot">読み込んでいます…</p></main>
 </div>
-<div class="dock" id="dock" hidden></div>
+<div class="dock dk" id="dock" hidden></div>
 <dialog class="sheet" id="sheet"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-<script defer src="./content/bank.js?v=9.0.0"></script>
-<script defer src="./content/lessons-1.js?v=9.0.0"></script>
-<script defer src="./content/lessons-2.js?v=9.0.0"></script>
-<script defer src="./content/figures.js?v=9.0.0"></script>
-<script defer src="./content/signs.js?v=9.0.0"></script>
-<script defer src="./content/numbers.js?v=9.0.0"></script>
-<script defer src="./content/skills.js?v=9.0.0"></script>
-<script defer src="./content/roadmap.js?v=9.0.0"></script>
-<script defer src="./app.js?v=9.0.0"></script>
-<script defer src="./sync.js?v=9.0.0"></script>
+<script defer src="./content/bank.js?v=9.1.0"></script>
+<script defer src="./content/lessons-1.js?v=9.1.0"></script>
+<script defer src="./content/lessons-2.js?v=9.1.0"></script>
+<script defer src="./content/figures.js?v=9.1.0"></script>
+<script defer src="./content/signs.js?v=9.1.0"></script>
+<script defer src="./content/numbers.js?v=9.1.0"></script>
+<script defer src="./content/skills.js?v=9.1.0"></script>
+<script defer src="./content/roadmap.js?v=9.1.0"></script>
+<script defer src="./app.js?v=9.1.0"></script>
+<script defer src="./sync.js?v=9.1.0"></script>
 </body>
 </html>
