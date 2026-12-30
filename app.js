@@ -1,7 +1,7 @@
 /* DLS v9 本体。データは content/*.js、同期は sync.js */
 (()=>{
 'use strict';
-const VER='9.3.0',KEY='license_at_study_v3';
+const VER='9.3.1',KEY='license_at_study_v3';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(_,t)=>t.length<13?`<b class="n">${t}</b>`:`<b>${t}</b>`);
@@ -296,7 +296,7 @@ R.q=()=>{const s=S.v9.sess;if(!s||s.end||!s.ids?.length)return go('#home');s.ids
  h+=figOf(q);
  if(q.o)h+=`<p class="qt">${esc(q.q)}</p>`+q.o.map((o,j)=>`<div class="hz"><p><b>(${j+1})</b> ${esc(o[0])}</p><div class="mini">${[1,0].map(w=>`<button data-a="hz" data-j="${j}" data-v="${w}" aria-pressed="${!!v&&v[j]===w}" aria-label="(${j+1}) ${w?'正しい':'誤り'}" ${done?'disabled':''}>${ic(w?'o':'x',3)}</button>`).join('')}</div>${done?`<p class="ex"><b style="color:var(--${v[j]===o[1]?'ok':'bad'})">${v[j]===o[1]?'正解':'不正解'}（答えは${o[1]?'○':'×'}）</b>　${esc(o[2])}</p>`:''}</div>`).join('');
  else if(q.mc){h+=`<p class="qt">${q.sign?(q.id[0]==='m'?'この標示の名前はどれか。':'この標識の名前はどれか。'):esc(q.q)}</p><div class="opts">${optsOf(s,q).map((o,j)=>`<button class="op ${done?(o[1]?'ok':v===j?'ng':''):''}" data-a="opt" data-v="${j}" ${done?'disabled':''}><i>${done&&o[1]?'○':done&&v===j?'×':j+1}</i><span>${esc(o[0])}</span></button>`).join('')}</div>`}
- else{const m=done?mk(q.q):esc(q.q);h+=`<p class="qt">${m}</p>${done&&m.includes('<mark>')?'<p class="mkn"><mark>黄色</mark>は、読み落とすと答えが変わる語</p>':''}`}
+ else{const m=done?mk(q.q):esc(q.q);h+=`<p class="qt">${m}</p>${done&&m.includes('<mark>')?'<p class="mkn"><mark>黄色</mark>は、数字や「必ず」など見落としやすい語</p>':''}`}
  if(done){const ok=s.g[s.i]===1;fb=`<div class="fb ${ok?'ok':'ng'}" id="fb"><p class="r">${ic(ok?'o':'x',3)}${ok?'正解':'不正解'}${!q.o&&!q.mc?`<span class="an">答えは ${q.a?'○':'×'}</span>`:''}</p>${q.o?'':q.sign?`<p><b>${esc(q.sign.n)}</b>：${md(q.sign.m)}${q.sign.t?'　'+md(q.sign.t):''}</p>`:`<p>${esc(q.e.replace(/^(正しい|誤り)。/,''))}</p>`}${u?`<button class="lk" data-a="peek" data-v="${u.id}">教科書「${esc(u.t)}」を見る</button>`:''}</div>`}
  const D=`<div>${dock(s,q,v,done)}</div>`,dk=$('#dock');
  $('#main').innerHTML=wd?h+`<div class="dk in">${D}</div></div><aside class="side stack">${fb}<div class="card"><h2>この回の問題</h2>${qmap(s)}${s.mock?'<p class="sm mut" style="margin-top:10px">黄色の線は見直しの印</p>':''}</div></aside></div>`:h+fb+'</div></div>';
