@@ -2,8 +2,8 @@
 (()=>{
 const C={road:'#56646f',road2:'#6a7883',grass:'#dbe7da',walk:'#cfd6d9',line:'#ffffff',yel:'#f2c230',me:'#1f86c9',ot:'#e2803a',gr:'#8a98a3',bad:'#d8402f',ok:'#1f9d63',ink:'#17242d',paper:'#f4f7f8',blue:'#0b62a8',red:'#d5281e'};
 const svg=(w,h,b,alt)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg"><rect width="${w}" height="${h}" rx="14" fill="${C.paper}"/>${b}</svg>`;
-const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||15}" font-weight="${o.w||700}" fill="${o.c||C.ink}" text-anchor="${o.a||'middle'}">${t}</text>`;
-const tag=(x,y,t,c=C.ink,f='#fff')=>{const w=t.length*14+18;return `<g><rect x="${x-w/2}" y="${y-15}" width="${w}" height="24" rx="12" fill="${f}" stroke="${c}" stroke-width="1.5"/>${T(x,y+2.5,t,{s:13,c})}</g>`};
+const T=(x,y,t,o={})=>bare&&o.n?'':`<text x="${x}" y="${y}" font-size="${o.s||15}" font-weight="${o.w||700}" fill="${o.c||C.ink}" text-anchor="${o.a||'middle'}">${t}</text>`;
+let bare=false;const tag=(x,y,t,c=C.ink,f='#fff')=>{if(bare)return '';const w=t.length*14+18;return `<g><rect x="${x-w/2}" y="${y-15}" width="${w}" height="24" rx="12" fill="${f}" stroke="${c}" stroke-width="1.5"/>${T(x,y+2.5,t,{s:13,c})}</g>`};
 const car=(x,y,r,c,l,z=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${z})"><rect x="-26" y="-14" width="52" height="28" rx="8" fill="${c}" stroke="#1b2a33" stroke-width="1.5"/><path d="M8 -11h7q5 11 0 22h-7z" fill="#dcecf3"/><path d="M-16 -10h-4q-4 10 0 20h4z" fill="#dcecf3"/><circle cx="23" cy="-9" r="2.6" fill="#fff6c9"/><circle cx="23" cy="9" r="2.6" fill="#fff6c9"/>${l?`<g transform="rotate(${-r})">${T(0,5,l,{s:14,c:'#fff'})}</g>`:''}</g>`;
 const man=(x,y,c='#31596c')=>`<g transform="translate(${x} ${y})"><circle r="6" cy="-15" fill="#e0ab83"/><path d="M0 -9v14m-7-9h14M0 5l-6 11M0 5l6 11" stroke="${c}" stroke-width="4" stroke-linecap="round" fill="none"/></g>`;
 const zeb=(x,y,w,h,v)=>{let s='';if(v)for(let i=0;i<w/14;i++)s+=`<rect x="${x+i*14}" y="${y}" width="8" height="${h}" fill="#fff"/>`;else for(let i=0;i<h/14;i++)s+=`<rect x="${x}" y="${y+i*14}" width="${w}" height="8" fill="#fff"/>`;return s};
@@ -63,13 +63,42 @@ F.sideparking=()=>{const b=(ox,w,t,s,car1,note)=>`<g transform="translate(${ox} 
  b(174,0,'路側帯 0.75m超',solid('M70 40V210'),car(44,125,-90,C.me,'')+arr('M4 170H28',C.yel,3)+T(16,192,'0.75m以上',{s:11,c:'#fff',a:'start'}),'中に入り左をあける')+
  b(332,0,'破線＋実線',dash('M46 40V210')+solid('M54 40V210'),car(74,125,-90,C.me,''),'入れない（駐停車禁止）')+
  b(490,0,'実線2本',solid('M46 40V210')+solid('M54 40V210'),car(74,125,-90,C.me,''),'入れない（歩行者用）'),'路側帯のある道路での駐停車')};
-F.loading=()=>svg(640,230,`<rect x="20" y="180" width="600" height="8" fill="${C.road}"/>`+`<g transform="translate(120 0)"><rect x="60" y="120" width="250" height="46" rx="8" fill="${C.me}" stroke="#1b2a33" stroke-width="2"/><rect x="236" y="84" width="74" height="50" rx="10" fill="${C.me}" stroke="#1b2a33" stroke-width="2"/><rect x="262" y="92" width="42" height="26" rx="5" fill="#dcecf3"/><circle cx="110" cy="170" r="17" fill="#1b2a33"/><circle cx="264" cy="170" r="17" fill="#1b2a33"/><rect x="36" y="58" width="298" height="24" rx="4" fill="#d9a35a" stroke="#1b2a33"/><path d="M60 206H310" stroke="${C.ink}" stroke-width="2"/></g>`+T(305,222,'車の長さ＝1',{s:13})+T(305,46,'荷物の長さ 1.2倍まで（前後のはみ出しは各1/10まで）',{s:14,w:800,c:C.bad})+arr('M520 180V62',C.blue,3)+arr('M520 66V178',C.blue,3)+T(532,126,'地上から',{a:'start',s:13})+T(532,146,'3.8m以下',{a:'start',s:15,w:800,c:C.blue}),'普通自動車の積載の限度');
+F.loading=()=>svg(640,230,`<rect x="20" y="180" width="600" height="8" fill="${C.road}"/>`+`<g transform="translate(120 0)"><rect x="60" y="120" width="250" height="46" rx="8" fill="${C.me}" stroke="#1b2a33" stroke-width="2"/><rect x="236" y="84" width="74" height="50" rx="10" fill="${C.me}" stroke="#1b2a33" stroke-width="2"/><rect x="262" y="92" width="42" height="26" rx="5" fill="#dcecf3"/><circle cx="110" cy="170" r="17" fill="#1b2a33"/><circle cx="264" cy="170" r="17" fill="#1b2a33"/><rect x="36" y="58" width="298" height="24" rx="4" fill="#d9a35a" stroke="#1b2a33"/><path d="M60 206H310" stroke="${C.ink}" stroke-width="2"/></g>`+T(305,222,'車の長さ＝1',{s:13})+T(305,46,'荷物の長さ 1.2倍まで（前後のはみ出しは各1/10まで）',{s:14,w:800,c:C.bad})+arr('M520 180V62',C.blue,3)+arr('M520 66V178',C.blue,3)+T(532,126,'地上から',{n:1,a:'start',s:13})+T(532,146,'3.8m以下',{n:1,a:'start',s:15,w:800,c:C.blue}),'普通自動車の積載の限度');
 /* 技能の図 */
-F.scurve=()=>svg(640,220,`<path d="M20 170C170 170 170 60 320 60S470 170 620 170" stroke="${C.road}" stroke-width="66" fill="none"/>`+dash('M20 170C170 170 170 60 320 60S470 170 620 170','#fff','4 10',2)+car(150,132,-38,C.me,'')+tag(150,40,'左カーブは右前に寄せて',C.ok)+tag(480,40,'右カーブは左前に寄せて',C.ok)+T(320,208,'視線は出口。後輪は前輪より内側を通るので、外側の前を使って回る',{s:13}),'S字の通り方');
+F.scurve=()=>svg(640,220,`<path d="M20 170C170 170 170 60 320 60S470 170 620 170" stroke="${C.road}" stroke-width="66" fill="none"/>`+dash('M20 170C170 170 170 60 320 60S470 170 620 170','#fff','4 10',2)+car(150,132,-38,C.me,'')+tag(150,40,'左カーブは右前に寄せて',C.ok)+tag(480,40,'右カーブは左前に寄せて',C.ok)+T(320,208,'視線は出口。後輪は前輪より内側を通るので、外側の前を使って回る',{s:13,n:1}),'S字の通り方');
 F.crank=()=>svg(640,246,`<path d="M20 175H250V60H620" stroke="${C.road}" stroke-width="66" fill="none" stroke-linejoin="miter"/>`+car(150,184,0,C.me,'')+arr('M186 186C230 186 244 170 244 130')+arr('M256 118C262 76 300 54 380 52')+tag(110,120,'①外側いっぱいに寄せる',C.ok)+tag(420,125,'②角を過ぎてからハンドルを一気に',C.ok)+T(320,234,'歩く速さ。接触しそうなら止まって切り返す（脱輪・接触のまま進まない）',{s:13}),'クランクの通り方');
 F.houkou=()=>svg(640,250,road(20,150,600,70)+road(280,40,74,110)+car(470,185,180,C.me,'①')+car(200,185,180,C.gr,'②')+car(317,85,90,C.ok,'③')+arr('M438 186H240',C.me)+arr('M230 180C300 180 316 160 317 122',C.ok)+tag(140,60,'②止まって周りを直接見る',C.ink)+tag(490,60,'③後輪を角に合わせて入れる',C.ok)+T(320,242,'①通り過ぎる → ②停止・確認 → ③バックで凹部へ → 前進で出る',{s:13}),'方向変換の流れ');
 F.juretsu=()=>svg(640,240,road(20,80,600,120)+`<rect x="20" y="196" width="600" height="8" fill="#9aa5ac"/>`+car(420,172,180,C.gr,'')+car(170,172,180,C.gr,'')+car(176,112,180,C.me,'①')+`<rect x="236" y="150" width="122" height="44" fill="none" stroke="${C.yel}" stroke-width="3" stroke-dasharray="8 6"/>`+car(296,172,180,C.ok,'③')+arr('M208 116C240 122 252 146 270 162',C.me)+tag(140,50,'①前の車と平行に止まる',C.ink)+tag(450,50,'③枠に車体全部を入れて平行に',C.ok)+T(320,230,'①停止 → ②左後ろを確認しながらバック → ③枠の中でまっすぐに',{s:13}),'縦列駐車の流れ');
 F.roban=()=>svg(640,200,road(20,50,600,100)+dash('M20 100H620')+car(80,76,0,C.me,'')+arr('M115 76C200 76 240 66 340 66')+car(384,66,0,C.ok,'')+arr('M420 66C480 66 520 76 596 76')+tag(150,30,'左の合図・左後方を目視',C.ink)+tag(384,30,'左端に平行・Pと駐車ブレーキ',C.ok)+tag(520,172,'右の合図→右後方を目視→発進',C.ink),'路端停車と発進の流れ');
+
+/* 教科書の図。元の図を部品ごとに切り出し、説明は本文と同じ大きさの文字で添える（スマホで横に動かさなくてよい）。[切り出す範囲, 見出し, 答え] */
+const CELL={
+ sasetsuka:[150,[[50,35,170,120],'左折可（標示板）','**白地に青**の矢印。信号に関係なく左折できる'],[[395,35,190,120],'一方通行（標識）','**青地に白**の矢印。矢印の向きだけに進める']],
+ handsignal:[150,[[70,62,180,176],'腕を水平に','向かう車は**赤**、平行に進む車は**青**'],[[390,62,180,176],'腕を垂直に','向かう車は**赤**、平行に進む車は**黄**']],
+ lanes:[150,[[40,88,220,132],'2車線','ふだんは**左**を走る。右は追越し用'],[[340,88,270,132],'3車線以上','速度の遅い車から順に左。**一番右は空ける**']],
+ crosswalk:[250,[[50,16,300,56],'人がいないのが明らか','**そのまま**進める'],[[50,86,300,56],'いるか分からない','**止まれる速度**に落とす'],[[50,156,300,56],'渡っている・渡ろうとしている','手前で**一時停止**'],[[50,222,300,62],'手前に止まっている車がある','前に出る前に**一時停止**']],
+ drivermarks:[130,[[25,32,110,110],'初心者','免許を受けて**1年未満**'],[[185,32,110,110],'高齢者','**70歳**以上'],[[345,32,110,110],'身体障害者',''],[[505,32,110,110],'聴覚障害者','']],
+ speed30:[130,[[30,78,130,130],'線も分離帯もない','**30km/h**'],[[190,78,130,130],'中央線あり','**60km/h**'],[[350,78,130,130],'中央分離帯・柵','**60km/h**'],[[505,56,120,120],'標識がある','**標識**の速度']],
+ armsignals:[140,[[38,62,142,104],'右折・転回・右へ','腕を**水平**に'],[[198,62,142,104],'左折・左へ','ひじを**垂直に上**'],[[352,62,142,104],'徐行・停止','**斜め下**にのばす'],[[498,62,142,104],'後退','斜め下で**前後に動かす**'],'後ろから見た図。右の窓から出した右腕。'],
+ overtake:[250,[[20,40,290,80],'追越し','**進路を変えて**、前に出る'],[[330,40,290,80],'追抜き','**進路はそのまま**、前に出る'],[[245,146,375,68],'横断歩道などの手前','**30m以内**は追越し禁止']],
+ turns:[150,[[20,40,190,190],'左折','**左端**に寄せて曲がる'],[[226,40,190,190],'右折','**中央**に寄せ、中心の**すぐ内側**'],[[432,40,190,190],'一方通行からの右折','**右端**に寄せる']],
+ roundabout:['r',[[222,22,196,262],'環状交差点',['入るとき：**徐行**。合図は**いらない**','中を通っている車が**優先**','**右回り**（時計回り）に進む','出るとき：**左の合図**']]],
+ priority:[140,[[12,8,140,152],'「止まれ」の標識がある','標識の**ない側**が先'],[[170,8,140,152],'道幅が違う','**広い**道路が先'],[[328,8,140,152],'同じ幅で路面電車','**路面電車**が先'],[[486,8,140,152],'同じ幅の車どうし','**左から来る車**が先']],
+ noparking:[],
+ sideparking:[130,[[10,42,146,166],'路側帯 0.75m以下','線の**右**に沿う'],[[168,42,146,166],'路側帯 0.75m超','**中に入り**、左を0.75m以上あける'],[[326,42,146,166],'破線＋実線','**入れない**（駐停車禁止）'],[[484,42,146,166],'実線2本','**入れない**（歩行者用）']],
+ loading:['r',[[140,54,400,138],'普通自動車に積める大きさ',['長さ：車の長さの**1.2倍**まで','前後のはみ出し：それぞれ**1/10**まで','高さ：地上から**3.8m**以下']]],
+ scurve:['w',[[20,22,600,190],'S字',['左カーブは**右前**を外側に寄せる','右カーブは**左前**を外側に寄せる','目線は**出口**。後輪は前輪より内側を通る']]],
+ crank:['w',[[20,22,600,190],'クランク',['入口で**外側いっぱい**に寄せる','角を過ぎてから、ハンドルを**一気に**切る','歩く速さで。当たりそうなら**止まって切り返す**']]],
+ houkou:['w',[[150,38,380,184],'方向変換',['①通り過ぎて、②**止まって**周りを直接見る','③**後輪を角に合わせて**、バックで入れる','まっすぐに直して止まり、前進で出る']]],
+ juretsu:['w',[[100,78,400,128],'縦列駐車',['①前の車と**平行に**止まる','左後ろを確かめながらバックする','③**枠の中に車体を全部**入れ、まっすぐにする']]]
+};
+const k2=t=>t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const SD=[[20,6,3],[30,8,6],[40,11,11],[50,14,18],[60,17,27],[80,22,54],[100,28,84]];
+window.DLS_FIGM=n=>{if(n==='stopdist')return `<div class="sd"><p class="lg"><span><i class="a"></i>空走距離</span><span><i class="c"></i>制動距離</span></p>${SD.map(([v,a,c])=>`<div><span>${v}<small>km/h</small></span><span class="br"><i class="a" style="width:${a/112*100}%"></i><i class="c" style="width:${c/112*100}%"></i></span><span><b>${a+c}m</b></span></div>`).join('')}<p class="cap">乾いた路面の目安。速度が2倍になると、制動距離は約<b>4倍</b>。</p></div>`;
+ const d=CELL[n];if(!d)return F[n]?`<div class="fig" tabindex="0">${F[n]()}</div>`:'';if(!d.length)return '';
+ bare=true;const src=F[n]();bare=false;const m=d[0],cs=d.slice(1).filter(Array.isArray),cap=d.slice(1).find(x=>typeof x==='string');
+ const cut=(b,t)=>src.replace(/viewBox="[^"]+"/,`viewBox="${b.join(' ')}"`).replace(/aria-label="[^"]*"/,`aria-label="${t}"`);
+ return `<div class="fm ${typeof m==='string'?m:''}" ${typeof m==='number'?`style="--w:${m}px"`:''}>${cs.map(([b,t,x])=>`<figure><div class="pic">${cut(b,t)}</div><figcaption><span class="t">${t}</span>${Array.isArray(x)?`<ul>${x.map(z=>`<li>${k2(z)}</li>`).join('')}</ul>`:x?`<span class="x">${k2(x)}</span>`:''}</figcaption></figure>`).join('')}</div>${cap?`<p class="cap">${cap}</p>`:''}`};
 window.DLS_FIG=n=>F[n]?F[n]():'';window.DLS_FIGS=Object.keys(F);
 
 /* 標示 */
