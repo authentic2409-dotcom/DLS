@@ -1,7 +1,7 @@
 /* DLS v9 本体。データは content/*.js、同期は sync.js */
 (()=>{
 'use strict';
-const VER='9.4.0',KEY='license_at_study_v3';
+const VER='9.4.1',KEY='license_at_study_v3';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(_,t)=>t.length<13?`<b class="n">${t}</b>`:`<b>${t}</b>`);
@@ -89,6 +89,8 @@ const unitQs=(u,x)=>(byUnit[u]||[]).filter(q=>x==='m'||q.x==='p');
 const lesDone=u=>{const l=S.v9.les[u];return l&&l.r?(l.b>=80?2:1):0};
 const isToday=t=>t&&dayNo(t*1000)===dayNo();
 const todayCount=()=>Object.values(S.v9.qp).filter(p=>isToday(p[4])).length;
+/* 目標日を過ぎているときだけ、その日数を文で返す */
+const late=s=>{const d=daysTo(s);return d<0?`${-d}日過ぎています`:''};
 const daysTo=s=>{const d=new Date(s+'T00:00:00');return dayNo(d.getTime())-dayNo()};
 /* 受験してよいかの判定。30日以内の本番形式のうち、7割以上が初めて解く問題だった回だけを数え、目標点以上が3回続いたら「受験してよい」 */
 const FRESH=.7,isMock=(l,x)=>(l.k==='mock-'+x||(l.k==='set'&&l.s&&l.s[0]===x&&l.exam))&&l.max>=(x==='p'?50:95);
@@ -168,7 +170,7 @@ R.home=()=>{const p=plan(),st=p.st,us=LES.filter(l=>st==='m'||l.ex==='p');const 
  </div><div class="stack l">
  <section class="card"><h2>${nm}の仕上がり<span class="num">${total}%</span></h2>${road(total,nm+'の仕上がり')}
  <div class="kpis"><div class="kpi"><span>教科書</span><b>${read}<small> / ${us.length}単元</small></b>${bar(pct(read,us.length))}</div><div class="kpi"><span>解けた問題</span><b>${sA.ok}<small> / ${sA.all}</small></b>${bar(pct(sA.ok,sA.all))}</div><div class="kpi"><span>模試${GOAL[st]}点以上</span><b>${okM}<small> / 3回</small></b>${bar(pct(okM,3))}</div></div></section>
- <div class="list v2">${row('#solve','間違えた問題','正解するまで残る',wrongIds().length)}${row('#solve/log','今日解いた問題','',todayCount())}${it?row('#proc',esc(it[1]),`次の手続き・目標 ${fmtD(dates()[rs.due])}`,null):''}</div>
+ <div class="list v2">${row('#solve','間違えた問題','正解するまで残る',wrongIds().length)}${row('#solve/log','今日解いた問題','',todayCount())}${it?row('#proc',esc(it[1]),'次の手続き・'+(late(dates()[rs.due])?`<b class="over">目標日を${late(dates()[rs.due])}</b>`:`目標 ${fmtD(dates()[rs.due])}`),null):''}</div>
  <section class="card"><h2>この7日間</h2>${week()}</section>
  </div></div>`)};
 const prog=x=>{const n=x.mock?Object.keys(x.a).length:Object.keys(x.g||{}).length;return`${n} / ${x.ids.length}問に解答${x.limit?`・残り${Math.max(0,Math.ceil((x.limit-x.sec)/60))}分`:''}`};
@@ -251,9 +253,9 @@ const chk=(g,k,label,html)=>`<label class="ck"><input type="checkbox" data-c="${
 R.proc=b=>{const P=window.DLS_PROC,i=+b;const sg=seg('手続き',[['','道のり'],...P.map((p,j)=>['/'+j,['持ち物','費用','即日交付','講習','連絡先'][j]])],P[i]&&b!==undefined?'/'+i:'','#proc');
  let h;if(P[i]&&b!==undefined){const p=P[i];h=`<div class="les skl"><h1 style="font-size:1.5rem">${esc(p.t)}</h1>${blocks(p.b)}</div>${(p.tels||[]).map(tel).join('')}${p.tel?tel(p.tel):''}${p.link?`<a class="btn" href="${p.link[0]}" target="_blank" rel="noopener">${esc(p.link[1])}</a>`:''}${p.checks?`<div class="card"><h2>申し込む前に確認</h2>${p.checks.map(c=>chk('checks',c[0],c[1])).join('')}</div>`:''}`}
  else{const D=dates(),all=window.DLS_ROAD.flatMap(r=>r.items),n=all.filter(([k])=>S.konosuPlanChecks[k]).length;const now=window.DLS_ROAD.find(r=>r.items.some(([k])=>!S.konosuPlanChecks[k]));
-  h=`<div class="cols rev"><div class="side stack"><div class="card"><h2>免許取得の目標　${fmtD(D.targetDate)}</h2>${road(pct(n,all.length),'取得まで')}<p class="sm mut" style="margin:8px 0 12px">${n} / ${all.length}項目・あと${Math.max(0,daysTo(D.targetDate))}日</p><label class="f">目標日を変える<input type="date" data-d="konosuPlanDates" data-k="targetDate" value="${D.targetDate}"></label></div>
+  h=`<div class="cols rev"><div class="side stack"><div class="card"><h2>免許取得の目標　${fmtD(D.targetDate)}</h2>${road(pct(n,all.length),'取得まで')}<p class="sm mut" style="margin:8px 0 12px">${n} / ${all.length}項目・${late(D.targetDate)?`<b class="over">目標日を${late(D.targetDate)}</b>`:`あと${daysTo(D.targetDate)}日`}</p><label class="f">目標日を変える<input type="date" data-d="konosuPlanDates" data-k="targetDate" value="${D.targetDate}"></label></div>
   <div class="note">${(m=>m===11||(m===0&&new Date().getDate()<4))(new Date().getMonth())?'<b>12月29日〜1月3日は試験場が休み。</b>':''}仮免学科の予約は混み合うと案内されている。学科の仕上がりが見えたら、先に枠を取る。</div>
-  </div><div>${window.DLS_ROAD.map((r,j)=>{const dn=r.items.every(([k])=>S.konosuPlanChecks[k]);return`<div class="st ${r===now?'now':''}"><span class="plate ${dn?'done':r===now?'':'off'}">${dn?ic('check',3):j+1}</span><div><h2>${esc(r.t)}</h2><div class="due"><label>目標 <input type="date" data-d="konosuPlanDates" data-k="${r.due}" value="${D[r.due]}" aria-label="${esc(r.t)}の目標日"></label>${r.fee?`<span class="tag">${r.fee}</span>`:''}</div>${r.items.map(([k,t])=>chk('konosuPlanChecks',k,t)).join('')}${r===now?`<ul class="stack sm" style="gap:8px;margin:6px 0 12px;color:var(--ink2)">${r.b.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:`<details><summary class="sm mut" style="min-height:40px;cursor:pointer;padding:8px 0">内容を見る</summary><ul class="stack sm" style="gap:8px;color:var(--ink2)">${r.b.map(x=>`<li>${md(x)}</li>`).join('')}</ul></details>`}<div class="row">${r.link?`<a class="btn sml pri" href="${r.link[0]}" target="_blank" rel="noopener">${esc(r.link[1])}</a>`:''}${r.go?`<a class="btn sml" href="${r.go[0]}">${esc(r.go[1])}</a>`:''}${r.tel?`<a class="btn sml" href="tel:${r.tel[0].replace(/-/g,'')}">${ic('tel')}${r.tel[0]}</a>`:''}</div></div></div>`}).join('')}</div></div>`}
+  </div><div>${window.DLS_ROAD.map((r,j)=>{const dn=r.items.every(([k])=>S.konosuPlanChecks[k]);return`<div class="st ${r===now?'now':''}"><span class="plate ${dn?'done':r===now?'':'off'}">${dn?ic('check',3):j+1}</span><div><h2>${esc(r.t)}</h2><div class="due"><label>目標 <input type="date" data-d="konosuPlanDates" data-k="${r.due}" value="${D[r.due]}" aria-label="${esc(r.t)}の目標日"></label>${!dn&&late(D[r.due])?`<b class="over">${late(D[r.due])}</b>`:''}${r.fee?`<span class="tag">${r.fee}</span>`:''}</div>${r.items.map(([k,t])=>chk('konosuPlanChecks',k,t)).join('')}${r===now?`<ul class="stack sm" style="gap:8px;margin:6px 0 12px;color:var(--ink2)">${r.b.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`:`<details><summary class="sm mut" style="min-height:40px;cursor:pointer;padding:8px 0">内容を見る</summary><ul class="stack sm" style="gap:8px;color:var(--ink2)">${r.b.map(x=>`<li>${md(x)}</li>`).join('')}</ul></details>`}<div class="row">${r.link?`<a class="btn sml pri" href="${r.link[0]}" target="_blank" rel="noopener">${esc(r.link[1])}</a>`:''}${r.go?`<a class="btn sml" href="${r.go[0]}">${esc(r.go[1])}</a>`:''}${r.tel?`<a class="btn sml" href="tel:${r.tel[0].replace(/-/g,'')}">${ic('tel')}${r.tel[0]}</a>`:''}</div></div></div>`}).join('')}</div></div>`}
  show('proc','手続き',`<div class="stack">${sg}${h}<details class="d"><summary>出典</summary><div><ul class="stack sm" style="gap:10px">${window.DLS_SRC.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div></details></div>`)};
 const tel=([n,t])=>`<a class="btn" style="justify-content:flex-start" href="tel:${n.replace(/-/g,'')}">${ic('tel')}<span style="text-align:left">${esc(t)}<br><span class="num">${n}</span></span></a>`;
 
@@ -361,7 +363,7 @@ const A={
  export(){const b=new Blob([JSON.stringify({app:'DLS',version:VER,at:new Date().toISOString(),store:S})],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`DLS_backup_${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},import(){$('#impf').click()}
 };
 document.addEventListener('click',e=>{if(document.body.classList.contains('aka')&&!e.target.closest('[data-a=aka]')){const k=e.target.closest('.les b');if(k){k.classList.toggle('see');return}}const b=e.target.closest('[data-a]');if(b&&!b.disabled&&A[b.dataset.a]){e.preventDefault();A[b.dataset.a](b.dataset.v,b);return}if(e.target.id==='sheet')closeSheet()});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){setF(t.dataset.c,t.dataset.k,t.checked);const y=scrollY;render(true);scrollTo(0,y)}else if(t.dataset.d){if(t.value||t.dataset.d==='roadDates')setF(t.dataset.d,t.dataset.k,t.value);const y=scrollY;render(true);scrollTo(0,y)}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.c){setF(t.dataset.c,t.dataset.k,t.checked);const y=scrollY;render(true);$(`[data-c="${t.dataset.c}"][data-k="${t.dataset.k}"]`)?.focus({preventScroll:true});scrollTo(0,y)}else if(t.dataset.d){if(t.value||t.dataset.d==='roadDates')setF(t.dataset.d,t.dataset.k,t.value);const y=scrollY;render(true);scrollTo(0,y)}
  else if(t.id==='impf'&&t.files[0])t.files[0].text().then(x=>{const o=JSON.parse(x);const st=o.store||o;if(typeof st!=='object'||(!st.v9&&!st.quizHistory&&!st.konosuPlanChecks))throw 0;S=fill(merge(S,[{payload:{store:st},updated_at:o.at}]));save();toast('記録を統合しました');render(true)}).catch(()=>toast('DLSのバックアップファイルではないようです'))});
 document.addEventListener('input',e=>{if(e.target.id==='sq'){ui.word=e.target.value;signGrid()}});
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.closest('.pic,.qfig')){const n=document.createElement('span');n.className='noimg';n.textContent='図を読み込めません。通信を確認してください';t.replaceWith(n)}},true);
