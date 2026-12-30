@@ -1,7 +1,7 @@
 /* DLS v9 本体。データは content/*.js、同期は sync.js */
 (()=>{
 'use strict';
-const VER='9.3.1',KEY='license_at_study_v3';
+const VER='9.4.0',KEY='license_at_study_v3';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(_,t)=>t.length<13?`<b class="n">${t}</b>`:`<b>${t}</b>`);
@@ -90,7 +90,12 @@ const lesDone=u=>{const l=S.v9.les[u];return l&&l.r?(l.b>=80?2:1):0};
 const isToday=t=>t&&dayNo(t*1000)===dayNo();
 const todayCount=()=>Object.values(S.v9.qp).filter(p=>isToday(p[4])).length;
 const daysTo=s=>{const d=new Date(s+'T00:00:00');return dayNo(d.getTime())-dayNo()};
-const mocks=x=>S.v9.log.filter(l=>(l.k==='mock-'+x||(l.k==='set'&&l.s&&l.s[0]===x&&l.exam))&&l.max>=(x==='p'?50:95)).slice(-3);
+/* 受験してよいかの判定。30日以内の本番形式のうち、7割以上が初めて解く問題だった回だけを数え、目標点以上が3回続いたら「受験してよい」 */
+const FRESH=.7,isMock=(l,x)=>(l.k==='mock-'+x||(l.k==='set'&&l.s&&l.s[0]===x&&l.exam))&&l.max>=(x==='p'?50:95);
+const isFresh=l=>l.nw!=null?l.nw/l.n>=FRESH:!!l.s&&S.v9.log.filter(z=>z.s===l.s).every(z=>z.at>=l.at);
+function ready(x){const v=S.v9.log.filter(l=>isMock(l,x)&&l.at>nowS()-30*86400&&isFresh(l)).sort((p,q)=>p.at-q.at);let k=0;while(k<3&&k<v.length&&v[v.length-1-k].pts>=GOAL[x])k++;return{k,ok:k===3}}
+const judgeText=(x,j)=>j.ok?['受験してよい',`本番形式で${GOAL[x]}点以上を3回続けた`]:j.k?[`受験まであと${3-j.k}回`,`本番形式で${GOAL[x]}点以上を続ける。予約は先に取ってよい`]:['受験はまだ早い',`本番形式で${GOAL[x]}点以上を3回続けたら受ける（合格は${LINE[x]}点）`];
+const judgeCard=(x,link)=>{const j=ready(x),[t,s]=judgeText(x,j);return`<${link?'a href="#solve/exam"':'div'} class="jd ${j.ok?'ok':''}"><span class="pips" role="img" aria-label="3回中${j.k}回">${[0,1,2].map(i=>`<i class="${i<j.k?'on':''}"></i>`).join('')}</span><span><b>${t}</b><small>${s}</small></span>${link?ic('chev').replace('<svg','<svg class="chev"'):''}</${link?'a':'div'}>`};
 const GOAL={p:47,m:95},LINE={p:45,m:90};
 
 /* ---------- 画面の部品 ---------- */
@@ -108,7 +113,7 @@ function blocks(b){return b.map(([k,a,c])=>{switch(k){
  case'key':return`<p class="key">${md(a)}</p>`;case'h':return`<h2>${md(a)}</h2>`;case'p':return`<p>${md(a)}</p>`;
  case'ul':return`<ul class="b">${a.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`;
  case'tbl':{const hd=a.length>2;return`<div class="tw"><table class="${hd?'c3':'c2'}"><thead><tr>${a.map(x=>`<th>${md(x)}</th>`).join('')}</tr></thead><tbody>${c.map(r=>`<tr>${r.map((x,i)=>`<td ${i&&hd&&a[i]?`data-h="${esc(a[i])}"`:''}${x[0]==='　'?' class="sb"':''}>${i&&hd?'<span>':''}${md(i&&!/\*\*|、/.test(x)&&/[^\s—–\-]/.test(x)&&x.length<(/\d/.test(x)?22:13)?`**${x}**`:x.replace(/^　/,''))}${i&&hd?'</span>':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
- case'num':return`<div class="nums${a.every(x=>/^\d$/.test(x[0]))?' st':''}">${a.map(([v,l,n])=>`<div><b>${md(v)}</b><p><span>${md(l)}</span>${n?`<small>${md(n)}</small>`:''}</p></div>`).join('')}</div>`;
+ case'num':return`<div class="nums${a.every(x=>/^\d$/.test(x[0]))?' stp':''}">${a.map(([v,l,n])=>`<div><b>${md(v)}</b><p><span>${md(l)}</span>${n?`<small>${md(n)}</small>`:''}</p></div>`).join('')}</div>`;
  case'fig':return window.DLS_FIGM(a);
  case'signs':return`<div class="signs">${a.map(id=>signCard(SIGNS.find(s=>s.id===id))).join('')}</div>`;
  case'marks':return`<div class="signs">${a.map(id=>signCard(MARKS.find(s=>s.id===id))).join('')}</div>`;
@@ -141,20 +146,21 @@ function go(h){if(location.hash===h)render();else location.hash=h}
 function top(title,back){$('#top').innerHTML=(back?`<a class="ib" href="${back}" aria-label="戻る">${ic('back')}</a>`:'')+`<h1>${esc(title)}</h1><button class="ib" data-a="theme" aria-label="ライト・ダークを切り替える">${ic(isDark()?'sun':'moon')}</button><a class="ib" href="#settings" aria-label="設定と同期">${ic('gear')}<span class="dot ${syncCls}" id="dot"></span></a>`}
 let syncCls='';
 function nav(id){$('#nav').innerHTML=`<div class="brand"><img src="./icon-192.png" alt="" width="40" height="40"><span>DLS<small>普通免許マスター</small></span></div>`+TABS.map(([k,t])=>`<a href="#${k}" ${k===id?'aria-current="page"':''}><span class="pi">${ic(k)}</span>${t}</a>`).join('')}
-function show(tab,title,html,back){document.body.classList.remove('quiz-on','read-on','aka');$('#dock').hidden=true;nav(tab);top(title,back);$('#main').innerHTML=html;document.title=title+'｜DLS 普通免許マスター'}
+function show(tab,title,html,back){document.body.classList.remove('quiz-on','read-on','aka');$('#dock').hidden=true;nav(tab);top(title,back);$('#main').innerHTML=html;/* 横に長いタブは、選択中のものが見える位置まで送る */$$('#main .seg').forEach(g=>{const x=g.querySelector('[aria-current="true"],[aria-pressed="true"]');if(x&&g.scrollWidth>g.clientWidth)g.scrollLeft=x.offsetLeft-g.offsetLeft-(g.clientWidth-x.offsetWidth)/2});document.title=title+'｜DLS 普通免許マスター'}
 const R={};
 function render(keep){const h=location.hash.slice(1)||'home';const[a,b]=h.split('/');const same=h===cur;cur=h;if(a!=='q')stopTimer();(R[a]||R.home)(b);if(!same&&!keep){scrollTo(0,0);if(document.activeElement===document.body||!document.contains(document.activeElement))$('#main').focus({preventScroll:true})}}
 
 /* ホーム */
 R.home=()=>{const p=plan(),st=p.st,us=LES.filter(l=>st==='m'||l.ex==='p');const read=us.filter(l=>lesDone(l.id)).length;
- const pool=UNIQ.filter(q=>st==='m'||q.x==='p'),sA=stat(pool);const ms=mocks(st),okM=ms.filter(m=>m.pts>=GOAL[st]).length;
+ const pool=UNIQ.filter(q=>st==='m'||q.x==='p'),sA=stat(pool);const okM=ready(st).k;
  const pz=paused(),ses=pz[0]||null,rd=S.v9.rd&&S.v9.rd.h>0&&!lesDone(S.v9.rd.u)&&L.has(S.v9.rd.u)?S.v9.rd:null;const total=Math.round((read/us.length*.35+sA.ok/sA.all*.45+okM/3*.2)*100);
  const rs=window.DLS_ROAD.find(r=>r.items.some(([k])=>!S.konosuPlanChecks[k]));const it=rs&&rs.items.find(([k])=>!S.konosuPlanChecks[k]);
  const d=daysTo(p.target);const nm=st==='p'?'仮免学科':'本免学科';
  const nx=p.next,hero=ses?{a:'resume',v:ses.id,k:'前回の続き',t:ses.title,s:`${ses.i+1} / ${ses.ids.length}問目から`}:!nx?{a:'today',k:'今日の分は終わり',t:'もう1セット解く',s:nextSet(st)?setName(nextSet(st)):'本番模試'}:{a:'today',...({rev:{k:'まず復習',t:nx.t.replace('復習 ',''),s:'間違えた問題と、忘れるころの問題'},les:{k:'教科書',t:p.nextL&&p.nextL.t,s:p.nextL&&`${p.nextL.min}分で読める`},chk:{k:'確認テスト',t:p.chk&&p.chk.t,s:'10問'},set:{k:'本番形式',t:nx.t,s:nx.s}}[nx.k])};
  const others=pz.slice(1);const row=(href,t,s,v)=>`<a class="li" href="${href}"><span><span class="t">${t}</span>${s?`<br><span class="s">${s}</span>`:''}</span>${v!=null?`<b class="num v">${v}</b>`:'<span></span>'}${ic('chev').replace('<svg','<svg class="chev"')}</a>`;
  show('home','ホーム',`<div class="home"><div class="stack l">
- <section class="now"><p class="until"><b>${nm}</b>${d>=0?`<span>目標日まで <strong class="num">${d}</strong>日</span>`:`<span class="over">目標日を<strong class="num">${-d}</strong>日過ぎています</span>`}</p>
+ <section class="hero"><p class="until"><b>${nm}</b>${d>=0?`<span>目標日まで <strong class="num">${d}</strong>日</span>`:`<span class="over">目標日を<strong class="num">${-d}</strong>日過ぎています</span>`}</p>
+ ${judgeCard(st,true)}
  <button class="go" data-a="${hero.a}" ${hero.v?`data-v="${hero.v}"`:''}><span class="gt"><small>${esc(hero.k)}</small><strong>${esc(hero.t)}</strong><span>${esc(hero.s)}</span></span><i>${ic('play')}</i></button>
  ${ses?`<button class="lk ct" data-a="drop" data-v="${ses.id}">この続きはやめて、記録だけ残す</button>`:''}
  <h2 class="sec-h">今日の分</h2><ul class="plan">${p.steps.map((s,i)=>{const on=!s.done&&!s.wait;return`<li class="${s.done?'done':''}"><${on?`button data-a="step" data-v="${s.k}"`:'div'} class="pr"><span class="c">${s.done?ic('check',3):i+1}</span><span><span class="t">${esc(s.t)}</span><br><span class="s">${esc(s.s)}</span></span>${on?ic('chev').replace('<svg','<svg class="chev"'):''}</${on?'button':'div'}></li>`}).join('')}</ul></section>
@@ -221,8 +227,8 @@ R.solve=b=>{const x=scope(),tab=['unit','exam','log'].includes(b)?b:'';const sg=
   const chs=[...new Set(unitsFor(x).map(l=>l.ch))].sort((a,b)=>a-b);
   h+=chs.map(c=>`<section class="stack" style="gap:10px"><h2 class="sec-h">${CHN[c]}</h2><div class="list g2">${unitsFor(x).filter(l=>l.ch===c).map(l=>{const s=stat(unitQs(l.id,x));const p=pct(s.ok,s.all);return`<button class="li" data-a="unit" data-v="${l.id}"><span class="plate ${p>=90?'done':s.n?'half':'off'}">${+l.id.slice(1)}</span><span><span class="t">${esc(l.t)}</span><br><span class="s">${s.n?`${s.ok} / ${s.all}問が定着・正答率${s.acc}%`:`${s.all}問・まだ解いていない`}</span></span>${ic('chev').replace('<svg','<svg class="chev"')}</button>`}).join('')}</div></section>`).join('')}
  else if(tab==='exam'){const best=s=>{const a=S.v9.log.filter(l=>l.s===s);return a.length?{n:a.length,b:Math.max(...a.map(l=>pct(l.pts,l.max))),p:a.some(l=>l.exam&&l.pass)}:null};
-  h=`${sc}<div class="card"><h2>${x==='p'?'仮免 本番模試':'本免 本番模試'}</h2><p class="sm mut" style="margin-bottom:14px">${x==='p'?'50問・30分・45点以上で合格':'文章90問＋危険予測5問・50分・90点以上で合格'}。出題割合は警察庁の基準どおり。解いた回数が少ない問題から出る。</p><button class="btn pri big" data-a="mock" data-v="${x}">模試を始める</button></div>
-  <h2 class="sec-h">RMSセット<small>${x==='p'?'12回分':'8回分'}</small></h2>${seg('exam',[['1','本番形式（時間制限）'],['0','1問ずつ解説']],ui.exam?'1':'0')}<div class="list g2">${SETS.filter(s=>s[0]===x).map(s=>{const b=best(s);return`<button class="li" data-a="set" data-v="${s}"><span class="plate ${b?b.p?'done':'half':'off'}">${+s.slice(1)}</span><span><span class="t">${setName(s)}</span><br><span class="s">${b?`最高 ${b.b}%・${b.n}回`:setQs(s).length+'問・まだ解いていない'}</span></span>${ic('chev').replace('<svg','<svg class="chev"')}</button>`}).join('')}
+  h=`${sc}${judgeCard(x)}<div class="card"><h2>${x==='p'?'仮免 本番模試':'本免 本番模試'}</h2><p class="sm mut" style="margin-bottom:14px">${x==='p'?'50問・30分・45点以上で合格':'文章90問＋危険予測5問・50分・90点以上で合格'}。出題割合は警察庁の基準どおり。解いた回数が少ない問題から出る。先に下のセットを使い切るほうが、実力を正しく測れる。</p><button class="btn pri big" data-a="mock" data-v="${x}">模試を始める</button></div>
+  <h2 class="sec-h">RMSセット<small>${x==='p'?'12回分':'8回分'}</small></h2>${seg('exam',[['1','本番形式（時間制限）'],['0','1問ずつ解説']],ui.exam?'1':'0')}<div class="list g2">${SETS.filter(s=>s[0]===x).map(s=>{const b=best(s),qs=setQs(s),nq=qs.filter(q=>!qp(q.id)).length;return`<button class="li" data-a="set" data-v="${s}"><span class="plate ${b?b.p?'done':'half':'off'}">${+s.slice(1)}</span><span><span class="t">${setName(s)}</span><br><span class="s">${b?`最高 ${b.b}%・${b.n}回`:`${qs.length}問・初めて解く問題 ${nq}問`}</span></span>${ic('chev').replace('<svg','<svg class="chev"')}</button>`}).join('')}
   ${x==='p'?`<button class="li" data-a="set" data-v="s"><span class="plate off">標</span><span><span class="t">標識・標示 52問</span><br><span class="s">1問ずつ解説</span></span>${ic('chev').replace('<svg','<svg class="chev"')}</button>`:''}</div>`}
  else if(tab==='log'){const lg=S.v9.log.slice().reverse(),weak=weakUnits(x);
   h=`<div class="cols rev">${weakCard(weak)}<div class="stack">
@@ -255,7 +261,7 @@ const tel=([n,t])=>`<a class="btn" style="justify-content:flex-start" href="tel:
 R.settings=()=>{const t=localStorage.getItem('dls_theme')||'system',z=localStorage.getItem('dls_size')||'m';
  show('','設定',`<div class="setg"><div class="card"><h2>表示</h2><div class="stack" style="gap:14px"><div><p class="sm mut" style="margin-bottom:6px">明るさ</p>${seg('thm',[['system','端末に合わせる'],['light','ライト'],['dark','ダーク']],t)}</div><div><p class="sm mut" style="margin-bottom:6px">文字の大きさ</p>${seg('size',[['s','小さい'],['m','標準'],['l','大きい']],z)}</div></div></div>
  <div class="card" id="syncbox"></div>
- <div class="card"><h2>コントローラー・キーボード</h2><p class="sm mut" style="margin-bottom:10px" id="padst">${padName?'接続中：'+esc(padName):'コントローラーは、ボタンを1回押すと認識する。'}</p><div class="tw pad"><table><thead><tr><th>操作</th><th>コントローラー</th><th>キーボード</th></tr></thead><tbody><tr><td>○ / ×</td><td>十字キー 左 / 右</td><td>← / →</td></tr><tr><td>決定・次の問題</td><td>A</td><td>Enter</td></tr><tr><td>自信なし</td><td>Y</td><td>U</td></tr><tr><td>戻る・中断</td><td>B</td><td>Esc</td></tr><tr><td>前 / 次（問題・タブ）</td><td>LB / RB</td><td>[ / ]</td></tr><tr><td>項目を移動</td><td>十字キー 上 / 下</td><td>Tab</td></tr><tr><td>スクロール</td><td>右スティック・LT / RT</td><td>↑ / ↓</td></tr></tbody></table></div></div>
+ <div class="card"><h2>コントローラー・キーボード</h2><p class="sm mut" style="margin-bottom:10px" id="padst">${padName?'接続中：'+esc(padName):'コントローラーは、ボタンを1回押すと認識する。'}</p><div class="tw pad"><table><thead><tr><th>操作</th><th>コントローラー</th><th>キーボード</th></tr></thead><tbody><tr><td>○ / ×</td><td data-h="コントローラー"><span>十字キー 左 / 右</span></td><td data-h="キーボード"><span>← / →</span></td></tr><tr><td>決定・次の問題</td><td data-h="コントローラー"><span>A</span></td><td data-h="キーボード"><span>Enter</span></td></tr><tr><td>自信なし</td><td data-h="コントローラー"><span>Y</span></td><td data-h="キーボード"><span>U</span></td></tr><tr><td>戻る・中断</td><td data-h="コントローラー"><span>B</span></td><td data-h="キーボード"><span>Esc</span></td></tr><tr><td>前 / 次（問題・タブ）</td><td data-h="コントローラー"><span>LB / RB</span></td><td data-h="キーボード"><span>[ / ]</span></td></tr><tr><td>項目を移動</td><td data-h="コントローラー"><span>十字キー 上 / 下</span></td><td data-h="キーボード"><span>Tab</span></td></tr><tr><td>スクロール</td><td data-h="コントローラー"><span>右スティック・LT / RT</span></td><td data-h="キーボード"><span>↑ / ↓</span></td></tr></tbody></table></div></div>
  <div class="card"><h2>記録のバックアップ</h2><p class="sm mut" style="margin-bottom:14px">学習記録をファイルに書き出す。読み込むと、いまの記録と統合する（消えない）。</p><div class="row"><button class="btn sml" data-a="export">書き出す</button><button class="btn sml" data-a="import">読み込む</button><input type="file" id="impf" accept=".json,application/json" hidden></div></div>
  <div class="card"><h2>この教材について</h2><p class="sm" style="color:var(--ink2)">バージョン ${VER}。教科書は警察庁「交通の方法に関する教則」2026年11月版と、2026年9月の速度改正に対応。問題は${BANK.length.toLocaleString()}問（同じ文を除くと${UNIQ.length.toLocaleString()}問）。RMSセットは提供資料の演習問題で、本試験の過去問ではない。</p></div></div>`,'#home');if(window.DLS_SYNC)window.DLS_SYNC.box($('#syncbox'))};
 const isDark=()=>{const t=document.documentElement.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
@@ -265,11 +271,13 @@ function tcol(){$('meta[name=theme-color]').content=isDark()?'#0f1215':'#f4f5f7'
 /* ---------- 出題 ---------- */
 const rnd=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function seeded(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);return((h^=h>>>16)>>>0)/4294967296}}
-function pickQ(pool,n){const d=dayNo();const sc=q=>{const p=qp(q.id);return(!p?(q.l===2?1:1.35):!p[3]||p[6]?.6:p[5]&&p[5]<=d?1.2:3+p[2])+Math.random()*.9};return pool.map(q=>[sc(q),q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1].id)}
+/* save：模試セットのまだ解いていない問題を後回しにする重み。セットを初見のまま残し、模試の点を実力どおりに測るため */
+const inSet=q=>/^[pm]\d\d$/.test(q.s||'');
+function pickQ(pool,n,save=0){const d=dayNo();const sc=q=>{const p=qp(q.id);return(!p?(q.l===2?1:1.35)+(inSet(q)?save:0):!p[3]||p[6]?.6:p[5]&&p[5]<=d?1.2:3+p[2])+Math.random()*.9};return pool.map(q=>[sc(q),q]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1].id)}
 function start(o){if(!o.ids.length)return toast('この条件の問題がありません');park();S.v9.sess={id:uid(),t:Date.now(),i:0,a:{},f:{},sec:0,...o};save();if(location.hash==='#q')render();else location.hash='#q'}
-function startUnit(u,n,check){const x=check&&L.get(u).ex==='m'?'m':check?'p':scope();let pool=unitQs(u,x);if(!check&&ui.lv==='2')pool=pool.filter(q=>q.l===2);if(!pool.length)return toast('この条件の問題がありません');if(check)markRead(u);start({kind:check?'check':'unit',unit:u,title:L.get(u).t,ids:pickQ(pool,n)})}
+function startUnit(u,n,check){const x=check&&L.get(u).ex==='m'?'m':check?'p':scope();let pool=unitQs(u,x);if(!check&&ui.lv==='2')pool=pool.filter(q=>q.l===2);if(!pool.length)return toast('この条件の問題がありません');if(check)markRead(u);start({kind:check?'check':'unit',unit:u,title:L.get(u).t,ids:pickQ(pool,n,check?6:1.2)})}
 function startSet(s,exam){const e=exam&&s!=='s';start({kind:'set',s,exam:e?1:0,mock:e?1:0,limit:e?(s[0]==='p'?1800:3000):0,title:setName(s),ids:setQs(s).map(q=>q.id)})}
-function startMock(x){const low=(pool,n)=>pool.map(q=>[(qp(q.id)?.[0]||0)+(qp(q.id)&&!qp(q.id)[3]?-.5:0)+Math.random()*.9,q.id]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);let ids=[];for(const[c,n]of Object.entries(QUOTA[x]))ids.push(...low(UNIQ.filter(q=>!q.o&&q.c===+c&&(x==='m'||q.x==='p')&&(q.l===2||+c===6||+c===11)),n));ids=rnd(ids);if(x==='m')ids.push(...low(byUnit.u34.filter(q=>q.o),5));start({kind:'mock',x,exam:1,mock:1,limit:x==='p'?1800:3000,title:(x==='p'?'仮免':'本免')+' 本番模試',ids})}
+function startMock(x){const low=(pool,n)=>pool.map(q=>{const p=qp(q.id);return[(p?2*p[0]-(p[3]?0:.5):inSet(q)?1:0)+Math.random()*.9,q.id]}).sort((a,b)=>a[0]-b[0]).slice(0,n).map(a=>a[1]);let ids=[];for(const[c,n]of Object.entries(QUOTA[x]))ids.push(...low(UNIQ.filter(q=>!q.o&&q.c===+c&&(x==='m'||q.x==='p')&&(q.l===2||+c===6||+c===11)),n));ids=rnd(ids);if(x==='m')ids.push(...low(byUnit.u34.filter(q=>q.o),5));start({kind:'mock',x,exam:1,mock:1,limit:x==='p'?1800:3000,title:(x==='p'?'仮免':'本免')+' 本番模試',ids})}
 const startSigns=n=>{const a=[...SIGNS.map(s=>'sg-'+s.id),...MARKS.map(s=>'mk-'+s.id)].filter(id=>{const s=Q.get(id).sign;return ui.cat==='すべて'||s.cat===ui.cat});start({kind:'sign',title:'標識クイズ',ids:pickQ(a.map(id=>Q.get(id)),n)})};
 function optsOf(ses,q){ // 標識クイズの4択 / 技能の3択を、同じ並びで再現できるように作る
  const r=seeded(ses.id+q.id),sh=a=>a.map(v=>[r(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
@@ -315,16 +323,17 @@ function judge(q){const s=S.v9.sess;const ok=okOf(s,q,s.a[s.i]);s.g=s.g||{};s.g[
 function step(d){const s=S.v9.sess;if(!s)return;if(s.i+d>=s.ids.length){if(s.mock||s.ids.some((id,i)=>!s.g||s.g[i]==null))return confirmEnd();return finish()}s.i=Math.max(0,s.i+d);s.t=Date.now();save();render(true);scrollTo(0,0)}
 function confirmEnd(){const s=S.v9.sess,un=s.ids.map((id,i)=>i).filter(i=>!answered(Q.get(s.ids[i]),s.a[i])),fl=Object.keys(s.f).filter(k=>s.f[k]);sheet('採点しますか',`<p style="margin-bottom:14px">${un.length?`まだ答えていない問題が<b>${un.length}問</b>あります。`:'すべて答えました。'}${fl.length?`見直しの印が${fl.length}問。`:''}</p>${qmap(s)}<div class="nx" style="margin-top:20px"><button class="btn" data-a="closesheet">戻る</button><button class="btn pri" data-a="finish">採点する</button></div>`)}
 const qmap=s=>`<div class="qmap">${s.ids.map((id,i)=>`<button data-a="jump" data-v="${i}" class="${s.mock?(answered(Q.get(id),s.a[i])?'an':''):s.g&&s.g[i]!=null?(s.g[i]?'gok':'gng'):''} ${s.f[i]?'fl':''} ${i===s.i?'cu':''}">${i+1}</button>`).join('')}</div>`;
-function finish(){const s=S.v9.sess;if(!s||s.end)return;closeSheet();stopTimer();let pts=0,max=0,c=0;const w=[];
+function finish(){const s=S.v9.sess;if(!s||s.end)return;closeSheet();stopTimer();let pts=0,max=0,c=0;const w=[],nw=s.mock?s.ids.filter(id=>!qp(id)).length:0;
  s.ids.forEach((id,i)=>{const q=Q.get(id);const ok=s.mock?okOf(s,q,s.a[i]):s.g&&s.g[i]===1;if(s.mock)record(id,ok,!!(ok&&s.f[i]));const p=s.exam&&q.o?2:1;max+=p;if(ok){pts+=p;c++}else w.push(i)});
- const need=s.exam?Math.ceil(max*.9):null;const r={id:s.id,k:s.kind==='mock'?'mock-'+s.x:s.kind,t:s.title,at:nowS(),c,n:s.ids.length,pts,max,sec:Math.round(s.sec)};if(s.s)r.s=s.s;if(s.exam){r.exam=1;r.pass=pts>=need}
+ const need=s.exam?Math.ceil(max*.9):null;const r={id:s.id,k:s.kind==='mock'?'mock-'+s.x:s.kind,t:s.title,at:nowS(),c,n:s.ids.length,pts,max,sec:Math.round(s.sec)};if(s.s)r.s=s.s;if(s.exam){r.exam=1;r.pass=pts>=need;r.nw=nw}
  if(s.kind==='check'){const o=S.v9.les[s.unit]||{r:nowS()};S.v9.les[s.unit]={...o,b:Math.max(o.b||0,pct(c,s.ids.length))}}
  S.v9.log.push(r);S.v9.log=S.v9.log.slice(-300);res={s:clone(s),r,w,need};S.v9.sess={t:Date.now(),end:1};S.v9.ps[s.id]={id:s.id,t:Date.now(),end:1};save();location.replace('#result')}
 let res=null;
 R.result=()=>{if(!res)return go('#home');const{s,r,w,need}=res;const by={};s.ids.forEach((id,i)=>{const q=Q.get(id),u=L.get(q.u);if(!u)return;const k=q.u;by[k]=by[k]||[0,0];by[k][1]++;if(!w.includes(i))by[k][0]++});const wk=Object.entries(by).filter(e=>e[1][0]<e[1][1]).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).slice(0,5);const p=pct(r.pts,r.max);const nl=s.kind==='check'?LES[LES.indexOf(L.get(s.unit))+1]:null;
  const gl=s.exam&&r.max>=50?GOAL[r.max>=95||s.x==='m'?'m':'p']:0;
- const msg=s.exam?(r.pass?(r.pts>=gl?`目標の${gl}点を超えた。これを3回続ける。`:`合格ライン${need}点は超えた。本番は緊張で数点落ちるので、${gl}点を目標にする。`):`合格まであと${need-r.pts}点。下の弱い単元を読み直してから、間違えた問題を解く。`):p===100?'全問正解。':p>=80?'間違えた問題は、明日の復習に出る。':'教科書に戻ってから、間違えた問題をもう一度。';
- show('solve','結果',`<div class="stack l"><section class="card"><div class="row"><span class="tag">${esc(r.t)}</span>${s.exam?`<span class="tag ${r.pass?'ok':'bad'}">${r.pass?'合格':'不合格'}</span>`:''}<span class="tag">${Math.floor(r.sec/60)}分${r.sec%60}秒</span></div><p class="score">${r.pts}<small> / ${r.max}${s.exam?'点':'問'}</small></p><p style="margin:8px 0 18px;font-weight:700">${msg}</p><div class="stack" style="gap:10px">${w.length?`<button class="btn pri big" data-a="retry">${ic('redo')}間違えた${w.length}問を解き直す</button>`:''}${nl?`<a class="btn ${w.length?'':'pri'} big" href="#learn/${nl.id}">次の単元へ：${esc(nl.t)}</a>`:''}<a class="btn" href="#home">ホームへ</a></div></section>
+ const jx=r.max>=95||s.x==='m'?'m':'p',j=gl?ready(jx):null;
+ const msg=s.exam?(r.pass?(r.pts>=gl?`目標の${gl}点を超えた。${!isFresh(r)?'':j.ok?'3回続いたので、受験してよい。':`あと${3-j.k}回続けば、受験してよい。`}`:`合格ライン${need}点は超えた。本番は緊張で数点落ちるので、${gl}点を目標にする。`):`合格まであと${need-r.pts}点。下の弱い単元を読み直してから、間違えた問題を解く。`):p===100?'全問正解。':p>=80?'間違えた問題は、明日の復習に出る。':'教科書に戻ってから、間違えた問題をもう一度。';
+ show('solve','結果',`<div class="stack l"><section class="card"><div class="row"><span class="tag">${esc(r.t)}</span>${s.exam?`<span class="tag ${r.pass?'ok':'bad'}">${r.pass?'合格':'不合格'}</span>`:''}<span class="tag">${Math.floor(r.sec/60)}分${r.sec%60}秒</span></div><p class="score">${r.pts}<small> / ${r.max}${s.exam?'点':'問'}</small></p><p style="margin:8px 0 ${gl&&!isFresh(r)?6:18}px;font-weight:700">${msg}</p>${gl&&!isFresh(r)?`<p class="sm mut" style="margin-bottom:18px">この回は、解いたことのある問題が${r.n-r.nw}問あったので、受験の判定には数えない。</p>`:''}<div class="stack" style="gap:10px">${w.length?`<button class="btn pri big" data-a="retry">${ic('redo')}間違えた${w.length}問を解き直す</button>`:''}${nl?`<a class="btn ${w.length?'':'pri'} big" href="#learn/${nl.id}">次の単元へ：${esc(nl.t)}</a>`:''}<a class="btn" href="#home">ホームへ</a></div></section>
  ${wk.length&&s.kind!=='check'&&s.kind!=='sign'?`<section class="card"><h2>落とした単元</h2>${wk.map(([u,[a,b]])=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;border-top:1px solid var(--line);min-height:48px"><a href="#learn/${u}" style="font-weight:700;min-width:0">${esc(L.get(u).t)}</a><span class="num" style="white-space:nowrap">${a} / ${b}</span></div>`).join('')}</section>`:''}
  ${w.length?`<section class="card"><h2>間違えた問題</h2>${w.map(i=>{const q=Q.get(s.ids[i]),v=s.a[i];return`<div class="wr"><span class="sm mut">${i+1}問目</span>${figOf(q)}${q.o?`<p>${esc(q.q)}</p>${q.o.map((o,j)=>`<p class="sm"><b style="color:var(--${v&&v[j]===o[1]?'ok':'bad'})">${o[1]?'○':'×'}</b> ${esc(o[0])}<br><span class="mut">${esc(o[2])}</span></p>`).join('')}`:q.sign?`<p><b>${esc(q.sign.n)}</b>：${md(q.sign.m)}</p>`:`<p>${esc(q.q)}</p><p class="sm" style="color:var(--ink2)"><b>答え ${q.mc?esc(q.opts[q.a]):q.a?'○':'×'}</b>${v==null?'（未解答）':''}　${esc(q.e)}</p>`}${L.has(q.u)?`<button class="lk" data-a="peek" data-v="${q.u}">教科書を見る</button>`:''}</div>`}).join('')}</section>`:''}</div>`)};
 
@@ -341,7 +350,7 @@ const A={
  scope(v){ui.scope=v;render(true)},cnt(v){ui.cnt=+v;render(true)},lv(v){ui.lv=v;render(true)},exam(v){ui.exam=v==='1';render(true)},
  unit(v){startUnit(v,ui.cnt)},mock(v){startMock(v)},set(v){startSet(v,ui.exam)},
  due(){start({kind:'rev',title:'今日の復習',ids:dueIds().slice(0,20)})},wrong(){start({kind:'wrong',title:'間違えた問題',ids:wrongIds().slice(0,20)})},unsure(){start({kind:'unsure',title:'自信がなかった問題',ids:unsureIds().slice(0,20)})},
- new(){const x=scope();start({kind:'new',title:'まだ解いていない問題',ids:pickQ(UNIQ.filter(q=>!q.o&&!qp(q.id)&&(x==='m'||q.x==='p')),20)})},
+ new(){const x=scope();start({kind:'new',title:'まだ解いていない問題',ids:pickQ(UNIQ.filter(q=>!q.o&&!qp(q.id)&&(x==='m'||q.x==='p')),20,6)})},
  haz(){start({kind:'haz',title:'危険予測',ids:pickQ(byUnit.u34.filter(q=>q.o),5)})},
  weak(){const x=scope();const us=unitsFor(x).map(l=>[l,stat(unitQs(l.id,x))]).filter(a=>a[1].n>=5&&a[1].acc<90).sort((a,b)=>a[1].acc-b[1].acc).slice(0,4);start({kind:'weak',title:'弱い分野',ids:rnd(us.flatMap(([l])=>pickQ(unitQs(l.id,x).filter(q=>!q.o),Math.ceil(20/us.length)))).slice(0,20)})},
  skq(v){start({kind:'skill',title:SK[v].t+' 判断ドリル',ids:pickQ(SKQ.filter(q=>q.x===v),10)})},

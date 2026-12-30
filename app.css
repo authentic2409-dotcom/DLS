@@ -113,8 +113,6 @@ label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.9r
 .bar{height:8px;border-radius:9px;background:var(--sf2);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}.bar.ok i{background:#22a35a}
 
 /* ---- ホーム ---- */
-.hero{display:flex;flex-direction:column;gap:14px}
-.hero .lead{font-size:clamp(1.35rem,4.6vw,1.75rem);font-weight:800;line-height:1.45;text-wrap:balance}
 .plan{display:flex;flex-direction:column;gap:2px;counter-reset:p}
 .plan li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
 .plan li:first-child{border-top:0}
@@ -134,7 +132,7 @@ label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.9r
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.tw table{border-collapse:collapse;width:100%;line-height:1.75}.tw th{text-align:left;font-size:.82rem;color:var(--ink3);padding:0 18px 8px 0;white-space:nowrap;font-weight:700}.tw td{padding:14px 18px 14px 0;border-top:1px solid var(--line);vertical-align:top}.tw td:first-child{font-weight:700;min-width:7em}.tw tbody tr:last-child td{border-bottom:1px solid var(--line)}.tw td.sb{padding-left:1.3em}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 28px}
 .nums>div{display:grid;grid-template-columns:minmax(7.6em,auto) minmax(0,1fr);gap:14px;align-items:center;border-top:1px solid var(--line);padding:16px 0}.nums b{font-size:1.5rem;line-height:1.3;font-variant-numeric:tabular-nums;justify-self:start}.nums span{display:block;font-weight:700;line-height:1.55}.nums small{display:block;color:var(--ink3);font-size:.86rem;line-height:1.55}
-.nums.st>div{grid-template-columns:34px minmax(0,1fr)}.nums.st b{color:var(--acc)}
+.nums.stp>div{grid-template-columns:34px minmax(0,1fr)}.nums.stp b{color:var(--acc)}
 /* 図 */
 .fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--w)),1fr));gap:20px 14px}.fm figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
 .fm .pic{background:#f4f7f8;border-radius:var(--r2);overflow:hidden}.fm .pic svg{display:block;width:100%;height:auto;max-height:260px}.fm figcaption{line-height:1.55}.fm .t{display:block;font-size:.9rem;color:var(--ink2)}.fm .x{display:block;font-size:1.05rem;font-weight:700}
@@ -250,7 +248,7 @@ details.d{background:var(--sf);border:1px solid var(--line);border-radius:var(--
 
 /* ---- v9.3 ホーム・問題 ---- */
 .until{display:flex;align-items:baseline;justify-content:space-between;gap:12px;color:var(--ink2)}.until b{font-size:1.02rem;color:var(--ink)}.until strong{font-size:1.5rem;color:var(--ink);margin:0 2px}.until .over,.until .over strong{color:var(--bad)}
-.now{display:flex;flex-direction:column;gap:14px}.now .sec-h{margin-top:12px}
+.hero{display:flex;flex-direction:column;gap:14px}.hero .sec-h{margin-top:12px}
 .go{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:0;border-radius:var(--r3);background:var(--btn);color:var(--btn-ink);padding:22px 22px 24px;min-height:128px}.go:hover{filter:brightness(1.06)}.go .gt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;line-height:1.5}.go small{font-size:.9rem;font-weight:700;opacity:.94}.go strong{font-size:clamp(1.35rem,5.6vw,1.75rem);font-weight:800;line-height:1.35;word-break:auto-phrase}.go .gt>span{font-size:.95rem;opacity:.92}.go i{width:56px;height:56px;border-radius:50%;background:var(--btn-ink);color:var(--btn);display:grid;place-items:center;flex:none}.go i svg{width:26px;height:26px;margin-left:3px}
 .plan{gap:0;border-top:1px solid var(--line)}.plan li{display:block;padding:0;border-top:0;border-bottom:1px solid var(--line)}.plan .pr{display:grid;grid-template-columns:32px minmax(0,1fr) 20px;gap:14px;align-items:center;width:100%;padding:13px 2px;min-height:66px;background:none;border:0;text-align:left}.plan button.pr:hover .t{color:var(--acc)}.plan .c{width:32px;height:32px}.plan .c svg{width:17px;height:17px}.plan .chev{width:20px;height:20px;color:var(--ink3)}.plan .t{font-size:1.05rem}.plan .s{font-size:.88rem}
 .card h2:has(>span){display:flex;justify-content:space-between}.kpis{margin-top:18px}.card.slim{padding:6px 18px}
@@ -258,7 +256,10 @@ details.d{background:var(--sf);border:1px solid var(--line);border-radius:var(--
 .scp{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--ink3);font-weight:700}.scp .seg{flex:none}.scp .seg button{min-height:40px;padding:4px 20px}
 .qt{font-size:1.28rem;line-height:1.85;font-weight:500;max-width:34em;word-break:auto-phrase}.qt mark,.mkn mark{background:linear-gradient(transparent 58%,var(--mk) 58%);color:inherit}.mkn{font-size:.84rem;color:var(--ink3);margin-top:-4px}
 .fb{border-radius:var(--r2);padding:18px 20px 12px}.fb p:not(.r){font-size:1.05rem;line-height:1.85}.fb .an{font-weight:700;color:var(--ink);font-size:1rem}
-@media (min-width:1100px){.home>.stack>.now .go{padding:28px 30px;min-height:150px}}
+@media (min-width:1100px){.home>.stack>.hero .go{padding:28px 30px;min-height:150px}}
 /* 読む・解く画面は、紙のように一面を白くする */
 body.read-on,body.quiz-on{--bg:var(--sf)}.read-on .side .card,.quiz-on .side .card{box-shadow:none}.read-on .btn.akb{white-space:nowrap}
 @media (min-width:1100px){.quiz-on .cols.q>div:first-child{border-color:transparent;padding:6px 0 0}}
+/* 受験してよいかの判定 */
+.jd{display:flex;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--r2);background:var(--sf);color:var(--ink);text-decoration:none;min-height:64px}a.jd:hover{border-color:var(--line2)}.jd>span:nth-child(2){flex:1;min-width:0;line-height:1.5}.jd b{display:block;font-size:1.05rem}.jd small{display:block;font-size:.85rem;color:var(--ink3);word-break:auto-phrase}.jd .chev{width:20px;height:20px;color:var(--ink3);flex:none}
+.pips{display:flex;gap:5px;flex:none}.pips i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2)}.pips .on{background:var(--ok);border-color:var(--ok)}.jd.ok{background:var(--ok-sf);border-color:var(--ok)}.jd.ok b{color:var(--ok)}.jd.ok small{color:var(--ink2)}
