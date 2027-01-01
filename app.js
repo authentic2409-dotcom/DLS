@@ -1,7 +1,7 @@
 /* DLS v9 本体。データは content/*.js、同期は sync.js */
 (()=>{
 'use strict';
-const VER='9.4.1',KEY='license_at_study_v3';
+const VER='9.4.2',KEY='license_at_study_v3';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(_,t)=>t.length<13?`<b class="n">${t}</b>`:`<b>${t}</b>`);
@@ -147,7 +147,7 @@ const scope=()=>ui.scope||stage();
 function go(h){if(location.hash===h)render();else location.hash=h}
 function top(title,back){$('#top').innerHTML=(back?`<a class="ib" href="${back}" aria-label="戻る">${ic('back')}</a>`:'')+`<h1>${esc(title)}</h1><button class="ib" data-a="theme" aria-label="ライト・ダークを切り替える">${ic(isDark()?'sun':'moon')}</button><a class="ib" href="#settings" aria-label="設定と同期">${ic('gear')}<span class="dot ${syncCls}" id="dot"></span></a>`}
 let syncCls='';
-function nav(id){$('#nav').innerHTML=`<div class="brand"><img src="./icon-192.png" alt="" width="40" height="40"><span>DLS<small>普通免許マスター</small></span></div>`+TABS.map(([k,t])=>`<a href="#${k}" ${k===id?'aria-current="page"':''}><span class="pi">${ic(k)}</span>${t}</a>`).join('')}
+function nav(id){$('#nav').innerHTML=`<div class="brand"><img src="./dls-study-icon.svg?v=${VER}" alt="" width="40" height="40"><span>DLS<small>普通免許マスター</small></span></div>`+TABS.map(([k,t])=>`<a href="#${k}" ${k===id?'aria-current="page"':''}><span class="pi">${ic(k)}</span>${t}</a>`).join('')}
 function show(tab,title,html,back){document.body.classList.remove('quiz-on','read-on','aka');$('#dock').hidden=true;nav(tab);top(title,back);$('#main').innerHTML=html;/* 横に長いタブは、選択中のものが見える位置まで送る */$$('#main .seg').forEach(g=>{const x=g.querySelector('[aria-current="true"],[aria-pressed="true"]');if(x&&g.scrollWidth>g.clientWidth)g.scrollLeft=x.offsetLeft-g.offsetLeft-(g.clientWidth-x.offsetWidth)/2});document.title=title+'｜DLS 普通免許マスター'}
 const R={};
 function render(keep){const h=location.hash.slice(1)||'home';const[a,b]=h.split('/');const same=h===cur;cur=h;if(a!=='q')stopTimer();(R[a]||R.home)(b);if(!same&&!keep){scrollTo(0,0);if(document.activeElement===document.body||!document.contains(document.activeElement))$('#main').focus({preventScroll:true})}}
