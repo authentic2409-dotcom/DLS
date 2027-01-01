@@ -1,7 +1,7 @@
 /* DLS v9 本体。データは content/*.js、同期は sync.js */
 (()=>{
 'use strict';
-const VER='9.4.2',KEY='license_at_study_v3';
+const VER='9.4.3',KEY='license_at_study_v3';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,(_,t)=>t.length<13?`<b class="n">${t}</b>`:`<b>${t}</b>`);
